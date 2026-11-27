@@ -34,7 +34,7 @@ $type-roles: (
 }
 
 @mixin visually-hidden {
-	position: absolute !important;
+	position: absolute !important; // stylelint-disable-line declaration-no-important -- must win so hidden text never shows
 	inline-size: 1px;
 	block-size: 1px;
 	padding: 0;

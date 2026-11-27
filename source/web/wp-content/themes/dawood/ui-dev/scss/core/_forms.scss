@@ -63,7 +63,7 @@ textarea {
 .wpcf7-not-valid-tip {
 	display: block;
 	margin-block-start: space(4);
-	color: #a1170f;
+	color: #a1170f; // stylelint-disable-line color-no-hex -- one-off error colour with 4.5:1 contrast on paper
 	font-weight: 600;
 }
 

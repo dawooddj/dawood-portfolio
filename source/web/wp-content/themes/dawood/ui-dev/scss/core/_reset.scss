@@ -22,9 +22,9 @@ video {
 	*,
 	*::before,
 	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		scroll-behavior: auto !important;
-		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important; // stylelint-disable-line declaration-no-important -- reduced motion must beat every animation
+		animation-iteration-count: 1 !important; // stylelint-disable-line declaration-no-important -- reduced motion must beat every animation
+		scroll-behavior: auto !important; // stylelint-disable-line declaration-no-important -- reduced motion must beat every animation
+		transition-duration: 0.01ms !important; // stylelint-disable-line declaration-no-important -- reduced motion must beat every animation
 	}
 }

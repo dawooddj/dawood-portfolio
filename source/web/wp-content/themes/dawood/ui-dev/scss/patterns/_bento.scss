@@ -14,7 +14,7 @@
 		grid-template-areas: 'intro intro' 'avatar avatar' 'now now' 'years sites' 'stack stack' 'world world' 'craft craft';
 
 		> * {
-			margin: 0 !important; // flow layout margins don't apply inside a grid
+			margin: 0 !important; // stylelint-disable-line declaration-no-important -- flow layout margins must not apply inside the grid
 		}
 	}
 

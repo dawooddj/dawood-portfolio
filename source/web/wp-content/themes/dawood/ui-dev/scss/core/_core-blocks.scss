@@ -136,7 +136,7 @@
 
 	a {
 		@include chip;
-		font-size: var(--wp--custom--type--caption) !important; // core prints inline sizes
+		font-size: var(--wp--custom--type--caption) !important; // stylelint-disable-line declaration-no-important -- core prints inline font sizes
 
 		&:hover {
 			background: color(sun);

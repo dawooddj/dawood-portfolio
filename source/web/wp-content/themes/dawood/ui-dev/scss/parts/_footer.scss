@@ -28,8 +28,8 @@
 		gap: space(10);
 
 		.wp-social-link {
-			background: color(base) !important;
-			color: color(contrast) !important;
+			background: color(base) !important; // stylelint-disable-line declaration-no-important -- overrides WordPress inline or layout styles
+			color: color(contrast) !important; // stylelint-disable-line declaration-no-important -- overrides WordPress inline or layout styles
 			border: bw(width-sm) solid color(base);
 			border-radius: radius(sm);
 			box-shadow: 3px 3px 0 0 color(sun);

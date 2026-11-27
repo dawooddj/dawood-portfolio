@@ -28,7 +28,7 @@
 	gap: space(20);
 
 	> * {
-		margin: 0 !important;
+		margin: 0 !important; // stylelint-disable-line declaration-no-important -- overrides WordPress inline or layout styles
 	}
 
 	.wp-block-image {
@@ -49,7 +49,7 @@
 // Closing call to action.
 .cta-tile {
 	position: relative;
-	padding: space(56) space(32) !important;
+	padding: space(56) space(32) !important; // stylelint-disable-line declaration-no-important -- overrides WordPress inline or layout styles
 	overflow: visible;
 
 	h2 {
