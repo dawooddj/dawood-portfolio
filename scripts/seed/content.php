@@ -2,8 +2,8 @@
 /**
  * Seed data for the local site (scripts/seed-content.php).
  *
- * Experience: titles follow the latest CV, dates follow the official letters
- * (decision 2026-11-26; dates may still be corrected later, see CONTENT.md §3).
+ * Experience: identical to the CV (Dawood Mehmood CV 2026): same titles, dates and
+ * bullets. Change both together (decisions in CONTENT.md §3).
  * Projects: the real showcase (projects.php), with mock-ups from scripts/mockups.
  *
  * @package Dawood
@@ -14,50 +14,61 @@ return [
 		[
 			'title'   => 'Custom WordPress Developer',
 			'company' => 'Radstone Group',
-			'url'     => 'https://radstonegroup.com/',
-			'loc'     => 'via Rex Technologies',
+			'url'     => 'https://www.radstonegroup.com/',
+			'loc'     => 'Lahore, via Rex Technologies',
 			'mode'    => 'remote',
 			'type'    => 'full-time',
 			'start'   => '20251101',
 			'end'     => '',
 			'current' => true,
 			'bullets' => [
-				'Dedicated developer for Radstone Group and its portfolio companies, placed by Rex Technologies.',
-				'Build, maintain and manage custom-coded WordPress sites, with ongoing maintenance across several live sites.',
+				'Work remotely as the developer on the Radstone Group account, placed by Rex Technologies.',
+				'Build, maintain and manage custom WordPress websites for Radstone Group and its portfolio companies.',
+				'Oversee ongoing maintenance across multiple live client sites.',
+				'Selected projects: radstonegroup.com, europe.warburgpincus.com.',
 			],
 		],
 		[
 			'title'   => 'Team Lead & CMS Developer',
 			'company' => 'Rex Technologies',
+			'url'     => 'https://www.rextech.pk/',
 			'loc'     => 'Lahore',
-			'mode'    => '',
+			'mode'    => 'onsite',
 			'type'    => 'full-time',
 			'start'   => '20250701',
 			'end'     => '',
 			'current' => true,
 			'bullets' => [
-				'Started on Elementor client sites and moved up to team lead.',
-				'Lead a developer team and handle client communication end to end for clients in the US, UK and Middle East.',
-				'Build custom themes (PHP, ACF, Elementor), recover hacked sites, remove malware, harden security, tune performance and manage hosting.',
+				'Joined building Elementor-based client websites and progressed into a team lead role for in-house projects.',
+				'Lead and coordinate a team of developers, manage client communication end to end, and develop custom WordPress themes using PHP, ACF and Elementor.',
+				'Recover hacked websites, remove malware, and manage hosting environments and server configurations.',
+				'Perform site recovery, security hardening and performance optimisation.',
+				'Use Git for version control across all development work.',
+				'Deliver projects for international clients across the US, the UK and the Middle East.',
 			],
 		],
 		[
 			'title'   => 'CMS Developer',
 			'company' => 'DevDimension',
+			'url'     => 'https://devdimensions.com/',
 			'loc'     => 'Lahore',
-			'mode'    => '',
+			'mode'    => 'onsite',
 			'type'    => 'full-time',
 			'start'   => '20241101',
-			'end'     => '20250701',
+			'end'     => '20250731',
 			'current' => false,
 			'bullets' => [
-				'Turned Figma designs into pixel-perfect WordPress builds with Elementor and custom HTML, CSS, JavaScript and PHP.',
-				'Built HubSpot CMS and Squarespace sites, ACF setups, and WooCommerce and Shopify stores.',
+				'Converted Figma designs into pixel-perfect custom WordPress websites using Elementor and custom HTML, CSS, JavaScript and PHP.',
+				'Developed a HubSpot CMS website and a Squarespace website for clients.',
+				'Implemented Advanced Custom Fields (ACF) for flexible content management.',
+				'Built WooCommerce and Shopify e-commerce stores with an optimised user experience.',
+				'Selected projects: vircho.com, revero.com, hawaiisnorkeler.com, netcrawler.ca, mypersonalrecruiter.com.',
 			],
 		],
 		[
 			'title'   => 'WordPress Developer',
-			'company' => 'CMUNerds',
+			'company' => 'CMU Nerds',
+			'url'     => 'https://cmunerds.com/',
 			'loc'     => 'Texas, United States',
 			'mode'    => 'remote',
 			'type'    => 'full-time',
@@ -65,9 +76,13 @@ return [
 			'end'     => '20241031',
 			'current' => false,
 			'bullets' => [
-				'Built mobile-first layouts (HTML, CSS, Tailwind, Bootstrap, JavaScript, PHP) and turned Figma designs into WordPress.',
-				'Customised themes and plugins with ACF, built WooCommerce and Shopify stores and HubSpot landing pages.',
-				'Recovered hacked sites and handled on-page SEO.',
+				'Built mobile-optimised layouts using HTML, CSS, Tailwind, Bootstrap, JavaScript and PHP.',
+				'Converted Figma designs into WordPress with page builders or custom HTML and CSS.',
+				'Customised themes and plugins, resolving back-end issues.',
+				'Implemented Advanced Custom Fields (ACF) for content management.',
+				'Developed WooCommerce and Shopify stores with a focus on user experience.',
+				'Recovered hacked sites, removed malware, and managed hosting and server setups.',
+				'Built HubSpot landing pages and performed on-page SEO optimisation.',
 			],
 		],
 		[
@@ -80,8 +95,10 @@ return [
 			'end'     => '20231111',
 			'current' => false,
 			'bullets' => [
-				'Built responsive WordPress and Elementor sites and WooCommerce stores.',
-				'Made interactive interfaces with Bootstrap 5, Tailwind and React (Material UI), and turned Figma designs into templates.',
+				'Designed and developed responsive websites using WordPress and Elementor.',
+				'Built WooCommerce sites and customised themes.',
+				'Used Bootstrap 5, Tailwind CSS and React (Material UI) for interactive interfaces.',
+				'Transformed Figma designs into functional web templates.',
 			],
 		],
 		[
@@ -94,7 +111,7 @@ return [
 			'end'     => '20220831',
 			'current' => false,
 			'bullets' => [
-				'PHP and WordPress internship: content updates, WooCommerce, Elementor and WP Bakery.',
+				'Design work, website content updates, WooCommerce, Elementor page builder and WPBakery.',
 			],
 		],
 	],
