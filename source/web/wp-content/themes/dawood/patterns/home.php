@@ -63,11 +63,11 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"role"} -->
-<p class="role">Team Lead at Rex Technologies</p>
+<p class="role">Team Lead &amp; CMS Developer at Rex Technologies</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Also the dedicated developer for Radstone Group and its portfolio companies, working remotely.</p>
+<p>Also the Custom WordPress Developer for Radstone Group and its portfolio companies, working remotely.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -282,7 +282,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:dawood/experience {"name":"dawood/experience","data":{"limit":"4","_limit":"field_dawood_experience_block_limit","show_details":"0","_show_details":"field_dawood_experience_block_show_details"},"mode":"preview"} /--></div>
+<!-- wp:dawood/experience {"name":"dawood/experience","data":{"limit":"0","_limit":"field_dawood_experience_block_limit","show_details":"0","_show_details":"field_dawood_experience_block_show_details"},"mode":"preview"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"wide","className":"section","layout":{"type":"default"}} -->
