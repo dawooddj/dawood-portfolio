@@ -23,7 +23,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading">I build WordPress sites that are <mark class="mark">fast</mark>, accessible and hard to break.</h1>
+<h1 class="wp-block-heading"><span class="name">Dawood Mehmood</span> I build websites that are <mark class="mark">fast</mark>, accessible and pixel-perfect.</h1>
 <!-- /wp:heading -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->

@@ -348,11 +348,12 @@ function seed_attach_file( string $src, string $slug, string $alt, int $parent =
 		]
 	);
 	$uploads = wp_upload_dir();
-	$file    = $existing ? get_attached_file( $existing[0] ) : trailingslashit( $uploads['path'] ) . "dawood-{$slug}.webp";
+	$ext     = strtolower( pathinfo( $src, PATHINFO_EXTENSION ) );
+	$file    = $existing ? get_attached_file( $existing[0] ) : trailingslashit( $uploads['path'] ) . "dawood-{$slug}.{$ext}";
 	copy( $src, $file );
 	$id = $existing ? $existing[0] : wp_insert_attachment(
 		[
-			'post_mime_type' => 'image/webp',
+			'post_mime_type' => 'png' === $ext ? 'image/png' : 'image/webp',
 			'post_title'     => $alt,
 			'post_status'    => 'inherit',
 		],
@@ -487,7 +488,7 @@ if ( class_exists( 'WPCF7_ContactForm' ) ) {
 		[
 			"<label> Your name (required)\n    [text* your-name autocomplete:name] </label>",
 			"<label> Email (required)\n    [email* your-email autocomplete:email] </label>",
-			"<label> What's it about?\n    [select your-subject \"A job opportunity\" \"A website project\" \"Something else\"] </label>",
+			"<label> What's it about?\n    [select your-subject \"A job opportunity\" \"A front-end or React / Next.js project\" \"A WordPress, Shopify or HubSpot website\" \"A slow or hacked website\" \"Requesting my CV\" \"Something else\"] </label>",
 			"<label> Message (required)\n    [textarea* your-message] </label>",
 			'[submit "Send message"]',
 		]
@@ -508,12 +509,12 @@ $pages = [
 	'home'    => [
 		'title'   => 'Home',
 		'content' => '<!-- wp:pattern {"slug":"dawood/home"} /-->',
-		'seo'     => [ 'Dawood Mehmood | WordPress Developer & Team Lead', 'Front-end and WordPress team lead in Lahore. Pixel-perfect UI from Figma in WordPress, React and Next.js, built fast with AI tools and reviewed by hand.' ],
+		'seo'     => [ 'Dawood Mehmood | Front-End & WordPress Team Lead', 'Front-end and WordPress team lead in Lahore. Pixel-perfect UI from Figma in WordPress, React and Next.js, built fast with AI tools and reviewed by hand.' ],
 	],
 	'about'   => [
-		'title'   => 'About',
+		'title'   => 'About Dawood Mehmood',
 		'content' => '<!-- wp:pattern {"slug":"dawood/about"} /-->',
-		'seo'     => [ 'About & CV | Dawood Mehmood', 'Experience, skills and education of Dawood Mehmood: 4+ years building WordPress, Shopify and HubSpot websites for agencies worldwide.' ],
+		'seo'     => [ 'About Dawood Mehmood | Front-End & WordPress Developer, CV', 'Experience, skills and education of Dawood Mehmood: front-end and WordPress team lead with 4+ years building pixel-perfect sites in WordPress, React, Next.js, Shopify and HubSpot.' ],
 	],
 	'blog'    => [
 		'title'   => 'Blog',
@@ -521,9 +522,9 @@ $pages = [
 		'seo'     => [ 'Blog | Dawood Mehmood', 'Practical articles on WordPress block themes, Core Web Vitals, accessibility and security, from real client builds.' ],
 	],
 	'contact' => [
-		'title'   => 'Contact',
+		'title'   => 'Contact Dawood Mehmood',
 		'content' => '',
-		'seo'     => [ 'Contact | Dawood Mehmood', 'Get in touch with Dawood Mehmood about a WordPress project, a remote contract or a full-time role.' ],
+		'seo'     => [ 'Contact Dawood Mehmood | Hire a Front-End & WordPress Developer', 'Contact Dawood Mehmood about a front-end or WordPress role, a React or Next.js build, a Figma-to-code project, or a slow or hacked website.' ],
 	],
 ];
 
@@ -531,8 +532,34 @@ $pages['contact']['content'] = <<<HTML
 <!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"42%"} -->
 <div class="wp-block-column" style="flex-basis:42%"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead">Hiring, planning a website, or stuck with a slow or hacked WordPress site? Tell me about it.</p>
+<p class="is-style-lead">Hiring a front-end or WordPress developer, planning a new website, or stuck with a slow or hacked site? Tell me about it.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:heading {"style":{"typography":{"fontSize":"var(--wp--custom--type--title-sm)"}}} -->
+<h2 class="wp-block-heading" style="font-size:var(--wp--custom--type--title-sm)">What I can help with</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"is-style-squares"} -->
+<ul class="wp-block-list is-style-squares"><!-- wp:list-item -->
+<li>Full-time front-end or WordPress roles, remote or on-site</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Figma designs built pixel-perfect in React, Next.js, WordPress or HTML and CSS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Custom WordPress themes and Gutenberg blocks, Shopify and HubSpot builds</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Speed fixes, security hardening and hacked-site recovery</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"style":{"typography":{"fontSize":"var(--wp--custom--type--title-sm)"}}} -->
+<h2 class="wp-block-heading" style="font-size:var(--wp--custom--type--title-sm)">Reach me directly</h2>
+<!-- /wp:heading -->
 
 <!-- wp:list {"className":"is-style-squares"} -->
 <ul class="wp-block-list is-style-squares"><!-- wp:list-item -->
@@ -546,7 +573,11 @@ $pages['contact']['content'] = <<<HTML
 <!-- wp:list-item -->
 <li>Based in Lahore, Pakistan (UTC+5). Working remotely worldwide, open to relocating to Europe.</li>
 <!-- /wp:list-item --></ul>
-<!-- /wp:list --></div>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Need my CV? Choose "Requesting my CV" in the form and I'll email it to you.</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
@@ -605,8 +636,23 @@ $titles = array_merge(
 );
 update_option( 'wpseo_titles', $titles );
 
-$social                       = (array) get_option( 'wpseo_social', [] );
-$social['other_social_urls']  = [ 'https://www.linkedin.com/in/dawood-mehmood-web-dev/' ];
+// Raster images for search and social (they don't accept SVG): scripts/brand/render-social.mjs.
+$brand     = get_theme_file_path( 'assets/brand' );
+$avatar_id = seed_attach_file( "{$brand}/avatar.png", 'brand-avatar', 'Cartoon illustration of Dawood Mehmood' );
+$card_id   = seed_attach_file( "{$brand}/social-card.png", 'brand-social-card', 'Dawood Mehmood, Front-End & WordPress Team Lead' );
+
+$titles                    = (array) get_option( 'wpseo_titles', [] );
+$titles['person_logo']     = wp_get_attachment_url( $avatar_id );
+$titles['person_logo_id']  = $avatar_id;
+update_option( 'wpseo_titles', $titles );
+
+$social                         = (array) get_option( 'wpseo_social', [] );
+$social['other_social_urls']    = [ 'https://www.linkedin.com/in/dawood-mehmood-web-dev/' ];
+$social['og_default_image']     = wp_get_attachment_url( $card_id );
+$social['og_default_image_id']  = $card_id;
+$social['opengraph']            = true;
+$social['twitter']              = true;
+$social['twitter_card_type']    = 'summary_large_image';
 update_option( 'wpseo_social', $social );
 seed_log( 'Yoast SEO configured (person schema, meta description templates).' );
 

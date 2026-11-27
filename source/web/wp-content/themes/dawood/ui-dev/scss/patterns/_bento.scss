@@ -63,6 +63,18 @@
 			font-size: min(var(--wp--custom--type--display), 11cqi);
 		}
 
+		// Name above the headline: part of the h1 for name searches, styled as an eyebrow.
+		.name {
+			display: block;
+			margin-block-end: space(14);
+			font-family: font(mono);
+			font-size: var(--wp--custom--type--caption);
+			font-weight: 700;
+			letter-spacing: 0.08em;
+			line-height: 1.4;
+			text-transform: uppercase;
+		}
+
 		.mark {
 			background: color(sun);
 			padding-inline: 0.08em;
