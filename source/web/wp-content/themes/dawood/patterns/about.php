@@ -37,6 +37,10 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://www.linkedin.com/in/dawood-mehmood-web-dev/" target="_blank" rel="noreferrer noopener">LinkedIn<span class="screen-reader-text"> (opens in a new tab)</span></a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://github.com/dawooddj" target="_blank" rel="noreferrer noopener">GitHub<span class="screen-reader-text"> (opens in a new tab)</span></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->

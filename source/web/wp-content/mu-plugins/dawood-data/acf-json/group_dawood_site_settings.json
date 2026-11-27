@@ -40,7 +40,8 @@
 			"key": "field_dawood_settings_github",
 			"label": "GitHub",
 			"name": "github",
-			"type": "url"
+			"type": "url",
+			"default_value": "https://github.com/dawooddj"
 		},
 		{
 			"key": "field_dawood_settings_tab_cv",

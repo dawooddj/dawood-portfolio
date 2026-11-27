@@ -571,6 +571,10 @@ $pages['contact']['content'] = <<<HTML
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
+<li>GitHub: <a href="https://github.com/dawooddj">dawooddj</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>Based in Lahore, Pakistan (UTC+5). Working remotely worldwide, open to relocating to Europe.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
@@ -647,7 +651,7 @@ $titles['person_logo_id']  = $avatar_id;
 update_option( 'wpseo_titles', $titles );
 
 $social                         = (array) get_option( 'wpseo_social', [] );
-$social['other_social_urls']    = [ 'https://www.linkedin.com/in/dawood-mehmood-web-dev/' ];
+$social['other_social_urls']    = [ 'https://www.linkedin.com/in/dawood-mehmood-web-dev/', 'https://github.com/dawooddj' ];
 $social['og_default_image']     = wp_get_attachment_url( $card_id );
 $social['og_default_image_id']  = $card_id;
 $social['opengraph']            = true;

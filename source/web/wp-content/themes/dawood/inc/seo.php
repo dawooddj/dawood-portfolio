@@ -58,6 +58,18 @@ add_filter(
 			'AI-assisted development',
 		];
 		$data['url']           = home_url( '/' );
+		// Profiles that are the same person: links them in Google's knowledge graph.
+		$data['sameAs']        = array_values(
+			array_unique(
+				array_merge(
+					(array) ( $data['sameAs'] ?? [] ),
+					[
+						'https://www.linkedin.com/in/dawood-mehmood-web-dev/',
+						'https://github.com/dawooddj',
+					]
+				)
+			)
+		);
 		return $data;
 	}
 );
