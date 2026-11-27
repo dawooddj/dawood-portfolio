@@ -20,7 +20,7 @@
 			"label": "Built at",
 			"name": "company",
 			"type": "text",
-			"instructions": "Agency or employer, e.g. Rex Technologies, BrandJaws, Radstone Group."
+			"instructions": "Agency or employer, e.g. Rex Technologies, DevDimension, Radstone Group."
 		},
 		{
 			"key": "field_dawood_project_role",

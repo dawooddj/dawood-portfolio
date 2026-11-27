@@ -93,14 +93,17 @@
 		overflow: hidden;
 
 		figure {
+			block-size: 100%;
 			margin: 0;
 		}
 
+		// The portrait fills the tile; shoulders stay on the bottom edge when the tile is taller than wide.
 		img {
 			inline-size: 100%;
 			block-size: 100%;
-			aspect-ratio: 1;
+			min-block-size: 16rem;
 			object-fit: cover;
+			object-position: 50% 100%;
 		}
 
 		.caption {

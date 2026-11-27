@@ -24,7 +24,6 @@ $rows      = array_filter(
 	[
 		__( 'Role', 'dawood' )     => (string) get_field( 'role', $post_id ),
 		__( 'Client', 'dawood' )   => (string) get_field( 'client', $post_id ),
-		__( 'Built at', 'dawood' ) => (string) get_field( 'company', $post_id ),
 		__( 'Year', 'dawood' )     => (string) get_field( 'year', $post_id ),
 	]
 );

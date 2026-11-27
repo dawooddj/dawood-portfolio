@@ -34,11 +34,10 @@ The headline number needs a decision. The latest CV says "**150+ websites**", an
 
 | Role (latest CV) | Company | Dates shown | Notes |
 |---|---|---|---|
-| Web Engineer (remote) | Radstone Group, via Rex Technologies | Nov 2025 – present | Rex places Dawood as Radstone's dedicated developer. ⚠️ no letter |
-| Team Lead & Consultant | Rex Technologies, Lahore | Jul 2025 – present | Current employer, joined after DevDimension. ⚠️ no letter |
+| Custom WordPress Developer (remote) | Radstone Group, via Rex Technologies | Nov 2025 – present | Rex places Dawood as Radstone's dedicated developer. ⚠️ no letter |
+| Team Lead & CMS Developer | Rex Technologies, Lahore | Jul 2025 – present | Current employer, joined after DevDimension. ⚠️ no letter |
 | CMS Developer | DevDimension, Lahore | Nov 2024 – Jul 2025 | ❓ **Confirm dates.** Taken from the notes; the CV's "24 Jul – 1 Aug 2025" looks like a typo. ⚠️ no letter |
-| Co-Founder & Managing Director (remote) | CMUNerds (US) | Jan 2024 – present | Title from the CV; start from the letter. Dawood: "still active, but no work". ❓ Showing it as *present* overlaps with three other jobs; consider "Jan 2024 – Nov 2024" (the letter) instead |
-| WordPress Developer | BrandJaws, Lahore | Nov 2023 – Sep 2024 | Title from the CV; dates from the letter (15 Nov 2023 – 30 Sep 2024) ✅ |
+| WordPress Developer (remote, full-time) | CMUNerds (US) | Nov 2023 – Oct 2024 | Shown in place of BrandJaws, with the BrandJaws developer responsibilities (Dawood's decision, 27-11-2026), so the timeline runs Digixvalley → CMUNerds → DevDimension → Rex. ❓ The CMUNerds letter says Jan 2024; update the CV (and the letter if possible) to match |
 | WordPress Developer | Digixvalley, Lahore | Aug 2022 – Nov 2023 | ✅ letter |
 | WordPress Intern | OOP Technologies, Lahore | Jun 2022 – Aug 2022 | Title from the CV; dates from the letter ✅ |
 
@@ -48,10 +47,9 @@ Falcon IT and TekByt were left out on purpose (decision of 03-11-2026).
 
 ### Bullet points per role (from the latest CV)
 - **Radstone Group:** build, maintain and manage custom-coded WordPress sites for Radstone Group and its portfolio companies, including ongoing maintenance across multiple live sites.
-- **Rex Technologies:** started on Elementor client sites and moved up to team lead and consultant. I lead a developer team, handle client communication end to end, build custom themes (PHP, ACF, Elementor), recover hacked sites, remove malware, harden security, tune performance, manage hosting, and use Git. Clients are in the US, UK and Middle East.
+- **Rex Technologies:** started on Elementor client sites and moved up to team lead. I lead a developer team, handle client communication end to end, build custom themes (PHP, ACF, Elementor), recover hacked sites, remove malware, harden security, tune performance, manage hosting, and use Git. Clients are in the US, UK and Middle East.
 - **DevDimension:** turned Figma designs into pixel-perfect WordPress builds (Elementor and custom HTML, CSS, JS and PHP). Also built HubSpot CMS and Squarespace sites, ACF setups, and WooCommerce and Shopify stores.
-- **CMUNerds:** client lead and decision maker for the team leads. I ran remote team operations, project planning, timelines and resourcing.
-- **BrandJaws:** built mobile-first layouts (HTML, CSS, Tailwind, Bootstrap, JS, PHP), turned Figma designs into WordPress, and customised themes and plugins. I used ACF, built WooCommerce and Shopify stores and HubSpot landing pages, recovered hacked sites and did on-page SEO.
+- **CMUNerds:** built mobile-first layouts (HTML, CSS, Tailwind, Bootstrap, JS, PHP), turned Figma designs into WordPress, and customised themes and plugins. I used ACF, built WooCommerce and Shopify stores and HubSpot landing pages, recovered hacked sites and did on-page SEO.
 - **Digixvalley:** built responsive WordPress and Elementor sites and WooCommerce stores, and made interactive interfaces with Bootstrap 5, Tailwind and React (Material UI). I also turned Figma designs into templates.
 - **OOP Technologies:** PHP and WordPress internship covering content updates, WooCommerce, Elementor and WP Bakery.
 
@@ -61,7 +59,7 @@ For the site, pick **6–9 featured projects**. Each one needs a screenshot, you
 **Custom-coded WordPress (Radstone Group)**
 radstonegroup.com · europe.warburgpincus.com · rhonegroup.com · communicatemagazine.com · rhrinternational.com · vircho.com
 
-**Elementor + Figma WordPress builds (Rex, DevDimension, BrandJaws)**
+**Elementor + Figma WordPress builds (Rex, DevDimension)**
 landlordcertificatelondon.co.uk · reliancegroupnyc.com · crosswayglobals.com · landlordcertificatechecks.co.uk · ilporcino.co.uk · hebelraac.com · wnetonline.com · impactkollektiv.com · regalsalons.co.uk · mailersinternational.com · metalinegroup.com · hawaiisnorkeler.com · mypersonalrecruiter.com · netcrawler.ca · safe-chimney.com · aspenwoodsclinic.com · cossinswindowsanddoors.com · inventorypeople.com · vancouverwildlife.com · fivestarleakdetection.com · swankdevelopment.com · pickleballmanager.app · revero.com
 (Test-server links such as wilsonkester.testview.io and kalsenassociates.testview.io should not go on a public site.)
 

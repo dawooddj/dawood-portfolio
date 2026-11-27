@@ -24,3 +24,10 @@ Thumbs.db
 .idea/
 *.sql
 *.sql.gz
+
+# Raw site screenshots (regenerate with scripts/mockups/capture.mjs)
+scripts/mockups/raw/
+
+# Personal photo: never tracked
+/Image-passport.png
+/Dawood_Portfolio_Master - Portfolio.pdf

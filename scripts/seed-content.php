@@ -1,11 +1,11 @@
 <?php
 /**
- * Local content seed: site settings, experience, placeholder projects, blog posts,
+ * Local content seed: site settings, experience, showcase projects, blog posts,
  * pages, contact form and Yoast SEO settings. Safe to run again (updates in place).
  *
  *   cd source && php vendor/wp-cli/wp-cli/php/boot-fs.php --path=web eval-file ../scripts/seed-content.php
  *
- * Cover images are generated with PHP GD (neobrutalist placeholder mock-ups), so no
+ * Blog covers are generated with PHP GD; project mock-ups come from scripts/mockups. So no
  * stock images are downloaded. Replace them with real screenshots later.
  *
  * @package Dawood
@@ -123,49 +123,6 @@ function seed_canvas( string $bg ) {
 		for ( $y = 20; $y < 1000; $y += 40 ) {
 			imagefilledellipse( $im, $x, $y, 5, 5, $dot );
 		}
-	}
-	return $im;
-}
-
-/** Project placeholder: a browser window with an abstract page layout. */
-function seed_project_image( string $title, string $label, string $color, int $variant ) {
-	$p  = DAWOOD_PALETTE;
-	$im = seed_canvas( $p[ $color ] );
-	seed_box( $im, 150, 110, 1430, 880, $p['paper'], 8, 22 );
-	imagefilledrectangle( $im, 150, 186, 1430, 194, seed_rgb( $im, $p['ink'] ) );
-	foreach ( [ 'coral', 'sun', 'mint' ] as $i => $c ) {
-		seed_circle( $im, 200 + $i * 46, 148, 30, $p[ $c ], 5 );
-	}
-	seed_box( $im, 380, 128, 1000, 168, '#ffffff', 4, 0 );
-
-	// Left: chip + headline + text bars + button.
-	seed_box( $im, 210, 240, 210 + 30 + (int) ( strlen( $label ) * 17 ), 290, $p['sun'], 5, 0 );
-	seed_text( $im, strtoupper( $label ), 228, 240, 20, 400, $p['ink'] );
-	$y = seed_text( $im, $title, 210, 300, 46, 640, $p['ink'], 1.05 );
-	$bar = seed_rgb( $im, '#c9c4b8' );
-	foreach ( [ 560, 500, 420 ] as $i => $w ) {
-		imagefilledrectangle( $im, 210, $y + 34 + $i * 30, 210 + $w, $y + 50 + $i * 30, $bar );
-	}
-	seed_box( $im, 210, $y + 140, 450, $y + 200, $p['cobalt'], 6, 8 );
-
-	// Right: hero visual, changes per project so the grid doesn't repeat.
-	$accent = [ 'cobalt', 'coral', 'mint', 'lilac', 'sky', 'sun' ][ $variant % 6 ];
-	seed_box( $im, 900, 250, 1360, 640, $p[ $accent ], 8, 14 );
-	if ( 0 === $variant % 3 ) {
-		seed_circle( $im, 1130, 445, 220, $p['sun'] );
-	} elseif ( 1 === $variant % 3 ) {
-		seed_star( $im, 1130, 445, 130, $p['sun'] );
-	} else {
-		seed_box( $im, 990, 330, 1270, 560, $p['paper'], 6, 10 );
-	}
-
-	// Bottom: three cards.
-	foreach ( [ 'sun', 'mint', 'lilac' ] as $i => $c ) {
-		$x = 210 + $i * 400;
-		seed_box( $im, $x, 700, $x + 350, 840, $p['paper'], 6, 10 );
-		imagefilledrectangle( $im, $x + 6, 706, $x + 344, 740, seed_rgb( $im, $p[ $c ] ) );
-		imagefilledrectangle( $im, $x + 30, 770, $x + 280, 786, $bar );
-		imagefilledrectangle( $im, $x + 30, 800, $x + 220, 816, $bar );
 	}
 	return $im;
 }
@@ -338,8 +295,10 @@ foreach ( [ [ 'post', 'hello-world' ], [ 'page', 'sample-page' ] ] as [ $t, $s ]
  * 2. Experience
  * ----------------------------------------------------------------------- */
 
+$experience_slugs = [];
 foreach ( $data['experience'] as $i => $role ) {
-	$slug    = sanitize_title( $role['company'] . '-' . $role['title'] );
+	$slug               = sanitize_title( $role['company'] . '-' . $role['title'] );
+	$experience_slugs[] = $slug;
 	$content = "<!-- wp:list -->\n<ul class=\"wp-block-list\">" . implode(
 		"\n\n",
 		array_map( static fn( $b ) => "<!-- wp:list-item -->\n<li>" . esc_html( $b ) . "</li>\n<!-- /wp:list-item -->", $role['bullets'] )
@@ -362,48 +321,126 @@ foreach ( $data['experience'] as $i => $role ) {
 	update_field( 'end_date', $role['end'], $id );
 	update_field( 'current', $role['current'] ? 1 : 0, $id );
 }
+// Roles removed from content.php leave the site too.
+foreach ( get_posts( [ 'post_type' => 'experience', 'post_status' => 'any', 'numberposts' => -1 ] ) as $old ) {
+	if ( ! in_array( $old->post_name, $experience_slugs, true ) ) {
+		wp_trash_post( $old->ID );
+	}
+}
 seed_log( count( $data['experience'] ) . ' experience entries.' );
 
 /* --------------------------------------------------------------------------
- * 3. Placeholder projects
+ * 3. Showcase projects (mock-ups from scripts/seed/mockups)
  * ----------------------------------------------------------------------- */
 
-foreach ( $data['projects'] as $i => $pr ) {
-	$content = seed_blocks(
+/** Copy a mock-up file into uploads and attach it (reuses the attachment on re-runs). */
+function seed_attach_file( string $src, string $slug, string $alt, int $parent = 0 ): int {
+	if ( ! is_readable( $src ) ) {
+		return 0;
+	}
+	$existing = get_posts(
 		[
-			[ 'h2', 'The brief' ],
-			[ 'p', esc_html( $pr['excerpt'] ) ],
-			[ 'h2', 'What I did' ],
-			[ 'p', esc_html( $pr['challenge'] ) ],
-			[ 'p', '<em>This is a placeholder case study. The real project, screenshots and results will replace it.</em>' ],
+			'post_type'   => 'attachment',
+			'meta_key'    => '_dawood_seed_image', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'  => $slug, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'numberposts' => 1,
+			'fields'      => 'ids',
 		]
 	);
+	$uploads = wp_upload_dir();
+	$file    = $existing ? get_attached_file( $existing[0] ) : trailingslashit( $uploads['path'] ) . "dawood-{$slug}.webp";
+	copy( $src, $file );
+	$id = $existing ? $existing[0] : wp_insert_attachment(
+		[
+			'post_mime_type' => 'image/webp',
+			'post_title'     => $alt,
+			'post_status'    => 'inherit',
+		],
+		$file,
+		$parent
+	);
+	update_post_meta( $id, '_dawood_seed_image', $slug );
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	return (int) $id;
+}
+
+/** Image block markup for an attachment. */
+function seed_image_block( int $id, string $caption = '' ): string {
+	$src = wp_get_attachment_image_url( $id, 'large' );
+	$alt = esc_attr( get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+	$cap = $caption ? '<figcaption class="wp-element-caption">' . esc_html( $caption ) . '</figcaption>' : '';
+	return "<!-- wp:image {\"id\":{$id},\"sizeSlug\":\"large\",\"linkDestination\":\"none\",\"className\":\"is-style-framed\"} -->\n"
+		. "<figure class=\"wp-block-image size-large is-style-framed\"><img src=\"{$src}\" alt=\"{$alt}\" class=\"wp-image-{$id}\"/>{$cap}</figure>\n<!-- /wp:image -->";
+}
+
+$mockups = dirname( __FILE__ ) . '/seed/mockups/';
+$keep    = [];
+foreach ( $data['projects'] as $i => $pr ) {
 	$id = seed_upsert(
 		'project',
 		$pr['slug'],
 		[
 			'post_title'   => $pr['title'],
 			'post_excerpt' => $pr['excerpt'],
-			'post_content' => $content,
+			'post_content' => '',
 			'menu_order'   => $i,
+			// Archives sort by date: stagger so the list follows projects.php order.
+			'post_date'    => wp_date( 'Y-m-d H:i:s', time() - $i * HOUR_IN_SECONDS ),
 		]
 	);
-	update_post_meta( $id, '_dawood_placeholder', 1 );
+	$keep[] = $id;
+	delete_post_meta( $id, '_dawood_placeholder' );
+
+	$cover = seed_attach_file( $mockups . $pr['slug'] . '-cover.webp', 'project-' . $pr['slug'], 'Desktop and mobile mock-up of the ' . $pr['title'] . ' website', $id );
+	$page  = seed_attach_file( $mockups . $pr['slug'] . '-page.webp', 'project-page-' . $pr['slug'], 'Full home page of the ' . $pr['title'] . ' website', $id );
+
+	$content = seed_blocks(
+		[
+			[ 'h2', 'About the project' ],
+			[ 'p', esc_html( $pr['about'] ) ],
+			[ 'h2', 'What I did' ],
+			[ 'ul', array_map( 'esc_html', $pr['did'] ) ],
+			[ 'h2', 'The challenge' ],
+			[ 'p', esc_html( $pr['challenge'] ) ],
+		]
+	);
+	if ( $page ) {
+		$content .= "\n\n" . seed_image_block( $page, 'The home page on desktop.' );
+	}
+	wp_update_post(
+		[
+			'ID'           => $id,
+			'post_content' => $content,
+		]
+	);
+
 	wp_set_object_terms( $id, [ seed_term( $pr['platform'], 'platform' ) ], 'platform' );
-	foreach ( [ 'role', 'client', 'company', 'year', 'stack', 'challenge' ] as $f ) {
+	foreach ( [ 'role', 'client', 'year', 'stack', 'challenge' ] as $f ) {
 		update_field( $f, $pr[ $f ], $id );
 	}
+	update_field( 'company', '', $id ); // The agency a project was built at is not shown.
+	update_field( 'live_url', $pr['url'], $id );
+	update_field( 'gallery', array_values( array_filter( [ $page ] ) ), $id );
 	update_field( 'featured', $i < 3 ? 1 : 0, $id );
-
-	$img = seed_attach(
-		seed_project_image( $pr['title'], $pr['platform'], $pr['color'], $i ),
-		'project-' . $pr['slug'],
-		'Placeholder mock-up of the ' . $pr['title'],
-		$id
-	);
-	set_post_thumbnail( $id, $img );
+	if ( $cover ) {
+		set_post_thumbnail( $id, $cover );
+	}
 }
-seed_log( count( $data['projects'] ) . ' placeholder projects with cover images.' );
+
+// Old placeholder projects: move to the trash (recoverable).
+foreach ( get_posts( [ 'post_type' => 'project', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids', 'exclude' => $keep ] ) as $old ) { // phpcs:ignore
+	if ( get_post_meta( $old, '_dawood_placeholder', true ) ) {
+		wp_trash_post( $old );
+	}
+}
+// Platform terms that no longer have projects (e.g. the old generic "WordPress").
+foreach ( get_terms( [ 'taxonomy' => 'platform', 'hide_empty' => false ] ) as $t ) {
+	if ( 0 === (int) $t->count ) {
+		wp_delete_term( $t->term_id, 'platform' );
+	}
+}
+seed_log( count( $data['projects'] ) . ' showcase projects with mock-ups.' );
 
 /* --------------------------------------------------------------------------
  * 4. Blog posts
@@ -557,7 +594,7 @@ $titles = array_merge(
 		'metadesc-post'               => '%%excerpt%%',
 		'metadesc-project'            => '%%excerpt%%',
 		'title-ptarchive-project'     => 'Work | Dawood Mehmood',
-		'metadesc-ptarchive-project'  => 'Selected WordPress, Shopify and HubSpot projects by Dawood Mehmood, built for agencies and clients in the US, UK, Canada and the Middle East.',
+		'metadesc-ptarchive-project'  => 'Selected WordPress, Elementor, Shopify, HubSpot and Webflow projects by Dawood Mehmood, built for clients in the US, UK, Canada and the Middle East.',
 		'metadesc-tax-platform'       => 'Projects by Dawood Mehmood built on %%term_title%%.',
 		'metadesc-tax-category'       => 'Articles about %%term_title%% by Dawood Mehmood.',
 		'noindex-tax-post_tag'        => true,

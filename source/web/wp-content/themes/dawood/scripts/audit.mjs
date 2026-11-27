@@ -23,7 +23,7 @@ const PAGES = {
 	home: '/',
 	about: '/about/',
 	work: '/work/',
-	project: '/work/investment-group-website/',
+	project: '/work/radstone-group/',
 	blog: '/blog/',
 	post: '/theme-json-design-system/',
 	contact: '/contact/',

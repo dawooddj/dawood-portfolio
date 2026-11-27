@@ -48,8 +48,8 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"is-style-tile avatar","backgroundColor":"mint","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-tile avatar has-mint-background-color has-background"><!-- wp:image {"width":"240px","height":"240px","sizeSlug":"full"} -->
-<figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/avatar.svg" alt="Illustrated portrait of Dawood Mehmood" width="240" height="240" style="width:240px;height:240px"/></figure>
+<div class="wp-block-group is-style-tile avatar has-mint-background-color has-background"><!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo $ill; ?>/avatar.svg" alt="Cartoon illustration of Dawood Mehmood" width="400" height="400"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"caption"} -->
