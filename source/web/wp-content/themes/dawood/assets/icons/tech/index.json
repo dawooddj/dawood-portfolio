@@ -29,5 +29,7 @@
 	"cloudflare": "Cloudflare",
 	"cpanel": "cPanel",
 	"python": "Python",
-	"jquery": "jQuery"
+	"jquery": "jQuery",
+	"nextdotjs": "Next.js",
+	"claude": "Claude"
 }

@@ -57,7 +57,7 @@ add_action(
 /**
  * Header links are custom URLs (/work/, /blog/…), which core doesn't mark as current.
  * Exact match → aria-current="page"; inside a section (a single project under /work/)
- * → the "is-section" class only, as aria-current must name the exact page.
+ * or a platform filter → the "is-section" class only, as aria-current must name the exact page.
  */
 add_filter(
 	'render_block_core/navigation-link',
@@ -74,7 +74,7 @@ add_filter(
 			return preg_replace( '/<a /', '<a aria-current="page" ', $html, 1 );
 		}
 
-		$in_section = ( '/work/' === $link_path && is_singular( 'project' ) )
+		$in_section = ( '/work/' === $link_path && ( is_singular( 'project' ) || is_tax( 'platform' ) ) )
 			|| ( '/blog/' === $link_path && ( is_singular( 'post' ) || is_category() || is_tag() ) );
 
 		return $in_section ? preg_replace( '/<a class="/', '<a class="is-section ', $html, 1 ) : $html;

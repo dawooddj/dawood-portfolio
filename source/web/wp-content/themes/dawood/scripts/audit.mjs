@@ -23,6 +23,7 @@ const PAGES = {
 	home: '/',
 	about: '/about/',
 	work: '/work/',
+	platform: '/work/platform/shopify/',
 	project: '/work/radstone-group/',
 	blog: '/blog/',
 	post: '/theme-json-design-system/',

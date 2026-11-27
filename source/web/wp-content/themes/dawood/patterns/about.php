@@ -15,7 +15,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- wp:columns {"align":"wide","className":"about-intro"} -->
 <div class="wp-block-columns alignwide about-intro"><!-- wp:column {"width":"62%"} -->
 <div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead">I'm a web engineer with 4+ years of building production websites for agencies and clients in the US, UK, Canada and the Middle East.</p>
+<p class="is-style-lead">I'm a front-end and WordPress developer with 4+ years of building production websites for agencies and clients in the US, UK, Canada and the Middle East. Building UI is what I do best.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -23,7 +23,11 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Before that I built Shopify stores, HubSpot landing pages and WooCommerce shops, turned a lot of Figma files into pixel-perfect pages, and cleaned up more hacked WordPress sites than I'd like to count. I hold a BS in Computer Science.</p>
+<p>I learned the front end the long way: from 2022 to 2024 I wrote every layout in plain HTML, CSS and JavaScript, by hand. Today I turn Figma designs into pixel-perfect pages in React, Next.js, WordPress or plain HTML and CSS, and I've built Shopify stores, HubSpot landing pages and WooCommerce shops along the way. I hold a BS in Computer Science.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That foundation is why AI tools make me faster, not careless. I work with Claude Code, OpenAI Codex and Google Antigravity every day: I plan the work, give the AI clear instructions, and review every line it writes, because I know what good HTML, CSS and JavaScript look like.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -69,10 +73,10 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:dawood/tech-stack {"name":"dawood/tech-stack","data":{"items":["wordpress","gutenberg","woocommerce","elementor","php","mysql","javascript","react","html5","css","sass","tailwindcss","bootstrap","mui","greensock","vite","git","github","shopify","hubspot","webflow","squarespace","figma","cloudflare","cpanel","python"],"_items":"field_dawood_tech_stack_items","variant":"grid","_variant":"field_dawood_tech_stack_variant","label":"Technologies","_label":"field_dawood_tech_stack_label"},"mode":"preview"} /-->
+<!-- wp:dawood/tech-stack {"name":"dawood/tech-stack","data":{"items":["wordpress","gutenberg","woocommerce","elementor","php","mysql","javascript","react","nextdotjs","html5","css","sass","tailwindcss","bootstrap","mui","greensock","vite","git","github","shopify","hubspot","webflow","squarespace","figma","cloudflare","cpanel","python","claude"],"_items":"field_dawood_tech_stack_items","variant":"grid","_variant":"field_dawood_tech_stack_variant","label":"Technologies","_label":"field_dawood_tech_stack_label"},"mode":"preview"} /-->
 
-<!-- wp:group {"className":"services","style":{"spacing":{"margin":{"top":"var:preset|spacing|32"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group services" style="margin-top:var(--wp--preset--spacing--32)"><!-- wp:group {"className":"is-style-tile","backgroundColor":"sun","layout":{"type":"default"}} -->
+<!-- wp:group {"className":"services is-six","style":{"spacing":{"margin":{"top":"var:preset|spacing|32"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group services is-six" style="margin-top:var(--wp--preset--spacing--32)"><!-- wp:group {"className":"is-style-tile","backgroundColor":"sun","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-tile has-sun-background-color has-background"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">CMS &amp; e-commerce</h3>
 <!-- /wp:heading -->
@@ -84,11 +88,21 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 
 <!-- wp:group {"className":"is-style-tile","backgroundColor":"mint","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-tile has-mint-background-color has-background"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Front end</h3>
+<h3 class="wp-block-heading">Front end &amp; UI</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Semantic HTML, modern CSS and Sass, JavaScript (ES6+), React, Tailwind, Bootstrap 5, GSAP, responsive design and WCAG accessibility.</p>
+<p>My strongest area. Semantic HTML, hand-written CSS and Sass, JavaScript (ES6+), React and Next.js, Tailwind, Bootstrap 5, Material UI, GSAP, responsive layouts and WCAG accessibility.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile","backgroundColor":"coral","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile has-coral-background-color has-background"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Figma to pixel-perfect code</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Figma designs turned into exact, responsive builds in React, Next.js, WordPress or plain HTML and CSS, with reusable components and design tokens.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -109,6 +123,16 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 
 <!-- wp:paragraph -->
 <p>Leading developer teams, code review, project planning, estimates and day-to-day client communication.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile","backgroundColor":"lime","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile has-lime-background-color has-background"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">AI-assisted development</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Claude Code, OpenAI Codex and Google Antigravity for planning, scaffolding, refactoring and debugging. I direct the AI and review every change, so it ships faster without cutting corners.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

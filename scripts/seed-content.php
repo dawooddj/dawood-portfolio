@@ -261,7 +261,7 @@ function seed_term( string $name, string $tax ): int {
  * ----------------------------------------------------------------------- */
 
 update_option( 'blogname', 'Dawood Mehmood' );
-update_option( 'blogdescription', 'Web engineer & WordPress team lead' );
+update_option( 'blogdescription', 'Front-end & WordPress team lead' );
 update_option( 'blog_public', 1 );
 update_option( 'timezone_string', 'Asia/Karachi' );
 update_option( 'date_format', 'j M Y' );
@@ -276,7 +276,7 @@ wp_update_user(
 		'first_name'   => 'Dawood',
 		'last_name'    => 'Mehmood',
 		'nickname'     => 'Dawood',
-		'description'  => 'Web engineer and WordPress team lead from Lahore. Custom themes, Gutenberg blocks, performance and security.',
+		'description'  => 'Front-end and WordPress team lead from Lahore. Pixel-perfect UI from Figma, custom themes, Gutenberg blocks, React and Next.js.',
 	]
 );
 update_user_meta( $admin_id, 'linkedin', 'https://www.linkedin.com/in/dawood-mehmood-web-dev/' );
@@ -508,7 +508,7 @@ $pages = [
 	'home'    => [
 		'title'   => 'Home',
 		'content' => '<!-- wp:pattern {"slug":"dawood/home"} /-->',
-		'seo'     => [ 'Dawood Mehmood | WordPress Developer & Team Lead', 'Web engineer and WordPress team lead in Lahore. Custom block themes, Gutenberg blocks, Shopify and HubSpot builds that are fast, accessible and secure.' ],
+		'seo'     => [ 'Dawood Mehmood | WordPress Developer & Team Lead', 'Front-end and WordPress team lead in Lahore. Pixel-perfect UI from Figma in WordPress, React and Next.js, built fast with AI tools and reviewed by hand.' ],
 	],
 	'about'   => [
 		'title'   => 'About',

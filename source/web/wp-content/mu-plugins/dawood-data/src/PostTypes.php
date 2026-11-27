@@ -15,6 +15,25 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'init',
 	static function (): void {
+		// Registered before the project type: its rewrite rules must come first, or
+		// /work/platform/{term}/ is read as an attachment of a project named "platform".
+		register_taxonomy(
+			'platform',
+			[ 'project' ],
+			[
+				'labels'            => [
+					'name'          => __( 'Platforms', 'dawood' ),
+					'singular_name' => __( 'Platform', 'dawood' ),
+					'add_new_item'  => __( 'Add new platform', 'dawood' ),
+				],
+				'public'            => true,
+				'hierarchical'      => true,
+				'show_in_rest'      => true,
+				'show_admin_column' => true,
+				'rewrite'           => [ 'slug' => 'work/platform', 'with_front' => false ],
+			]
+		);
+
 		register_post_type(
 			'project',
 			[
@@ -33,23 +52,6 @@ add_action(
 				'menu_position' => 5,
 				'show_in_rest'  => true,
 				'supports'      => [ 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'page-attributes', 'custom-fields' ],
-			]
-		);
-
-		register_taxonomy(
-			'platform',
-			[ 'project' ],
-			[
-				'labels'            => [
-					'name'          => __( 'Platforms', 'dawood' ),
-					'singular_name' => __( 'Platform', 'dawood' ),
-					'add_new_item'  => __( 'Add new platform', 'dawood' ),
-				],
-				'public'            => true,
-				'hierarchical'      => true,
-				'show_in_rest'      => true,
-				'show_admin_column' => true,
-				'rewrite'           => [ 'slug' => 'work/platform', 'with_front' => false ],
 			]
 		);
 

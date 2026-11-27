@@ -1,0 +1,58 @@
+// Platform tabs on the work archive (blocks/platform-tabs/render.php).
+@use 'abstracts' as *;
+
+.platform-tabs {
+	margin-block-start: space(24);
+
+	.list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: space(10);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.tab {
+		@include chip;
+		padding: space(8) space(14);
+		font-weight: 600;
+		transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+
+		&:hover {
+			background: color(sun);
+			color: color(contrast);
+			box-shadow: shadow(hard-sm);
+			transform: translate(-2px, -2px);
+		}
+
+		&[aria-current='page'] {
+			background: color(contrast);
+			color: color(base);
+			box-shadow: none;
+			transform: none;
+		}
+	}
+
+	.count {
+		display: inline-grid;
+		place-items: center;
+		min-inline-size: 1.6em;
+		padding: 0 space(4);
+		background: color(base);
+		color: color(contrast);
+		border: bw(width-sm) solid color(contrast);
+		border-radius: radius(pill);
+		font-size: 0.85em;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tab {
+			transition: none;
+
+			&:hover {
+				transform: none;
+			}
+		}
+	}
+}

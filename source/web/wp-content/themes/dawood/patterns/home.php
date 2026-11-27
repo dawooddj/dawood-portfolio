@@ -28,7 +28,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead">I'm Dawood Mehmood, a web engineer and WordPress team lead in Lahore. I build custom themes, Gutenberg blocks, Shopify stores and HubSpot pages for agencies and their clients.</p>
+<p class="is-style-lead">I'm Dawood Mehmood, a front-end and WordPress team lead in Lahore. I turn Figma designs into pixel-perfect sites in WordPress, React and Next.js, and use AI tools like Claude Code to ship them faster.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|24"}}}} -->
@@ -96,7 +96,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <h2 class="wp-block-heading is-style-eyebrow">Daily toolkit</h2>
 <!-- /wp:heading -->
 
-<!-- wp:dawood/tech-stack {"name":"dawood/tech-stack","data":{"items":["wordpress","gutenberg","php","javascript","sass","react","woocommerce","shopify","hubspot","figma","git","greensock"],"_items":"field_dawood_tech_stack_items","variant":"grid","_variant":"field_dawood_tech_stack_variant","label":"Tools I use daily","_label":"field_dawood_tech_stack_label"},"mode":"preview"} /--></div>
+<!-- wp:dawood/tech-stack {"name":"dawood/tech-stack","data":{"items":["wordpress","gutenberg","php","javascript","sass","react","nextdotjs","tailwindcss","shopify","figma","git","claude"],"_items":"field_dawood_tech_stack_items","variant":"grid","_variant":"field_dawood_tech_stack_variant","label":"Tools I use daily","_label":"field_dawood_tech_stack_label"},"mode":"preview"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"is-style-tile world","layout":{"type":"default"}} -->
@@ -172,12 +172,26 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Four things I'm hired for</h2>
+<h2 class="wp-block-heading">Six things I'm hired for</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"services js-animate anim-batch anim-children","layout":{"type":"default"}} -->
-<div class="wp-block-group services js-animate anim-batch anim-children"><!-- wp:group {"className":"is-style-tile","layout":{"type":"default"}} -->
+<!-- wp:group {"className":"services is-six js-animate anim-batch anim-children","layout":{"type":"default"}} -->
+<div class="wp-block-group services is-six js-animate anim-batch anim-children"><!-- wp:group {"className":"is-style-tile","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile"><!-- wp:image {"width":"56px","height":"42px","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/layout.svg" alt="" width="56" height="42" style="width:56px;height:42px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Front end &amp; UI</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Figma designs turned into pixel-perfect, responsive UI in React, Next.js or hand-written HTML, CSS and Sass, with Tailwind, Bootstrap or Material UI.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-tile"><!-- wp:image {"width":"56px","height":"42px","sizeSlug":"full"} -->
 <figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/code-window.svg" alt="" width="56" height="42" style="width:56px;height:42px"/></figure>
 <!-- /wp:image -->
@@ -230,6 +244,20 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 
 <!-- wp:paragraph -->
 <p>Hacked-site clean-ups, malware removal and hardening, plus hosting, DNS, SSL and safe migrations.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile"><!-- wp:image {"width":"56px","height":"48px","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/ai-chat.svg" alt="" width="56" height="48" style="width:56px;height:48px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">AI-assisted delivery</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Claude Code, OpenAI Codex and Google Antigravity in a reviewed workflow: faster builds and refactors, with every line checked by someone who knows the code.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

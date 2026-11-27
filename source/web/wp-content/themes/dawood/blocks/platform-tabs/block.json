@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dawood/platform-tabs",
+	"title": "Platform tabs",
+	"description": "Tabs that filter the work archive by platform: All plus one tab per platform, with the current one highlighted.",
+	"category": "dawood",
+	"icon": "category",
+	"textdomain": "dawood",
+	"acf": { "mode": "preview", "renderTemplate": "render.php" },
+	"supports": { "html": false, "customClassName": true, "multiple": false }
+}

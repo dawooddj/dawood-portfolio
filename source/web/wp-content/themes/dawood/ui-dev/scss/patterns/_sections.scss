@@ -31,6 +31,11 @@
 		margin: 0 !important; // stylelint-disable-line declaration-no-important -- overrides WordPress inline or layout styles
 	}
 
+	// Six tiles: three per row on wide screens (3 + 3) instead of an uneven 4 + 2.
+	&.is-six {
+		grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+	}
+
 	.wp-block-image {
 		inline-size: 3.5rem;
 		margin: 0 0 space(16);

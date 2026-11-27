@@ -18,6 +18,7 @@
 				"javascript": "JavaScript",
 				"typescript": "TypeScript",
 				"react": "React",
+				"nextdotjs": "Next.js",
 				"html5": "HTML5",
 				"css": "CSS",
 				"sass": "Sass",
@@ -39,7 +40,8 @@
 				"cloudflare": "Cloudflare",
 				"cpanel": "cPanel",
 				"python": "Python",
-				"jquery": "jQuery"
+				"jquery": "jQuery",
+				"claude": "Claude Code"
 			},
 			"layout": "horizontal",
 			"return_format": "value",
