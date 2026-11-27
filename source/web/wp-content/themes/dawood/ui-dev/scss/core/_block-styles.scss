@@ -1,0 +1,96 @@
+// CSS for the core block styles registered in inc/setup.php.
+// (Surface styles live in core/_surfaces.scss.)
+@use 'abstracts' as *;
+
+// Group → Tile: the bento building block.
+.wp-block-group.is-style-tile {
+	@include tile;
+	position: relative;
+	padding: space(24);
+
+	&.has-background {
+		background-color: role(bg);
+	}
+}
+
+.wp-block-group.is-style-card {
+	@include card;
+	padding: space(32);
+}
+
+// Eyebrow: mono label with a small accent square.
+// Doubled class: beats WordPress's `:root :where(h2)` heading styles (same specificity otherwise).
+.is-style-eyebrow.is-style-eyebrow {
+	@include type(label);
+	display: flex;
+	align-items: center;
+	gap: space(10);
+	margin: 0;
+	color: role(fg);
+
+	&::before {
+		content: '';
+		flex: none;
+		inline-size: 0.7em;
+		block-size: 0.7em;
+		background: role(accent);
+		border: 2px solid role(border);
+	}
+}
+
+.is-style-lead {
+	@include type(lead);
+	color: role(muted);
+}
+
+// Sticker: a tilted chip ("Available for work").
+p.is-style-sticker {
+	@include type(label);
+	display: inline-flex;
+	align-items: center;
+	gap: space(8);
+	inline-size: fit-content;
+	margin: 0;
+	padding: space(8) space(14);
+	background: color(sun);
+	color: color(contrast);
+	border: bw(width-sm) solid color(contrast);
+	border-radius: radius(pill);
+	box-shadow: shadow(hard-sm);
+	rotate: -2deg;
+}
+
+// Image → Framed.
+.wp-block-image.is-style-framed img {
+	border: bw() solid role(border);
+	border-radius: radius(base);
+	box-shadow: shadow(hard);
+}
+
+// List → Square bullets.
+.is-style-squares {
+	@include reset-list;
+	display: grid;
+	gap: space(10);
+
+	li {
+		position: relative;
+		padding-inline-start: 1.5em;
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset-inline-start: 0;
+			inset-block-start: 0.45em;
+			inline-size: 0.6em;
+			block-size: 0.6em;
+			background: role(accent);
+			border: 2px solid role(border);
+		}
+	}
+}
+
+// Lead paragraph followed by content (Contact intro).
+.is-style-lead + * {
+	margin-block-start: space(24);
+}

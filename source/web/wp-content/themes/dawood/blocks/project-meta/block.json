@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dawood/project-meta",
+	"title": "Project details",
+	"description": "Role, year, client, stack and live link of the current project.",
+	"category": "dawood",
+	"icon": "info-outline",
+	"textdomain": "dawood",
+	"usesContext": ["postId", "postType"],
+	"acf": { "mode": "preview", "renderTemplate": "render.php" },
+	"supports": { "html": false, "customClassName": true, "align": ["wide"] }
+}

@@ -1,0 +1,178 @@
+// Home bento grid (patterns/home.php). The tiles are core Groups (Tile style) with short
+// child classes, so their text stays editable in the block editor; placement lives here.
+//
+// Container-aware: the grid reshapes to the width it gets, not the screen width.
+@use 'abstracts' as *;
+
+.bento {
+	@include container(bento);
+
+	> .grid {
+		display: grid;
+		gap: space(20);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-areas: 'intro intro' 'avatar avatar' 'now now' 'years sites' 'stack stack' 'world world' 'craft craft';
+
+		> * {
+			margin: 0 !important; // flow layout margins don't apply inside a grid
+		}
+	}
+
+	@include cq(md, bento) {
+		> .grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-areas:
+				'intro intro'
+				'avatar now'
+				'years sites'
+				'stack stack'
+				'world craft';
+		}
+	}
+
+	@include cq(lg, bento) {
+		> .grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-areas:
+				'intro intro intro avatar'
+				'intro intro intro now'
+				'years sites stack stack'
+				'world craft stack stack';
+		}
+	}
+
+	@each $area in (intro, avatar, now, years, sites, stack, world, craft) {
+		.#{$area} {
+			grid-area: $area;
+		}
+	}
+
+	// Big intro tile: the H1 lives here.
+	.intro {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: space(24);
+		padding: space(32);
+		overflow: hidden;
+
+		h1 {
+			@include type(display);
+			max-inline-size: 13ch;
+			margin: 0;
+			font-size: min(var(--wp--custom--type--display), 11cqi);
+		}
+
+		.mark {
+			background: color(sun);
+			padding-inline: 0.08em;
+			box-decoration-break: clone;
+		}
+
+		.is-style-lead {
+			max-inline-size: 44ch;
+			margin: 0;
+			color: role(fg);
+		}
+
+		.deco {
+			position: absolute;
+			inset-block-start: space(24);
+			inset-inline-end: space(24);
+			inline-size: clamp(4rem, 12cqi, 7.5rem);
+			rotate: 12deg;
+
+			@container bento (width < 45rem) {
+				display: none;
+			}
+		}
+	}
+
+	.avatar {
+		padding: 0;
+		overflow: hidden;
+
+		figure {
+			margin: 0;
+		}
+
+		img {
+			inline-size: 100%;
+			block-size: 100%;
+			aspect-ratio: 1;
+			object-fit: cover;
+		}
+
+		.caption {
+			position: absolute;
+			inset-block-end: space(14);
+			inset-inline-start: space(14);
+			margin: 0;
+			padding: space(4) space(10);
+			background: color(base);
+			border: bw(width-sm) solid color(contrast);
+			border-radius: radius(pill);
+			font-family: font(mono);
+			font-size: var(--wp--custom--type--caption);
+		}
+	}
+
+	.now {
+		display: flex;
+		flex-direction: column;
+		gap: space(10);
+
+		p {
+			margin: 0;
+		}
+
+		.role {
+			@include type(title-xs);
+		}
+	}
+
+	// Number tiles: one huge number and a caption.
+	:is(.years, .sites) {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: space(8);
+		min-block-size: 9rem;
+
+		.number {
+			@include type(title-lg);
+			margin: 0;
+		}
+
+		p {
+			margin: 0;
+		}
+	}
+
+	.stack {
+		display: flex;
+		flex-direction: column;
+		gap: space(16);
+	}
+
+	:is(.world, .craft) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: space(16);
+
+		.wp-block-image {
+			inline-size: 5.5rem;
+			margin: 0;
+		}
+
+		h2 {
+			@include type(title-xs);
+			margin: 0 0 space(8);
+		}
+
+		p {
+			margin: 0;
+		}
+	}
+}

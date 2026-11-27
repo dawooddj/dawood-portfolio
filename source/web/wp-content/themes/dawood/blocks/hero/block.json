@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dawood/hero",
+	"title": "Hero",
+	"description": "Intro section with eyebrow, heading, text, photo and up to two buttons.",
+	"category": "dawood",
+	"icon": "cover-image",
+	"keywords": ["hero", "intro", "banner"],
+	"textdomain": "dawood",
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	},
+	"supports": {
+		"anchor": true,
+		"align": ["wide", "full"],
+		"html": false,
+		"customClassName": true
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"example": {
+		"attributes": {
+			"mode": "preview",
+			"data": {
+				"eyebrow": "Web Engineer · WordPress Team Lead",
+				"heading": "Hi, I'm Dawood Mehmood.",
+				"intro": "I build fast, secure WordPress, Shopify and HubSpot websites for agencies and clients worldwide."
+			}
+		}
+	}
+}

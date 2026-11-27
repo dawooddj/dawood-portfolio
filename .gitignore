@@ -1,0 +1,26 @@
+# --- WordPress: only our own code is tracked --------------------------------
+# Core, uploads, third-party plugins and wp-config.php stay out of Git.
+/source/web/*
+!/source/web/wp-content/
+/source/web/wp-content/*
+!/source/web/wp-content/themes/
+/source/web/wp-content/themes/*
+!/source/web/wp-content/themes/dawood/
+!/source/web/wp-content/mu-plugins/
+/source/web/wp-content/mu-plugins/*
+!/source/web/wp-content/mu-plugins/00-dawood-loader.php
+!/source/web/wp-content/mu-plugins/dawood-data/
+
+# --- Dependencies & build output ---------------------------------------------
+node_modules/
+/source/vendor/
+/source/web/wp-content/themes/dawood/ui/
+
+# --- Local / OS / editor ------------------------------------------------------
+.env
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+*.sql
+*.sql.gz

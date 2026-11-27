@@ -1,0 +1,12 @@
+// Editor-only tweaks. Loaded in the editor iframe after main.scss.
+@use 'abstracts' as *;
+
+.dawood-block-placeholder {
+	padding: space(24);
+	border: 1px dashed role(muted);
+	border-radius: radius(md);
+	background: color(surface);
+	color: role(muted);
+	font-size: fs(sm);
+	text-align: center;
+}

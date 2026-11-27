@@ -1,0 +1,6 @@
+// One @use per custom block. Styles live next to the block: blocks/<name>/style.scss.
+@use '../../blocks/hero/style' as hero;
+@use '../../blocks/logo/style' as logo;
+@use '../../blocks/tech-stack/style' as tech-stack;
+@use '../../blocks/experience/style' as experience;
+@use '../../blocks/project-meta/style' as project-meta;

@@ -1,0 +1,85 @@
+{
+	"key": "group_dawood_block_hero",
+	"title": "Block: Hero",
+	"fields": [
+		{
+			"key": "field_dawood_hero_eyebrow",
+			"label": "Eyebrow",
+			"name": "eyebrow",
+			"type": "text",
+			"instructions": "Short line above the heading, e.g. your job title.",
+			"required": 0,
+			"maxlength": 80
+		},
+		{
+			"key": "field_dawood_hero_heading",
+			"label": "Heading",
+			"name": "heading",
+			"type": "text",
+			"required": 1
+		},
+		{
+			"key": "field_dawood_hero_heading_level",
+			"label": "Heading level",
+			"name": "heading_level",
+			"type": "button_group",
+			"instructions": "Use H1 only once per page (normally the home page hero).",
+			"choices": {
+				"h1": "H1",
+				"h2": "H2"
+			},
+			"default_value": "h1",
+			"return_format": "value",
+			"layout": "horizontal"
+		},
+		{
+			"key": "field_dawood_hero_intro",
+			"label": "Intro",
+			"name": "intro",
+			"type": "textarea",
+			"rows": 3,
+			"new_lines": ""
+		},
+		{
+			"key": "field_dawood_hero_photo",
+			"label": "Photo",
+			"name": "photo",
+			"type": "image",
+			"return_format": "array",
+			"preview_size": "medium",
+			"library": "all"
+		},
+		{
+			"key": "field_dawood_hero_primary_cta",
+			"label": "Primary button",
+			"name": "primary_cta",
+			"type": "link",
+			"return_format": "array"
+		},
+		{
+			"key": "field_dawood_hero_secondary_cta",
+			"label": "Secondary button",
+			"name": "secondary_cta",
+			"type": "link",
+			"return_format": "array"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "block",
+				"operator": "==",
+				"value": "dawood/hero"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Fields for the dawood/hero block (theme: blocks/hero).",
+	"show_in_rest": 0
+}

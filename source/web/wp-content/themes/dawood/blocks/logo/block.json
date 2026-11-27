@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dawood/logo",
+	"title": "Logo",
+	"description": "The dawooddev vector logo, linked to the home page.",
+	"category": "dawood",
+	"icon": "admin-site-alt3",
+	"textdomain": "dawood",
+	"acf": { "mode": "preview", "renderTemplate": "render.php" },
+	"supports": { "html": false, "customClassName": true }
+}

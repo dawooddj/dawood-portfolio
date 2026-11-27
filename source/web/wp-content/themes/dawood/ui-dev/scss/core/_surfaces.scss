@@ -1,0 +1,107 @@
+// Semantic colour roles + surfaces (LLF "surface contract", block-theme version).
+//
+// Components never use a palette colour directly: they use role(fg), role(muted),
+// role(border), role(accent)… Anything that sets a background re-themes the roles inside it:
+// - Group → Styles: Surface Subtle / Inverse / Accent (inc/setup.php),
+// - any block with a palette background colour (has-*-background-color),
+// so text, links, eyebrows and shadows stay readable on every tile colour.
+@use 'abstracts' as *;
+
+// Paper: the default. Ink on paper.
+@mixin paper-roles($bg: base) {
+	--surface-bg: #{color($bg)};
+	--surface-fg: #{color(contrast)};
+	--surface-muted: #{color(muted)};
+	--surface-border: #{color(border)};
+	--surface-accent: #{color(accent)};
+	--surface-accent-fg: #{color(accent-contrast)};
+	--surface-card: #{color(base)};
+	--surface-shadow: #{color(contrast)};
+}
+
+// Light colour tile (sun, coral…): everything ink, as cobalt fails contrast on some of them.
+@mixin tint-roles($bg) {
+	--surface-bg: #{color($bg)};
+	--surface-fg: #{color(contrast)};
+	--surface-muted: #{color(contrast)};
+	--surface-accent: #{color(contrast)};
+	--surface-accent-fg: #{color(base)};
+}
+
+// Ink: paper text, sun accents, sun shadows (an ink shadow would vanish).
+@mixin ink-roles {
+	--surface-bg: #{color(contrast)};
+	--surface-fg: #{color(base)};
+	--surface-muted: #{fade(color(base), 0.78)};
+	--surface-border: #{color(base)};
+	--surface-accent: #{color(sun)};
+	--surface-accent-fg: #{color(contrast)};
+	--surface-card: #{shift(color(contrast), 0.08)};
+	--surface-shadow: #{color(sun)};
+}
+
+// Cobalt: white text, sun accents, ink borders and shadows.
+@mixin cobalt-roles {
+	--surface-bg: #{color(accent)};
+	--surface-fg: #{color(accent-contrast)};
+	--surface-muted: #{color(accent-contrast)};
+	--surface-border: #{color(contrast)};
+	--surface-accent: #{color(sun)};
+	--surface-accent-fg: #{color(contrast)};
+	--surface-shadow: #{color(contrast)};
+}
+
+@mixin paint {
+	background-color: role(bg);
+	color: role(fg);
+}
+
+:root {
+	@include paper-roles;
+}
+
+.is-style-surface-subtle {
+	@include paper-roles(surface);
+	@include paint;
+}
+
+.is-style-surface-inverse,
+.has-contrast-background-color {
+	@include ink-roles;
+}
+
+.is-style-surface-inverse {
+	@include paint;
+}
+
+.is-style-surface-accent,
+.has-accent-background-color {
+	@include cobalt-roles;
+}
+
+.is-style-surface-accent {
+	@include paint;
+}
+
+@each $name in $tile-colors {
+	.has-#{$name}-background-color {
+		@include tint-roles($name);
+	}
+}
+
+// Surfaces need inner space; use the semantic section spacing.
+:is(.is-style-surface-subtle, .is-style-surface-inverse, .is-style-surface-accent) {
+	padding-block: space(section-sm);
+}
+
+// Links and buttons follow the surface.
+:is(.is-style-surface-inverse, .is-style-surface-accent, .has-contrast-background-color, .has-accent-background-color) {
+	a:where(:not(.wp-element-button)) {
+		color: role(fg);
+	}
+
+	.wp-element-button:where(:not(.is-style-outline *)) {
+		background-color: role(accent);
+		color: role(accent-fg);
+	}
+}

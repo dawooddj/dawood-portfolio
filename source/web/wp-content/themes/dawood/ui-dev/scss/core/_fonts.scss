@@ -1,0 +1,4 @@
+// Web fonts are self-hosted (assets/fonts, copied by npm run assets) and registered in
+// theme.json (settings.typography.fontFamilies[].fontFace), so WordPress prints the
+// @font-face rules for the front end and the editor. The heading font is preloaded
+// in inc/head.php. Use them through font(primary | secondary | mono).

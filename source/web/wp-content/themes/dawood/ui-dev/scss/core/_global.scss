@@ -1,0 +1,99 @@
+@use 'abstracts' as *;
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-block-start: 6rem; // anchor targets clear the sticky header
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	// Dotted "grid paper": a quiet texture behind the tiles.
+	background-image: radial-gradient(#{fade(color(contrast), 0.13)} 1px, transparent 1.2px);
+	background-size: 22px 22px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	text-wrap: balance;
+}
+
+p,
+li {
+	text-wrap: pretty;
+}
+
+a {
+	@include transition(color, background-color, text-decoration-color);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+
+	&:hover {
+		text-decoration-thickness: 3px;
+	}
+}
+
+// Visible, thick focus: an ink outline plus a sun halo works on every surface.
+:focus-visible {
+	outline: 3px solid color(contrast);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 6px color(sun);
+}
+
+::selection {
+	background: color(sun);
+	color: color(contrast);
+}
+
+.site-main {
+	padding-block: space(40) space(section-sm);
+}
+
+// Page and archive intro.
+.page-header {
+	margin-block-end: space(56);
+
+	:is(h1, .wp-block-post-title) {
+		@include type(title-lg);
+		margin-block: space(16) 0;
+	}
+
+	.is-style-lead {
+		max-inline-size: 46ch;
+	}
+}
+
+// Content flow: comfortable reading for posts and case studies.
+.entry-content {
+	> * + * {
+		margin-block-start: space(24);
+	}
+
+	> :is(h2, h3) {
+		margin-block-start: space(56);
+	}
+
+	h2 {
+		@include type(title-sm);
+	}
+
+	h3 {
+		@include type(title-xs);
+	}
+
+	:not(pre) > code {
+		padding: 0.1em 0.35em;
+		background: color(sun);
+		color: color(contrast);
+		border: 1px solid color(contrast);
+		border-radius: radius(xs);
+		font-family: font(mono);
+		font-size: 0.875em;
+	}
+
+	pre {
+		overflow-x: auto;
+	}
+}

@@ -1,0 +1,16 @@
+/*
+Theme Name: Dawood
+Theme URI: https://dawooddev.com/
+Author: Dawood Mehmood
+Author URI: https://www.linkedin.com/in/dawood-mehmood-web-dev/
+Description: Personal CV and portfolio block theme for Dawood Mehmood. Styles are built with Vite + SCSS into /ui. Design tokens live in theme.json.
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 8.3
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: dawood
+*/
+
+/* Intentionally empty: all CSS is compiled from ui-dev/scss into ui/ (see inc/assets.php). */

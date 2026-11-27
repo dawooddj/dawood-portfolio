@@ -1,0 +1,23 @@
+// Start state for GSAP animations (ui-dev/scripts/core/animations).
+//
+// Items are hidden with CSS *before* the JS runs, so there's no flash of content that then
+// jumps. GSAP reveals them with autoAlpha. Content is never hidden when:
+// - the visitor prefers reduced motion,
+// - JS hasn't added `html.js` (inline script in inc/assets.php),
+// - the fail-safe added `html.anim-off` (JS failed or took longer than 4 s),
+// - we're inside the block editor.
+@media (prefers-reduced-motion: no-preference) {
+	html.js:not(.anim-off) body:not(.editor-styles-wrapper) {
+		.js-animate-item,
+		.js-animate.anim-children > *,
+		:is(.js-animate, .js-animate-reset):not(.anim-children):not(:has(.js-animate-item)) {
+			visibility: hidden;
+		}
+	}
+}
+
+// SplitText line masks: keep descenders (g, y, p) visible while the lines slide.
+.split-line {
+	padding-bottom: 0.08em;
+	margin-bottom: -0.08em;
+}

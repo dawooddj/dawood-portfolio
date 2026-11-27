@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 44" width="268" height="44" fill="none" stroke-width="6" stroke-linecap="butt" stroke-linejoin="miter">
+	<title>dawooddev</title>
+	<g stroke="#121212">
+		<circle cx="12" cy="27" r="9"/><path d="M21 4v32"/>
+		<circle cx="42" cy="27" r="9"/><path d="M51 18v18"/>
+		<path d="M59 18l6 16 6-12 6 12 6-16" stroke-linejoin="bevel"/>
+		<circle cx="98" cy="27" r="9"/>
+		<circle cx="125" cy="27" r="9"/>
+		<circle cx="152" cy="27" r="9"/><path d="M161 4v32"/>
+	</g>
+	<rect x="176" y="7" width="88" height="34" fill="#121212" stroke="none"/>
+	<rect x="172" y="3" width="88" height="34" fill="#3a3af5" stroke="#121212" stroke-width="3"/>
+	<g stroke="#fff" stroke-width="4.5">
+		<circle cx="190" cy="24" r="6.5"/><path d="M196.5 8v23"/>
+		<path d="M207.5 24h13a6.5 6.5 0 1 0-1.9 4.6"/>
+		<path d="M229 17l6.5 14 6.5-14"/>
+	</g>
+	<rect x="247" y="26" width="5" height="5" fill="#fff" stroke="none"/>
+</svg>

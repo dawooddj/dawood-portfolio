@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dawood/tech-stack",
+	"title": "Tech stack",
+	"description": "Technology logos with labels (Simple Icons, CC0).",
+	"category": "dawood",
+	"icon": "screenoptions",
+	"keywords": ["skills", "icons", "technologies"],
+	"textdomain": "dawood",
+	"acf": { "mode": "preview", "renderTemplate": "render.php" },
+	"supports": { "anchor": true, "html": false, "customClassName": true, "align": ["wide"] }
+}

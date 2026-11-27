@@ -1,0 +1,201 @@
+// Adjustments to core blocks that theme.json can't express.
+@use 'abstracts' as *;
+
+// Buttons: a hard shadow that "presses" on click.
+.wp-element-button,
+.wp-block-button__link {
+	@include transition(transform, box-shadow, background-color, color);
+	display: inline-flex;
+	align-items: center;
+	gap: space(8);
+
+	&:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: shadow(hard);
+	}
+
+	&:active {
+		transform: translate(3px, 3px);
+		box-shadow: none;
+	}
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	background: role(card);
+	color: role(fg);
+	border: bw() solid role(border);
+
+	&:hover {
+		background: color(sun);
+		color: color(contrast);
+	}
+}
+
+// Query Loop cards (projects, blog posts): tiles with one stretched link (the title).
+.wp-block-post-template.is-layout-grid {
+	gap: space(32);
+
+	> li {
+		@include tile;
+		@include lift;
+		@include container(card);
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: space(10);
+		overflow: hidden;
+		padding: 0 0 space(24);
+
+		> :not(.wp-block-post-featured-image) {
+			margin-inline: space(24);
+		}
+	}
+
+	// Rotate tile colours, so a grid never looks like a template.
+	> li:nth-child(5n + 1) {
+		--card-tint: #{color(sun)};
+	}
+
+	> li:nth-child(5n + 2) {
+		--card-tint: #{color(mint)};
+	}
+
+	> li:nth-child(5n + 3) {
+		--card-tint: #{color(lilac)};
+	}
+
+	> li:nth-child(5n + 4) {
+		--card-tint: #{color(coral)};
+	}
+
+	> li:nth-child(5n + 5) {
+		--card-tint: #{color(sky)};
+	}
+
+	.wp-block-post-featured-image {
+		margin: 0 0 space(8);
+		background: var(--card-tint, #{color(surface)});
+		border-block-end: bw() solid role(border);
+
+		img {
+			inline-size: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.wp-block-post-title {
+		@include type(title-xs);
+		@include stretched-link;
+		margin-block: 0;
+
+		a {
+			text-decoration: none;
+		}
+	}
+
+	> li:hover .wp-block-post-title a {
+		text-decoration: underline;
+	}
+
+	.wp-block-post-excerpt {
+		margin-block: 0;
+		color: role(muted);
+
+		p {
+			margin: 0;
+		}
+	}
+}
+
+// Terms (platform, tags) as chips. Kept above the stretched link so they stay clickable.
+.wp-block-post-terms {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	gap: space(8);
+
+	a {
+		@include chip;
+
+		&:hover {
+			background: color(sun);
+			color: color(contrast);
+		}
+	}
+
+	.wp-block-post-terms__separator {
+		display: none;
+	}
+}
+
+.wp-block-tag-cloud {
+	display: flex;
+	flex-wrap: wrap;
+	gap: space(10);
+
+	a {
+		@include chip;
+		font-size: var(--wp--custom--type--caption) !important; // core prints inline sizes
+
+		&:hover {
+			background: color(sun);
+			color: color(contrast);
+		}
+	}
+}
+
+.wp-block-query-pagination {
+	gap: space(10);
+	margin-block-start: space(56);
+
+	a,
+	.current {
+		@include chip;
+	}
+
+	.current {
+		background: color(contrast);
+		color: color(base);
+	}
+}
+
+// Featured image on single posts and projects.
+.single-media img {
+	border: bw() solid role(border);
+	border-radius: radius(base);
+	box-shadow: shadow(hard-lg);
+}
+
+// Previous / next links on single posts.
+.post-nav {
+	margin-block-start: space(56);
+	padding-block-start: space(24);
+	border-block-start: bw() solid role(border);
+	font-family: font(secondary);
+	font-weight: 700;
+}
+
+.wp-block-separator {
+	border-block-start-width: bw();
+	opacity: 1;
+}
+
+// Mobile navigation overlay.
+.wp-block-navigation__responsive-container.is-menu-open {
+	padding: space(24);
+
+	.wp-block-navigation__responsive-container-content {
+		@include type(title-sm);
+		gap: space(16);
+	}
+}
+
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close {
+	padding: space(8);
+	background: role(card);
+	border: bw(width-sm) solid role(border);
+	border-radius: radius(sm);
+	box-shadow: shadow(hard-sm);
+}

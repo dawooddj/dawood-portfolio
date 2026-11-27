@@ -1,0 +1,63 @@
+// Hero block (blocks/hero/render.php). Short child classes, no BEM.
+//
+// Container-aware: the two-column layout depends on the width the block gets (full page,
+// wide or a narrow column), not on the screen width.
+@use 'abstracts' as *;
+
+.hero {
+	@include container(hero);
+	padding-block: space(section-md);
+
+	.inner {
+		display: grid;
+		gap: space(40);
+		align-items: center;
+	}
+
+	&.has-media {
+		@include cq(md, hero) {
+			.inner {
+				grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+				gap: space(64);
+			}
+		}
+	}
+
+	.eyebrow {
+		@include type(label);
+		margin: 0;
+		color: role(accent);
+	}
+
+	.title {
+		@include type(display);
+		margin-block: space(16) 0;
+		// Never wider than the container allows, even if the display size would be larger.
+		font-size: min(var(--wp--custom--type--display), 12cqi);
+	}
+
+	.intro {
+		@include type(lead);
+		max-inline-size: 42ch;
+		margin-block: space(24) 0;
+		color: role(muted);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: space(16);
+		margin-block-start: space(32);
+	}
+
+	.media {
+		margin: 0;
+	}
+
+	.photo {
+		inline-size: 100%;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border-radius: radius(xl);
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"compilerOptions": {
+		"baseUrl": ".",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"target": "ES2022",
+		"paths": {
+			"@@js/*": ["ui-dev/scripts/*"],
+			"@@uiDev/*": ["ui-dev/*"],
+			"@@blocks/*": ["blocks/*"],
+			"@@nm/*": ["node_modules/*"]
+		}
+	},
+	"include": ["ui-dev/**/*", "blocks/**/*"],
+	"exclude": ["node_modules", "ui"]
+}

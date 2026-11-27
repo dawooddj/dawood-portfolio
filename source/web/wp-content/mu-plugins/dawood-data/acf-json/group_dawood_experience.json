@@ -1,0 +1,119 @@
+{
+	"key": "group_dawood_experience",
+	"title": "Role details",
+	"fields": [
+		{
+			"key": "field_dawood_experience_company",
+			"label": "Company",
+			"name": "company",
+			"type": "text",
+			"required": 1
+		},
+		{
+			"key": "field_dawood_experience_company_url",
+			"label": "Company website",
+			"name": "company_url",
+			"type": "url"
+		},
+		{
+			"key": "field_dawood_experience_location",
+			"label": "Location",
+			"name": "location",
+			"type": "text",
+			"instructions": "e.g. Lahore, Pakistan"
+		},
+		{
+			"key": "field_dawood_experience_work_mode",
+			"label": "Work mode",
+			"name": "work_mode",
+			"type": "select",
+			"choices": {
+				"onsite": "On-site",
+				"remote": "Remote",
+				"hybrid": "Hybrid"
+			},
+			"default_value": "onsite",
+			"return_format": "array",
+			"ui": 0
+		},
+		{
+			"key": "field_dawood_experience_employment_type",
+			"label": "Employment type",
+			"name": "employment_type",
+			"type": "select",
+			"choices": {
+				"full-time": "Full-time",
+				"part-time": "Part-time",
+				"contract": "Contract",
+				"internship": "Internship"
+			},
+			"default_value": "full-time",
+			"return_format": "array",
+			"ui": 0
+		},
+		{
+			"key": "field_dawood_experience_start_date",
+			"label": "Start date",
+			"name": "start_date",
+			"type": "date_picker",
+			"instructions": "Use the date printed on the experience letter.",
+			"required": 1,
+			"display_format": "F Y",
+			"return_format": "Ymd",
+			"first_day": 1
+		},
+		{
+			"key": "field_dawood_experience_current",
+			"label": "Current role",
+			"name": "current",
+			"type": "true_false",
+			"ui": 1,
+			"default_value": 0
+		},
+		{
+			"key": "field_dawood_experience_end_date",
+			"label": "End date",
+			"name": "end_date",
+			"type": "date_picker",
+			"display_format": "F Y",
+			"return_format": "Ymd",
+			"first_day": 1,
+			"conditional_logic": [
+				[
+					{
+						"field": "field_dawood_experience_current",
+						"operator": "!=",
+						"value": "1"
+					}
+				]
+			]
+		},
+		{
+			"key": "field_dawood_experience_verified",
+			"label": "Backed by an experience letter",
+			"name": "verified",
+			"type": "true_false",
+			"instructions": "Internal note only; not shown on the site.",
+			"ui": 1,
+			"default_value": 0
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "experience"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Title = job title. Content = bullet points.",
+	"show_in_rest": 1
+}

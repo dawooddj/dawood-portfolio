@@ -1,0 +1,16 @@
+// Logo block (blocks/logo/render.php).
+@use 'abstracts' as *;
+
+.logo {
+	flex: none;
+
+	a {
+		display: block;
+		border-radius: radius(xs);
+	}
+
+	svg {
+		inline-size: auto;
+		block-size: 2.25rem;
+	}
+}

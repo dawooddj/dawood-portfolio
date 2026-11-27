@@ -1,0 +1,58 @@
+// Footer template part (parts/footer.html): an ink surface.
+@use 'abstracts' as *;
+
+.site-footer {
+	padding-block: space(section-sm) space(32);
+	background: role(bg);
+	color: role(fg);
+	border-block-start: bw() solid color(contrast);
+
+	.statement {
+		@include type(title-md);
+		max-inline-size: 16ch;
+		margin: space(24) 0 0;
+	}
+
+	.mail a {
+		@include type(title-xs);
+		color: color(sun);
+		text-decoration-thickness: 3px;
+		overflow-wrap: anywhere;
+	}
+
+	.links {
+		@include reset-list;
+	}
+
+	.wp-block-social-links {
+		gap: space(10);
+
+		.wp-social-link {
+			background: color(base) !important;
+			color: color(contrast) !important;
+			border: bw(width-sm) solid color(base);
+			border-radius: radius(sm);
+			box-shadow: 3px 3px 0 0 color(sun);
+		}
+	}
+
+	.bottom {
+		margin-block-start: space(56);
+		padding-block-start: space(20);
+		border-block-start: bw(width-sm) solid role(muted);
+		color: role(muted);
+		font-family: font(mono);
+		font-size: var(--wp--custom--type--caption);
+
+		p {
+			margin: 0;
+		}
+	}
+
+	.logo svg {
+		// The logo is drawn in ink; on the footer's ink surface invert the dark strokes.
+		[stroke='#121212'] {
+			stroke: color(base);
+		}
+	}
+}

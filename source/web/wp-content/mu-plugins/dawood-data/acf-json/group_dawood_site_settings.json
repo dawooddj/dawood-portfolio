@@ -1,0 +1,125 @@
+{
+	"key": "group_dawood_site_settings",
+	"title": "Site settings",
+	"fields": [
+		{
+			"key": "field_dawood_settings_tab_contact",
+			"label": "Contact",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_dawood_settings_email",
+			"label": "Email",
+			"name": "email",
+			"type": "email"
+		},
+		{
+			"key": "field_dawood_settings_phone",
+			"label": "Phone / WhatsApp",
+			"name": "phone",
+			"type": "text",
+			"instructions": "Leave empty to keep it off the site."
+		},
+		{
+			"key": "field_dawood_settings_location",
+			"label": "Location",
+			"name": "location",
+			"type": "text",
+			"default_value": "Lahore, Pakistan"
+		},
+		{
+			"key": "field_dawood_settings_linkedin",
+			"label": "LinkedIn",
+			"name": "linkedin",
+			"type": "url",
+			"default_value": "https://www.linkedin.com/in/dawood-mehmood-web-dev/"
+		},
+		{
+			"key": "field_dawood_settings_github",
+			"label": "GitHub",
+			"name": "github",
+			"type": "url"
+		},
+		{
+			"key": "field_dawood_settings_tab_cv",
+			"label": "CV files",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_dawood_settings_cv_professional",
+			"label": "Professional CV (PDF)",
+			"name": "cv_professional",
+			"type": "file",
+			"instructions": "The corrected CV: no home address, dates matching the experience letters.",
+			"return_format": "array",
+			"library": "all",
+			"mime_types": "pdf"
+		},
+		{
+			"key": "field_dawood_settings_cv_academic",
+			"label": "Academic CV (PDF)",
+			"name": "cv_academic",
+			"type": "file",
+			"instructions": "For Master's applications.",
+			"return_format": "array",
+			"library": "all",
+			"mime_types": "pdf"
+		},
+		{
+			"key": "field_dawood_settings_tab_stats",
+			"label": "Stats",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_dawood_settings_stats",
+			"label": "Headline stats",
+			"name": "stats",
+			"type": "repeater",
+			"instructions": "e.g. 4+ / Years experience. Only use numbers you can back up in an interview.",
+			"layout": "table",
+			"min": 0,
+			"max": 4,
+			"button_label": "Add stat",
+			"sub_fields": [
+				{
+					"key": "field_dawood_settings_stats_value",
+					"label": "Value",
+					"name": "value",
+					"type": "text",
+					"parent_repeater": "field_dawood_settings_stats"
+				},
+				{
+					"key": "field_dawood_settings_stats_label",
+					"label": "Label",
+					"name": "label",
+					"type": "text",
+					"parent_repeater": "field_dawood_settings_stats"
+				}
+			]
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "options_page",
+				"operator": "==",
+				"value": "dawood-site-settings"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0
+}

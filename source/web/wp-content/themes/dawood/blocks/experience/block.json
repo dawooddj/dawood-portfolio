@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dawood/experience",
+	"title": "Experience timeline",
+	"description": "Roles from Experience, newest first.",
+	"category": "dawood",
+	"icon": "backup",
+	"keywords": ["cv", "jobs", "timeline", "resume"],
+	"textdomain": "dawood",
+	"acf": { "mode": "preview", "renderTemplate": "render.php" },
+	"supports": { "anchor": true, "html": false, "customClassName": true, "align": ["wide"] }
+}

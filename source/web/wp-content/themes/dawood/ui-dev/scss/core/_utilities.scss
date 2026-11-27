@@ -1,0 +1,17 @@
+// Small, deliberate set of utilities. Layout itself comes from core blocks (Group/Row/Stack/Grid).
+@use 'abstracts' as *;
+
+.visually-hidden,
+.screen-reader-text {
+	@include visually-hidden;
+}
+
+.text-muted {
+	color: role(muted);
+}
+
+// Decorative illustration (core/image with the class "deco" and empty alt text).
+.wp-block-image.deco {
+	pointer-events: none;
+	margin: 0;
+}

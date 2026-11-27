@@ -1,0 +1,105 @@
+// Home and About sections (patterns/*.php).
+@use 'abstracts' as *;
+
+.section {
+	padding-block: space(section-sm) 0;
+}
+
+// Section heading row: eyebrow + title on the left, a link on the right.
+.section-head {
+	align-items: end;
+	gap: space(20);
+	margin-block-end: space(32);
+
+	h2 {
+		@include type(title-md);
+		margin: space(10) 0 0;
+	}
+
+	.wp-block-buttons {
+		margin: 0;
+	}
+}
+
+// "What I do" tiles.
+.services {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+	gap: space(20);
+
+	> * {
+		margin: 0 !important;
+	}
+
+	.wp-block-image {
+		inline-size: 3.5rem;
+		margin: 0 0 space(16);
+	}
+
+	h3 {
+		@include type(title-xs);
+		margin: 0 0 space(8);
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+// Closing call to action.
+.cta-tile {
+	position: relative;
+	padding: space(56) space(32) !important;
+	overflow: visible;
+
+	h2 {
+		@include type(title-lg);
+		max-inline-size: 14ch;
+		margin: 0;
+	}
+
+	.wp-block-image.deco {
+		position: absolute;
+		inset-block-start: calc(#{space(32)} * -1);
+		inset-inline-end: space(24);
+		inline-size: clamp(5rem, 12vw, 8rem);
+	}
+}
+
+// About: two-column intro.
+.about-intro {
+	gap: space(40);
+
+	.wp-block-image {
+		margin: 0;
+	}
+}
+
+// Education and certificates.
+.facts-list {
+	@include reset-list;
+	display: grid;
+	gap: space(16);
+
+	li {
+		display: grid;
+		gap: space(4);
+		padding-block-end: space(16);
+		border-block-end: bw(width-sm) solid role(border);
+	}
+
+	li:last-child {
+		border: 0;
+		padding: 0;
+	}
+
+	strong {
+		font-family: font(secondary);
+		font-size: fs(md);
+	}
+
+	span {
+		font-family: font(mono);
+		font-size: var(--wp--custom--type--caption);
+	}
+}

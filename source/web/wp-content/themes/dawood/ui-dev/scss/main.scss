@@ -1,0 +1,19 @@
+// Front-end stylesheet, also loaded in the block editor (see inc/assets.php).
+// Order: core → parts → patterns → blocks.
+//
+// Cascade layers are deliberately NOT used yet: WordPress core and global styles are
+// unlayered, and unlayered CSS always beats layered CSS, so our overrides would lose.
+@use 'core/reset';
+@use 'core/fonts';
+@use 'core/surfaces';
+@use 'core/global';
+@use 'core/utilities';
+@use 'core/core-blocks';
+@use 'core/block-styles';
+@use 'core/forms';
+@use 'core/animations';
+@use 'parts/header';
+@use 'parts/footer';
+@use 'patterns/bento';
+@use 'patterns/sections';
+@use 'blocks';

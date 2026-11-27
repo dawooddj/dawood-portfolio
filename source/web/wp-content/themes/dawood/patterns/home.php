@@ -1,0 +1,310 @@
+<?php
+/**
+ * Title: Home
+ * Slug: dawood/home
+ * Categories: dawood
+ * Description: Bento intro, selected work, services, experience, latest posts and a call to action.
+ * Post Types: page
+ * Inserter: true
+ *
+ * The Home page contains only a reference to this pattern, so it stays in sync with the
+ * theme until someone edits it in the editor (the editor then copies the blocks in).
+ *
+ * @package Dawood
+ */
+
+$ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
+?>
+<!-- wp:group {"align":"wide","className":"bento","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide bento"><!-- wp:group {"className":"grid","layout":{"type":"default"}} -->
+<div class="wp-block-group grid"><!-- wp:group {"className":"is-style-tile intro","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile intro"><!-- wp:paragraph {"className":"is-style-sticker"} -->
+<p class="is-style-sticker">Open to new roles &amp; projects</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">I build WordPress sites that are <mark class="mark">fast</mark>, accessible and hard to break.</h1>
+<!-- /wp:heading -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-lead"} -->
+<p class="is-style-lead">I'm Dawood Mehmood, a web engineer and WordPress team lead in Lahore. I build custom themes, Gutenberg blocks, Shopify stores and HubSpot pages for agencies and their clients.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|24"}}}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--24)"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/work/">See my work</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/about/">About &amp; CV</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:image {"width":"120px","height":"120px","sizeSlug":"full","className":"deco"} -->
+<figure class="wp-block-image size-full is-resized deco"><img src="<?php echo $ill; ?>/star.svg" alt="" width="120" height="120" style="width:120px;height:120px"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile avatar","backgroundColor":"mint","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile avatar has-mint-background-color has-background"><!-- wp:image {"width":"240px","height":"240px","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/avatar.svg" alt="Illustrated portrait of Dawood Mehmood" width="240" height="240" style="width:240px;height:240px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"caption"} -->
+<p class="caption">Dawood Mehmood · Lahore, PK</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile now","backgroundColor":"accent","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile now has-accent-background-color has-background"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">Right now</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"role"} -->
+<p class="role">Team Lead at Rex Technologies</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Also the dedicated developer for Radstone Group and its portfolio companies, working remotely.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile years","backgroundColor":"sun","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile years has-sun-background-color has-background"><!-- wp:paragraph {"className":"number"} -->
+<p class="number">4+</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>years building production websites</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile sites","backgroundColor":"coral","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile sites has-coral-background-color has-background"><!-- wp:paragraph {"className":"number"} -->
+<p class="number">150+</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>websites shipped for agencies and their clients</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile stack","backgroundColor":"lilac","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile stack has-lilac-background-color has-background"><!-- wp:heading {"className":"is-style-eyebrow"} -->
+<h2 class="wp-block-heading is-style-eyebrow">Daily toolkit</h2>
+<!-- /wp:heading -->
+
+<!-- wp:dawood/tech-stack {"name":"dawood/tech-stack","data":{"items":["wordpress","gutenberg","php","javascript","sass","react","woocommerce","shopify","hubspot","figma","git","greensock"],"_items":"field_dawood_tech_stack_items","variant":"grid","_variant":"field_dawood_tech_stack_variant","label":"Tools I use daily","_label":"field_dawood_tech_stack_label"},"mode":"preview"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile world","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile world"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading -->
+<h2 class="wp-block-heading">Lahore → worldwide</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Clients in the US, UK, Canada and the Middle East. Used to working across time zones.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:image {"width":"88px","height":"88px","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/globe.svg" alt="" width="88" height="88" style="width:88px;height:88px"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile craft","backgroundColor":"lime","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile craft has-lime-background-color has-background"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading -->
+<h2 class="wp-block-heading">This site is hand-built</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A custom WordPress block theme with no page builder, scoring 100 for accessibility in Lighthouse.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:image {"width":"40px","height":"56px","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/bolt.svg" alt="" width="40" height="56" style="width:40px;height:56px"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"section","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide section"><!-- wp:group {"className":"section-head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group section-head"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">Selected work</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Recent projects</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/work/">All projects</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":2,"query":{"perPage":3,"pages":0,"offset":0,"postType":"project","order":"asc","orderBy":"menu_order","author":"","search":"","exclude":[],"sticky":"","inherit":false}} -->
+<div class="wp-block-query"><!-- wp:post-template {"className":"js-animate anim-batch anim-children","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"}} -->
+<!-- wp:post-featured-image {"aspectRatio":"16/10","sizeSlug":"medium_large"} /-->
+
+<!-- wp:post-terms {"term":"platform"} /-->
+
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+
+<!-- wp:post-excerpt {"excerptLength":18} /-->
+<!-- /wp:post-template --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"section","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide section"><!-- wp:group {"className":"section-head","layout":{"type":"default"}} -->
+<div class="wp-block-group section-head"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">What I do</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Four things I'm hired for</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"services js-animate anim-batch anim-children","layout":{"type":"default"}} -->
+<div class="wp-block-group services js-animate anim-batch anim-children"><!-- wp:group {"className":"is-style-tile","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile"><!-- wp:image {"width":"56px","height":"42px","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/code-window.svg" alt="" width="56" height="42" style="width:56px;height:42px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Custom WordPress</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Block themes, Gutenberg blocks with ACF, and theme.json design systems your team can edit without a page builder.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile"><!-- wp:image {"width":"56px","height":"48px","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/cart.svg" alt="" width="56" height="48" style="width:56px;height:48px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Shopify, HubSpot &amp; WooCommerce</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Stores and landing pages built from Figma, set up so marketing teams can launch campaigns on their own.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile"><!-- wp:image {"width":"40px","height":"56px","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/bolt.svg" alt="" width="40" height="56" style="width:40px;height:56px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Speed &amp; Core Web Vitals</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Audits and fixes for LCP, INP and CLS: lighter themes, smarter loading, caching and image pipelines.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile"><!-- wp:image {"width":"48px","height":"56px","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full is-resized"><img src="<?php echo $ill; ?>/shield.svg" alt="" width="48" height="56" style="width:48px;height:56px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Security &amp; recovery</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Hacked-site clean-ups, malware removal and hardening, plus hosting, DNS, SSL and safe migrations.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"section","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide section"><!-- wp:group {"className":"section-head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group section-head"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">Experience</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Where I've worked</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/about/#experience">Full experience</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:dawood/experience {"name":"dawood/experience","data":{"limit":"4","_limit":"field_dawood_experience_block_limit","show_details":"0","_show_details":"field_dawood_experience_block_show_details"},"mode":"preview"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"section","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide section"><!-- wp:group {"className":"section-head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group section-head"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">Writing</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">From the blog</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/blog/">All posts</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":3,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false}} -->
+<div class="wp-block-query"><!-- wp:post-template {"className":"js-animate anim-batch anim-children","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"}} -->
+<!-- wp:post-featured-image {"aspectRatio":"16/10","sizeSlug":"medium_large"} /-->
+
+<!-- wp:post-date /-->
+
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+<!-- /wp:post-template --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"section","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide section"><!-- wp:group {"className":"is-style-tile cta-tile","backgroundColor":"accent","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile cta-tile has-accent-background-color has-background"><!-- wp:heading -->
+<h2 class="wp-block-heading">Have a project, or a role to fill?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"is-style-lead"} -->
+<p class="is-style-lead">Tell me what you're building. Remote contracts, agency partnerships and full-time roles are all welcome.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Start a conversation</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:image {"width":"120px","height":"120px","sizeSlug":"full","className":"deco"} -->
+<figure class="wp-block-image size-full is-resized deco"><img src="<?php echo $ill; ?>/star.svg" alt="" width="120" height="120" style="width:120px;height:120px"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->

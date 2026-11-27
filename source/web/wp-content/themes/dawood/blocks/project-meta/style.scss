@@ -1,0 +1,54 @@
+// Project details (blocks/project-meta/render.php).
+@use 'abstracts' as *;
+
+.project-meta {
+	@include tile;
+	@include container(meta);
+	display: grid;
+	gap: space(24);
+	padding: space(24);
+
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+		gap: space(20);
+		margin: 0;
+	}
+
+	.fact.is-stack {
+		grid-column: 1 / -1;
+	}
+
+	dt,
+	.label {
+		@include type(label);
+		margin: 0 0 space(4);
+		color: role(muted);
+	}
+
+	dd {
+		margin: 0;
+		font-family: font(secondary);
+		font-size: fs(md);
+		font-weight: 700;
+	}
+
+	.chips {
+		@include reset-list;
+		display: flex;
+		flex-wrap: wrap;
+		gap: space(8);
+
+		li {
+			@include chip;
+		}
+	}
+
+	.challenge p {
+		margin: 0;
+	}
+
+	.live {
+		margin: 0;
+	}
+}

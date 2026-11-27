@@ -1,0 +1,117 @@
+// Token helpers. theme.json is the single source of truth: these helpers return the CSS
+// variables WordPress generates from it, so no value is duplicated in SCSS.
+//
+// Raw scale             Semantic (prefer these in components)
+//   space(40)             space(gap), space(section-md)
+//   fs(2xl)               type(title-md) mixin → size + line-height + tracking + weight
+//   color(accent)         role(fg), role(accent): follow the section surface (core/_surfaces.scss)
+//   radius(lg), speed(), lh(), font(), shadow(hard), bw()
+//
+// Colour maths (OKLCH relative colours, no Sass colour functions on CSS variables):
+//   fade(role(fg), 0.6)      → oklch(from var(--surface-fg) l c h / 0.6)
+//   shift(role(accent), -0.08) → oklch(from var(--surface-accent) calc(l + -0.08) c h)
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:string';
+
+$spacing-steps: (
+	4, 8, 10, 14, 16, 20, 24, 32, 40, 56, 64, 80, 100, 120, 160, 200, 240,
+	gap, section-sm, section-md, section-lg
+);
+
+// Nomads-style names → theme.json slugs (WordPress turns "2xl" into "2-xl", so the
+// slugs are written that way on purpose).
+$font-sizes: (
+	'xs': 'xs',
+	'sm': 'sm',
+	'base': 'base',
+	'md': 'md',
+	'lg': 'lg',
+	'xl': 'xl',
+	'2xl': '2-xl',
+	'3xl': '3-xl',
+	'4xl': '4-xl',
+	'5xl': '5-xl',
+);
+
+// Quoted: 'coral' and 'lime' are also CSS colour keywords, and Sass would treat them as colours.
+$colors: ('base', 'surface', 'contrast', 'muted', 'border', 'accent', 'accent-contrast', 'sun', 'coral', 'mint', 'lilac', 'sky', 'lime');
+// Light tile colours: ink text on top (contrast ≥ 4.5:1 checked).
+$tile-colors: ('base', 'surface', 'sun', 'coral', 'mint', 'lilac', 'sky', 'lime');
+$roles: (bg, fg, muted, border, accent, accent-fg, card, shadow);
+$radii: (xs, sm, md, base, lg, xl, pill);
+$shadows: (hard-sm, hard, hard-lg);
+$borders: (width, width-sm);
+
+@function token-check($value, $list, $what) {
+	@if not list.index($list, $value) {
+		@error 'Unknown #{$what} `#{$value}`. Use one of: #{$list}.';
+	}
+	@return $value;
+}
+
+@function space($step) {
+	@return var(--wp--preset--spacing--#{token-check($step, $spacing-steps, 'spacing step')});
+}
+
+@function fs($size) {
+	$slug: map.get($font-sizes, '#{$size}');
+	@if not $slug {
+		@error 'Unknown font size `#{$size}`. Use one of: #{map.keys($font-sizes)}.';
+	}
+	@return var(--wp--preset--font-size--#{$slug});
+}
+
+// Raw palette colour. Inside components prefer role() so sections can re-theme them.
+@function color($name) {
+	// meta.inspect turns an unquoted keyword such as coral into the plain string "coral".
+	@if meta.type-of($name) == 'color' {
+		$name: meta.inspect($name);
+	}
+	@return var(--wp--preset--color--#{token-check($name, $colors, 'colour')});
+}
+
+// Semantic colour role, set per section surface (core/_surfaces.scss).
+@function role($name) {
+	@return var(--surface-#{token-check($name, $roles, 'colour role')});
+}
+
+// Emitted as plain strings: Sass passes relative-colour syntax through to the browser untouched.
+@function fade($color, $amount) {
+	@return string.unquote('oklch(from #{$color} l c h / #{$amount})');
+}
+
+@function shift($color, $lightness) {
+	@return string.unquote('oklch(from #{$color} calc(l + #{$lightness}) c h)');
+}
+
+@function radius($name: base) {
+	@return var(--wp--custom--radius--#{token-check($name, $radii, 'radius')});
+}
+
+@function speed($name: base) {
+	@return var(--wp--custom--speed--#{$name});
+}
+
+@function lh($name: base) {
+	@return var(--wp--custom--line-height--#{$name});
+}
+
+@function tracking($name: normal) {
+	@return var(--wp--custom--tracking--#{$name});
+}
+
+@function font($name: primary) {
+	@return var(--wp--preset--font-family--#{$name});
+}
+
+// Hard offset shadows (theme.json shadow presets). Their colour follows --surface-shadow.
+@function shadow($name: hard) {
+	@return var(--wp--preset--shadow--#{token-check($name, $shadows, 'shadow')});
+}
+
+// Border widths: bw() = 3px, bw(width-sm) = 2px.
+@function bw($name: width) {
+	@return var(--wp--custom--border--#{token-check($name, $borders, 'border width')});
+}

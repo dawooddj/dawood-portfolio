@@ -1,0 +1,47 @@
+// Header template part (parts/header.html). Page-level, so viewport queries are fine here.
+@use 'abstracts' as *;
+
+.site-header {
+	position: sticky;
+	inset-block-start: var(--wp-admin--admin-bar--height, 0);
+	z-index: 100;
+	padding-block: space(14);
+	background: role(bg);
+	border-block-end: bw() solid role(border);
+
+	.inner {
+		align-items: center;
+		gap: space(24);
+	}
+
+	.wp-block-navigation {
+		margin-inline-start: auto;
+
+		.wp-block-navigation-item__content {
+			padding: space(4) space(10);
+			border: bw(width-sm) solid transparent;
+			border-radius: radius(sm);
+
+			&:hover {
+				border-color: role(border);
+				background: color(base);
+			}
+		}
+
+		// The page you're on: a sun highlight (core adds aria-current).
+		:is([aria-current='page'], .is-section) {
+			background: color(sun);
+			border-color: role(border);
+		}
+	}
+
+	.cta {
+		@include down(md) {
+			display: none;
+		}
+
+		.wp-block-button__link {
+			padding: space(10) space(16);
+		}
+	}
+}

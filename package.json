@@ -1,0 +1,13 @@
+{
+	"name": "dawood-portfolio-root",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Dawood Mehmood personal website: repository-level scripts.",
+	"scripts": {
+		"packages:install": "npm --prefix source/web/wp-content/themes/dawood install",
+		"packages:build": "npm --prefix source/web/wp-content/themes/dawood run build",
+		"local:dev": "npm --prefix source/web/wp-content/themes/dawood run dev",
+		"lint": "npm --prefix source/web/wp-content/themes/dawood run lint",
+		"format": "npm --prefix source/web/wp-content/themes/dawood run format"
+	}
+}

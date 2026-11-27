@@ -1,0 +1,41 @@
+{
+	"name": "dawood/portfolio",
+	"description": "Dawood Mehmood personal website. Free plugins only.",
+	"type": "project",
+	"license": "proprietary",
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://wpackagist.org",
+			"only": ["wpackagist-plugin/*", "wpackagist-theme/*"]
+		}
+	],
+	"require": {
+		"php": ">=8.3",
+		"composer/installers": "^2",
+		"wpackagist-plugin/contact-form-7": "*",
+		"wpackagist-plugin/duplicate-post": "*",
+		"wpackagist-plugin/secure-custom-fields": "*",
+		"wpackagist-plugin/wordpress-seo": "*",
+		"wpackagist-plugin/wp-migrate-db": "*"
+	},
+	"require-dev": {
+		"wp-cli/wp-cli-bundle": "^2.12",
+		"wpackagist-plugin/create-block-theme": "*"
+	},
+	"extra": {
+		"installer-paths": {
+			"web/wp-content/mu-plugins/{$name}/": ["wpackagist-plugin/secure-custom-fields"],
+			"web/wp-content/plugins/{$name}/": ["type:wordpress-plugin"],
+			"web/wp-content/themes/{$name}/": ["type:wordpress-theme"]
+		}
+	},
+	"config": {
+		"sort-packages": true,
+		"allow-plugins": {
+			"composer/installers": true
+		}
+	},
+	"prefer-stable": true,
+	"minimum-stability": "stable"
+}

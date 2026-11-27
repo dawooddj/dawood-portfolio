@@ -1,0 +1,72 @@
+// Two kinds of responsiveness (LLF modernisation guidance):
+//
+// 1. Viewport media queries: only for page-level decisions (header, navigation, page shell).
+//      @include up(md) { ... }   → width >= 782px (matches the WordPress editor breakpoint)
+//      @include down(md) { ... } → width <  782px
+//
+// 2. Container queries: for reusable blocks and cards, which can sit in a narrow column or
+//    full width. The block reacts to the space WordPress gives it, not to the screen.
+//      .hero { @include container(hero); }
+//      @include cq(md, hero) { ... } → when the `hero` container is >= 45rem wide
+//    Units: cqi = 1% of the container's inline size (e.g. font-size: min(…, 9cqi)).
+@use 'sass:map';
+
+$breakpoints: (
+	sm: 576px,
+	md: 782px,
+	lg: 1024px,
+	xl: 1280px,
+	xxl: 1440px,
+);
+
+$containers: (
+	xs: 20rem,
+	sm: 30rem,
+	md: 45rem,
+	lg: 60rem,
+	xl: 75rem,
+);
+
+@function bp($name) {
+	$value: map.get($breakpoints, $name);
+	@if not $value {
+		@error 'Unknown breakpoint `#{$name}`. Use one of: #{map.keys($breakpoints)}.';
+	}
+	@return $value;
+}
+
+@mixin up($name) {
+	@media (width >= bp($name)) {
+		@content;
+	}
+}
+
+@mixin down($name) {
+	@media (width < bp($name)) {
+		@content;
+	}
+}
+
+// Make an element a size container. Its descendants (not itself) can then query it.
+@mixin container($name: null) {
+	container-type: inline-size;
+	@if $name {
+		container-name: $name;
+	}
+}
+
+@mixin cq($size, $name: null) {
+	$value: map.get($containers, $size);
+	@if not $value {
+		@error 'Unknown container size `#{$size}`. Use one of: #{map.keys($containers)}.';
+	}
+	@if $name {
+		@container #{$name} (inline-size >= #{$value}) {
+			@content;
+		}
+	} @else {
+		@container (inline-size >= #{$value}) {
+			@content;
+		}
+	}
+}

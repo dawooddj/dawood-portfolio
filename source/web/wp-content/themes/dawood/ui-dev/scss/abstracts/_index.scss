@@ -1,0 +1,5 @@
+// Abstracts produce no CSS on their own: they only provide functions, mixins and maps.
+// Use from any partial or block with: @use 'abstracts' as *;
+@forward 'tokens';
+@forward 'breakpoints';
+@forward 'mixins';

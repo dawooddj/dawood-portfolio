@@ -1,0 +1,93 @@
+{
+	"key": "group_dawood_project",
+	"title": "Project details",
+	"fields": [
+		{
+			"key": "field_dawood_project_live_url",
+			"label": "Live URL",
+			"name": "live_url",
+			"type": "url",
+			"instructions": "Only link sites that are still live and that you are allowed to name."
+		},
+		{
+			"key": "field_dawood_project_client",
+			"label": "Client",
+			"name": "client",
+			"type": "text"
+		},
+		{
+			"key": "field_dawood_project_company",
+			"label": "Built at",
+			"name": "company",
+			"type": "text",
+			"instructions": "Agency or employer, e.g. Rex Technologies, BrandJaws, Radstone Group."
+		},
+		{
+			"key": "field_dawood_project_role",
+			"label": "Your role",
+			"name": "role",
+			"type": "text",
+			"instructions": "e.g. Lead developer, Theme developer."
+		},
+		{
+			"key": "field_dawood_project_year",
+			"label": "Year",
+			"name": "year",
+			"type": "number",
+			"min": 2018,
+			"max": 2100
+		},
+		{
+			"key": "field_dawood_project_stack",
+			"label": "Tech stack",
+			"name": "stack",
+			"type": "text",
+			"instructions": "Comma separated, e.g. WordPress, ACF, Gutenberg blocks, SCSS."
+		},
+		{
+			"key": "field_dawood_project_challenge",
+			"label": "Challenge & result",
+			"name": "challenge",
+			"type": "textarea",
+			"instructions": "2–3 lines: the problem, what you did, the outcome.",
+			"rows": 4,
+			"new_lines": "br"
+		},
+		{
+			"key": "field_dawood_project_gallery",
+			"label": "Screenshots",
+			"name": "gallery",
+			"type": "gallery",
+			"return_format": "id",
+			"preview_size": "medium",
+			"library": "all"
+		},
+		{
+			"key": "field_dawood_project_featured",
+			"label": "Featured",
+			"name": "featured",
+			"type": "true_false",
+			"instructions": "Show on the home page.",
+			"ui": 1,
+			"default_value": 0
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "project"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 1
+}

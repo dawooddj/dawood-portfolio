@@ -1,0 +1,133 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'tokens' as *;
+
+// Semantic type roles (LLF-style): components ask for a role, not a raw size.
+// Sizes come from theme.json custom.type; the rest of each role's character lives here.
+$type-roles: (
+	display: (lh: tight, tracking: tight, weight: 800, family: secondary),
+	title-lg: (lh: tight, tracking: tight, weight: 800, family: secondary),
+	title-md: (lh: tight, tracking: tight, weight: 800, family: secondary),
+	title-sm: (lh: snug, tracking: snug, weight: 700, family: secondary),
+	title-xs: (lh: snug, tracking: snug, weight: 700, family: secondary),
+	lead: (lh: snug, tracking: normal, weight: 450, family: primary),
+	body: (lh: base, tracking: normal, weight: 400, family: primary),
+	label: (lh: snug, tracking: wide, weight: 600, family: mono, upper: true),
+	caption: (lh: snug, tracking: normal, weight: 500, family: mono),
+);
+
+@mixin type($role) {
+	$config: map.get($type-roles, $role);
+	@if not $config {
+		@error 'Unknown type role `#{$role}`. Use one of: #{map.keys($type-roles)}.';
+	}
+
+	font-family: font(map.get($config, family));
+	font-size: var(--wp--custom--type--#{$role});
+	font-weight: map.get($config, weight);
+	letter-spacing: tracking(map.get($config, tracking));
+	line-height: lh(map.get($config, lh));
+
+	@if map.get($config, upper) {
+		text-transform: uppercase;
+	}
+}
+
+@mixin visually-hidden {
+	position: absolute !important;
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+@mixin focus-ring($offset: 2px) {
+	outline: 2px solid role(accent);
+	outline-offset: $offset;
+}
+
+@mixin reset-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@mixin transition($properties...) {
+	$value: ();
+	@each $property in $properties {
+		$value: list.append($value, $property speed(base) ease, comma);
+	}
+	transition: $value;
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+// Neobrutalist tile: ink border, hard offset shadow. Follows the section surface.
+@mixin tile($shadow: hard) {
+	background-color: role(card);
+	color: role(fg);
+	border: bw() solid role(border);
+	border-radius: radius(base);
+	box-shadow: shadow($shadow);
+}
+
+// Older name kept for the Group "Card" style.
+@mixin card {
+	@include tile(hard-sm);
+}
+
+// Hover/focus "lift" for clickable tiles: moves towards the light, the shadow grows.
+@mixin lift {
+	@include transition(transform, box-shadow);
+
+	&:hover,
+	&:focus-within {
+		transform: translate(-3px, -3px);
+		box-shadow: shadow(hard-lg);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&:hover,
+		&:focus-within {
+			transform: none;
+		}
+	}
+}
+
+// One link covers the whole card (a single tab stop and a single accessible name).
+// Put it on the element holding the link; the card needs position: relative.
+@mixin stretched-link {
+	a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+}
+
+// Small mono label chip (tags, stack items, dates).
+@mixin chip {
+	@include type(caption);
+	display: inline-flex;
+	align-items: center;
+	gap: space(8);
+	padding: space(4) space(10);
+	background: role(card);
+	color: role(fg);
+	border: bw(width-sm) solid role(border);
+	border-radius: radius(pill);
+	text-decoration: none;
+}
+
+// Intrinsic grid: as many columns as fit, never narrower than $min (LLF "smart layout").
+@mixin auto-grid($min: 18rem, $gap: space(gap)) {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(#{$min}, 100%), 1fr));
+	gap: $gap;
+}

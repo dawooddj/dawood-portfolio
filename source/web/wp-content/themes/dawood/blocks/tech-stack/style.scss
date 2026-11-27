@@ -1,0 +1,59 @@
+// Tech stack block (blocks/tech-stack/render.php). Icons use currentColor.
+@use 'abstracts' as *;
+
+.tech-stack {
+	@include container(tech);
+
+	.list {
+		@include reset-list;
+	}
+
+	.icon {
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
+	}
+
+	// Icon grid: square tiles, as many columns as fit.
+	&.is-grid .list {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
+		gap: space(10);
+	}
+
+	&.is-grid .item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: space(8);
+		padding: space(14) space(8);
+		background: color(base);
+		color: color(contrast);
+		border: bw(width-sm) solid color(contrast);
+		border-radius: radius(sm);
+		box-shadow: shadow(hard-sm);
+		text-align: center;
+
+		.name {
+			font-family: font(mono);
+			font-size: var(--wp--custom--type--caption);
+			line-height: 1.2;
+		}
+	}
+
+	// Chips: one compact row that wraps.
+	&.is-chips .list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: space(8);
+	}
+
+	&.is-chips .item {
+		@include chip;
+
+		.icon {
+			inline-size: 1rem;
+			block-size: 1rem;
+		}
+	}
+}

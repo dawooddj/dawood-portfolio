@@ -1,0 +1,81 @@
+// Experience timeline (blocks/experience/render.php): one tile, a row per role.
+@use 'abstracts' as *;
+
+.experience {
+	@include reset-list;
+	@include tile;
+	@include container(timeline);
+	overflow: hidden;
+
+	.role {
+		display: grid;
+		gap: space(8) space(24);
+		padding: space(24);
+
+		& + .role {
+			border-block-start: bw() solid role(border);
+		}
+
+		&.is-current {
+			background: color(base);
+		}
+	}
+
+	@include cq(md, timeline) {
+		.role {
+			grid-template-columns: 13rem minmax(0, 1fr);
+		}
+	}
+
+	.dates {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: space(8);
+		margin: 0;
+		font-family: font(mono);
+		font-size: var(--wp--custom--type--label);
+		font-weight: 600;
+	}
+
+	.now {
+		@include chip;
+		padding-block: 0;
+		background: color(lime);
+		color: color(contrast);
+		font-weight: 700;
+		text-transform: uppercase;
+	}
+
+	.title {
+		@include type(title-xs);
+		margin: 0;
+	}
+
+	.company {
+		display: flex;
+		flex-wrap: wrap;
+		gap: space(4) space(14);
+		margin: space(4) 0 0;
+		font-weight: 600;
+	}
+
+	.where {
+		color: role(muted);
+		font-weight: 400;
+	}
+
+	.details {
+		margin-block-start: space(14);
+		color: role(muted);
+
+		ul {
+			margin: 0;
+			padding-inline-start: 1.1em;
+		}
+
+		li + li {
+			margin-block-start: space(4);
+		}
+	}
+}

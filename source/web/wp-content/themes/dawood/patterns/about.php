@@ -1,0 +1,167 @@
+<?php
+/**
+ * Title: About & CV
+ * Slug: dawood/about
+ * Categories: dawood
+ * Description: Bio, full experience timeline, skills, education and certificates.
+ * Post Types: page
+ * Inserter: true
+ *
+ * @package Dawood
+ */
+
+$ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
+?>
+<!-- wp:columns {"align":"wide","className":"about-intro"} -->
+<div class="wp-block-columns alignwide about-intro"><!-- wp:column {"width":"62%"} -->
+<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph {"className":"is-style-lead"} -->
+<p class="is-style-lead">I'm a web engineer with 4+ years of building production websites for agencies and clients in the US, UK, Canada and the Middle East.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Today I lead a development team at Rex Technologies and work as the dedicated WordPress developer for Radstone Group and its portfolio companies. Most of my days go into custom themes, Gutenberg blocks with ACF, and keeping live sites fast and secure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Before that I built Shopify stores, HubSpot landing pages and WooCommerce shops, turned a lot of Figma files into pixel-perfect pages, and cleaned up more hacked WordPress sites than I'd like to count. I hold a BS in Computer Science.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Request my CV</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://www.linkedin.com/in/dawood-mehmood-web-dev/" target="_blank" rel="noreferrer noopener">LinkedIn<span class="screen-reader-text"> (opens in a new tab)</span></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"width":"360px","height":"360px","sizeSlug":"full","className":"is-style-framed"} -->
+<figure class="wp-block-image size-full is-resized is-style-framed"><img src="<?php echo $ill; ?>/avatar.svg" alt="Illustrated portrait of Dawood Mehmood" width="360" height="360" style="width:360px;height:360px"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:group {"align":"wide","className":"section","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide section"><!-- wp:group {"className":"section-head","layout":{"type":"default"}} -->
+<div class="wp-block-group section-head"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">Experience</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"experience"} -->
+<h2 class="wp-block-heading" id="experience">Roles &amp; responsibilities</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:dawood/experience {"name":"dawood/experience","data":{"limit":"0","_limit":"field_dawood_experience_block_limit","show_details":"1","_show_details":"field_dawood_experience_block_show_details"},"mode":"preview"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"section","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide section"><!-- wp:group {"className":"section-head","layout":{"type":"default"}} -->
+<div class="wp-block-group section-head"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">Skills</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What I work with</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:dawood/tech-stack {"name":"dawood/tech-stack","data":{"items":["wordpress","gutenberg","woocommerce","elementor","php","mysql","javascript","react","html5","css","sass","tailwindcss","bootstrap","mui","greensock","vite","git","github","shopify","hubspot","webflow","squarespace","figma","cloudflare","cpanel","python"],"_items":"field_dawood_tech_stack_items","variant":"grid","_variant":"field_dawood_tech_stack_variant","label":"Technologies","_label":"field_dawood_tech_stack_label"},"mode":"preview"} /-->
+
+<!-- wp:group {"className":"services","style":{"spacing":{"margin":{"top":"var:preset|spacing|32"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group services" style="margin-top:var(--wp--preset--spacing--32)"><!-- wp:group {"className":"is-style-tile","backgroundColor":"sun","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile has-sun-background-color has-background"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">CMS &amp; e-commerce</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>WordPress (custom and child themes, ACF, custom post types, Gutenberg and FSE blocks, WooCommerce, Elementor), Shopify, HubSpot CMS, Webflow, Squarespace.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile","backgroundColor":"mint","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile has-mint-background-color has-background"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Front end</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Semantic HTML, modern CSS and Sass, JavaScript (ES6+), React, Tailwind, Bootstrap 5, GSAP, responsive design and WCAG accessibility.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile","backgroundColor":"lilac","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile has-lilac-background-color has-background"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Performance, SEO &amp; security</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Core Web Vitals, caching, schema markup and on-page SEO. Malware removal, hardening, cPanel, DNS, SSL, migrations and backups.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-tile","backgroundColor":"sky","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile has-sky-background-color has-background"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Leadership</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Leading developer teams, code review, project planning, estimates and day-to-day client communication.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"align":"wide","className":"section"} -->
+<div class="wp-block-columns alignwide section"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"className":"is-style-tile","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">Education</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">BS Computer Science</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Khwaja Fareed University of Engineering &amp; IT</strong>, Rahim Yar Khan · Oct 2017 – Aug 2021 · 4 years, 131 credit hours</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Coursework included data structures and algorithms, artificial intelligence, deep learning, NLP, parallel and distributed computing, databases, software engineering and information security. Final year project: E-comX, an e-commerce platform, as project head.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"className":"is-style-tile","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-tile"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">Certificates &amp; activities</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Always learning</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"is-style-squares"} -->
+<ul class="wp-block-list is-style-squares"><!-- wp:list-item -->
+<li>The Ultimate Bootstrap Guide, Bootstrap 5 (Udemy, 21.5 hours), 2026</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Freelancing, DigiSkills (Government of Pakistan), 2021</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Director of Media &amp; Promotion, KFUEIT Model United Nations, 2020</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Head of Media, KFUEIT Badminton Society, 2019</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
