@@ -2,7 +2,7 @@
  * Quality gate: Lighthouse (includes axe accessibility checks) on every page type.
  *
  *   npm run audit                          # http://dawood.test
- *   AUDIT_URL=https://dawooddev.com npm run audit
+ *   AUDIT_URL=https://dawoodmehmood.site npm run audit
  *   AUDIT_PERF=90 npm run audit            # also fail when performance < 90
  *
  * Fails (exit 1) when:

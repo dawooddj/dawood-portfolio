@@ -21,7 +21,7 @@ Labels used below:
 | Email | dawoodmehmood8150@gmail.com |
 | Phone / WhatsApp | +92 301 494 5207 (decide whether to show it publicly) |
 | LinkedIn | linkedin.com/in/dawood-mehmood-web-dev |
-| Portfolio domain | https://dawooddev.com/ (decided 27-11-2026) |
+| Portfolio domain | https://dawoodmehmood.site/ (decided 28-11-2026; replaces dawooddev.com) |
 | Languages | English (professional; degree taught in English), Urdu (native) |
 
 ## 2. About / bio (draft)

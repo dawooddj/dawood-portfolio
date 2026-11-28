@@ -60,6 +60,6 @@ Run them from the theme folder (`source/web/wp-content/themes/dawood`):
 | `npm run audit` | Lighthouse on every page type (`scripts/audit.mjs`). Fails if accessibility or SEO drop below 100, or a best-practices check fails (HTTPS checks are ignored on `http://` locally) |
 | `npm run test` | lint, then build, then audit. Run it before every push |
 
-Options: `AUDIT_URL=https://dawooddev.com npm run audit` checks the live site; `AUDIT_PERF=90` also enforces a performance minimum (only meaningful on production hosting).
+Options: `AUDIT_URL=https://dawoodmehmood.site npm run audit` checks the live site; `AUDIT_PERF=90` also enforces a performance minimum (only meaningful on production hosting).
 
 OPcache was enabled on 2026-11-27 in `C:\laragon\bin\php\php-8.4.18-Win32-vs17-x64\php.ini` (backup: `php.ini.bak-before-opcache`).
