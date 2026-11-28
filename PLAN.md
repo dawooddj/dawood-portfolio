@@ -104,7 +104,7 @@ Dawood web portfolio/                 ← the Git repo root (pushed later)
 - Either way: works well on phones, fast (good Core Web Vitals scores), accessible, and with a light/dark toggle.
 
 ## 5. Domain & hosting
-- The older CV lists **dawooddev.com**. Check whether you still own it. If not, try dawoodmehmood.com, dawood.dev or similar.
+- **Decided (2026-11-27): https://dawooddev.com** is the live domain. Launch steps: docs/launch.md.
 - Hostinger is connected to this workspace, so domain, DNS, hosting and deploys can all be handled there once you decide.
 
 ## 6. Fix these before publishing
@@ -131,5 +131,5 @@ The website, CV and experience letters must match. Universities and visa officer
 2. ~~Build approach~~ **Decided: custom WordPress block theme, using Nomads-style SCSS conventions; no Bootstrap; local in this folder, served by Laragon at dawood.test (§3).**
 3. Style: **clean/light** or **developer/dark**? (Deciding later.)
 3b. ~~Custom-fields plugin~~ **Decided: free only, using Secure Custom Fields.**
-4. Domain: do you still have **dawooddev.com**?
+4. ~~Domain~~ **Decided: dawooddev.com.**
 5. The conflicts in §6: which dates and titles are correct?

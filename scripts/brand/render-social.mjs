@@ -39,11 +39,13 @@ body{background:#fffbf2 radial-gradient(#12121233 2px,transparent 2.5px) 0 0/32p
 h1{font:800 96px/0.95 Bricolage;letter-spacing:-.02em;margin:28px 0 18px}
 p{font:600 34px/1.25 Instrument;white-space:nowrap}
 .tags{margin-top:28px;font:600 22px Mono;color:#3a3af5}
+.url{margin-top:14px;font:800 26px Mono}
 </style>
 <div class="av">${avatar}</div>
 <div><span class="chip">Open to new roles</span><h1>Dawood<br>Mehmood</h1>
 <p>Front-End &amp; WordPress Team Lead</p>
-<div class="tags">React · Next.js · WordPress · Figma → code</div></div>`;
+<div class="tags">React · Next.js · WordPress · Figma → code</div>
+<div class="url">dawooddev.com</div></div>`;
 
 const avatarPage = `<!doctype html><meta charset="utf-8"><style>${fonts}body{width:800px;height:800px}svg{display:block;width:800px;height:800px}</style>${avatar}`;
 
