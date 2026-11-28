@@ -86,7 +86,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>WordPress (custom and child themes, ACF, custom post types, Gutenberg and FSE blocks, WooCommerce, Elementor), Shopify, HubSpot CMS, Webflow, Squarespace.</p>
+<p>WordPress (custom and child themes, ACF, custom post types, Gutenberg and FSE blocks, WooCommerce), Elementor Pro and Theme Builder, WPBakery, Divi, Shopify, HubSpot CMS, Webflow, Squarespace.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

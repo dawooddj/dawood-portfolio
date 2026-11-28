@@ -77,7 +77,7 @@ return [
 			'current' => false,
 			'bullets' => [
 				'Built mobile-optimised layouts using HTML, CSS, Tailwind, Bootstrap, JavaScript and PHP.',
-				'Converted Figma designs into WordPress with page builders or custom HTML and CSS.',
+				'Converted Figma designs into WordPress with Elementor or custom HTML and CSS.',
 				'Customised themes and plugins, resolving back-end issues.',
 				'Implemented Advanced Custom Fields (ACF) for content management.',
 				'Developed WooCommerce and Shopify stores with a focus on user experience.',

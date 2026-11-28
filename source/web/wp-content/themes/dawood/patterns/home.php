@@ -197,11 +197,11 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Custom WordPress</h3>
+<h3 class="wp-block-heading">WordPress &amp; Elementor</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Block themes, Gutenberg blocks with ACF, and theme.json design systems your team can edit without a page builder.</p>
+<p>Custom block themes and Gutenberg blocks with ACF, or Elementor Pro sites with Theme Builder templates. WPBakery and Divi too.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
