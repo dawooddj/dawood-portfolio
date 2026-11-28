@@ -12,7 +12,8 @@
 | CDN and server cache | On |
 | Environment | `WP_ENVIRONMENT_TYPE` = `production`, debug off, own salts (not the local ones) |
 | Checked | Home, About, Work, platform tabs, Contact, Blog, sitemap and robots.txt return 200; canonicals and `og:image` use the live domain; no `dawood.test` left |
-| Still to do | Search Console and Bing (section 4), LinkedIn, GitHub and FlowCV links, contact form test email |
+| Google Search Console | Domain property verified by DNS TXT record (keep it); `sitemap_index.xml` read with status Success; indexing requested for home, About and Work (28-11-2026) |
+| Still to do | Bing (import from Search Console), LinkedIn, GitHub and FlowCV links, contact form test email |
 
 Hostinger's bot protection answers headless browsers with 403, so `AUDIT_URL=… npm run audit` cannot
 score the live site. Check it in a normal browser or with PageSpeed Insights instead.
