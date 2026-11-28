@@ -1,30 +1,62 @@
 # Launch on dawoodmehmood.site
 
+## Status
+
+**Live since 28-11-2026** at <https://dawoodmehmood.site>.
+
+| Item | State |
+| --- | --- |
+| Hosting | Hostinger Premium Web Hosting, in the client account that also owns the domain (the owner allows the portfolio there) |
+| SSL | Lifetime certificate active; HTTP → HTTPS redirect on |
+| `www` | 301 to `https://dawoodmehmood.site/` |
+| CDN and server cache | On |
+| Environment | `WP_ENVIRONMENT_TYPE` = `production`, debug off, own salts (not the local ones) |
+| Checked | Home, About, Work, platform tabs, Contact, Blog, sitemap and robots.txt return 200; canonicals and `og:image` use the live domain; no `dawood.test` left |
+| Still to do | Search Console and Bing (section 4), LinkedIn, GitHub and FlowCV links, contact form test email |
+
+Hostinger's bot protection answers headless browsers with 403, so `AUDIT_URL=… npm run audit` cannot
+score the live site. Check it in a normal browser or with PageSpeed Insights instead.
+
+## 1. How it was deployed
+
 The site uses no hard-coded URLs: links, canonicals, the sitemap and the Person schema all follow
-the WordPress Site Address. Moving from `http://dawood.test` to `https://dawoodmehmood.site` is a normal
-WordPress migration.
+the WordPress Site Address, so the move from `http://dawood.test` is a normal WordPress migration.
 
-## 1. Hosting and domain
-1. The domain is registered on Hostinger, in the same account as the Premium Web Hosting plan
-   (the account owner allows the portfolio there). Add dawoodmehmood.site as a website on that plan,
-   which points the domain (and `www`) at it; enable HTTPS (free SSL).
-2. Pick one version (`https://dawoodmehmood.site`, no `www`) and 301-redirect the other to it.
-
-## 2. Move the site
 1. Build the theme: `cd source/web/wp-content/themes/dawood && npm run build`.
-2. Upload `wp-content/themes/dawood` (with `ui/`), `wp-content/mu-plugins` and the free plugins.
-3. Export the database with **WP Migrate Lite**, find/replace `http://dawood.test` → `https://dawoodmehmood.site`,
-   import it on the server, and copy `wp-content/uploads`.
-4. Settings → Reading: make sure **"Discourage search engines"** is OFF.
-5. Settings → Permalinks: click Save once (refreshes the rewrite rules).
+2. Copy `source/web` to a staging folder **outside the user profile** (the Hostinger deploy refuses
+   paths under it), leaving out `node_modules`, `ui-dev`, `ui/hot` and `debug.log`.
+3. In the staged `wp-config.php`: new salts, `WP_ENVIRONMENT_TYPE` `production`, `WP_DEBUG` and
+   `WP_DEBUG_LOG` false. The local file stays as it is.
+4. Export the database with the live URL, without touching the local database:
 
-## 3. Check
-- `AUDIT_URL=https://dawoodmehmood.site npm run audit` (accessibility, SEO, best practices).
-- https://dawoodmehmood.site/sitemap_index.xml opens.
+   ```sh
+   cd source
+   MSYS_NO_PATHCONV=1 php vendor/wp-cli/wp-cli/php/boot-fs.php --path=web \
+     search-replace "http://dawood.test" "https://dawoodmehmood.site" --all-tables --export=../dawood.sql
+   ```
+
+   The Contact Form 7 sender is `wordpress@dawoodmehmood.site` (it was `admin@dawood.test`).
+   The admin password in the dump was replaced with a new random one; it is kept outside the repo.
+5. Hostinger: create the website for the domain on the hosting plan, then run a **WordPress site
+   import** (`hosting_deploy`, type `wordpress-site`) with the staged folder and the `.sql` dump.
+6. Delete the staging folder and dump afterwards (they hold salts and password hashes).
+
+## 2. Redeploying
+
+- Theme or plugin code only: build, then deploy `wp-content/themes/dawood` as a WordPress theme
+  (or upload the changed folder). The database is untouched.
+- Content changed locally: repeat section 1. A site import overwrites the live database, so make
+  any edits on the live site locally first, or they are lost.
+
+## 3. Check after every deploy
+
+- <https://dawoodmehmood.site/sitemap_index.xml> opens.
+- Settings → Reading: **"Discourage search engines"** is OFF.
 - Share the home URL in LinkedIn's Post Inspector to preview the share card.
 - Google's Rich Results Test on the home and About pages: Person and ProfilePage are detected.
 
 ## 4. Search engines (name searches: "Dawood Mehmood")
+
 1. Google Search Console: add the domain property, verify by DNS, submit `sitemap_index.xml`,
    then "Request indexing" for the home, About and Work pages.
 2. Bing Webmaster Tools: import from Search Console.

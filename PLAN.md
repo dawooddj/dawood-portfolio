@@ -104,7 +104,7 @@ Dawood web portfolio/                 ← the Git repo root (pushed later)
 - Either way: works well on phones, fast (good Core Web Vitals scores), accessible, and with a light/dark toggle.
 
 ## 5. Domain & hosting
-- **Decided (2026-11-28): https://dawoodmehmood.site** is the live domain (registered on Hostinger; replaces the earlier dawooddev.com choice). Launch steps: docs/launch.md.
+- **Decided (2026-11-28): https://dawoodmehmood.site** is the live domain (registered on Hostinger; replaces the earlier dawooddev.com choice). **Launched 2026-11-28**; status and redeploy steps: docs/launch.md.
 - Hostinger is connected to this workspace, so domain, DNS, hosting and deploys can all be handled there once you decide.
 
 ## 6. Fix these before publishing
@@ -124,7 +124,7 @@ The website, CV and experience letters must match. Universities and visa officer
 | 2. Design | Wireframe, colours, fonts, a Figma mock-up (optional; Figma is connected) | Approved look |
 | 3. Build | Theme or site, all sections, contact form, CV downloads | Working site on localhost (Laragon is installed) |
 | 4. Polish | SEO meta tags, Open Graph image, schema (Person), favicon, image optimisation, accessibility check, Lighthouse 90+ | Production-ready |
-| 5. Launch | Domain, SSL, deploy, Google Search Console, add the link to the CV and LinkedIn | Live site |
+| 5. Launch ✅ (2026-11-28) | Domain, SSL, deploy, Google Search Console, add the link to the CV and LinkedIn | Live site |
 
 ## 8. Questions for you
 1. ~~Main goal~~ **Decided: both.**
