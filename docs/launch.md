@@ -13,7 +13,8 @@
 | Environment | `WP_ENVIRONMENT_TYPE` = `production`, debug off, own salts (not the local ones) |
 | Checked | Home, About, Work, platform tabs, Contact, Blog, sitemap and robots.txt return 200; canonicals and `og:image` use the live domain; no `dawood.test` left |
 | Google Search Console | Domain property verified by DNS TXT record (keep it); `sitemap_index.xml` read with status Success; indexing requested for home, About and Work (28-11-2026) |
-| Still to do | Bing (import from Search Console), LinkedIn, GitHub and FlowCV links, contact form test email |
+| Bing Webmaster Tools | Imported from Search Console (verified through it); sitemap submitted; home, About and Work submitted for indexing (28-11-2026) |
+| Still to do | LinkedIn, GitHub and FlowCV links, contact form test email |
 
 Hostinger's bot protection answers headless browsers with 403, so `AUDIT_URL=… npm run audit` cannot
 score the live site. Check it in a normal browser or with PageSpeed Insights instead.
@@ -60,6 +61,6 @@ the WordPress Site Address, so the move from `http://dawood.test` is a normal Wo
 
 1. Google Search Console: add the domain property, verify by DNS, submit `sitemap_index.xml`,
    then "Request indexing" for the home, About and Work pages.
-2. Bing Webmaster Tools: import from Search Console.
+2. Bing Webmaster Tools: import from Search Console (done 28-11-2026).
 3. Put `https://dawoodmehmood.site` on LinkedIn (Contact info + Featured), GitHub profile website, the CV,
    and the email signature, with the same name and title everywhere.
