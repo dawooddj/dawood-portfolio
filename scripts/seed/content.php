@@ -22,8 +22,7 @@ return [
 			'end'     => '',
 			'current' => true,
 			'bullets' => [
-				'Work remotely as the developer on the Radstone Group account, placed by Rex Technologies.',
-				'Build, maintain and manage custom WordPress websites for Radstone Group and its portfolio companies.',
+				'Build and maintain custom WordPress websites for Radstone Group and its portfolio companies, including Warburg Pincus Europe.',
 				'Oversee ongoing maintenance across multiple live client sites.',
 				'Selected projects: radstonegroup.com, europe.warburgpincus.com.',
 			],
