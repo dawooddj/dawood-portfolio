@@ -114,17 +114,74 @@ function migration_1(): void {
 	}
 }
 
+/**
+ * 2: contact form messages go to the Gmail inbox, not the site admin email (29-11-2026).
+ */
+function migration_2(): void {
+	if ( ! class_exists( 'WPCF7_ContactForm' ) ) {
+		return;
+	}
+
+	$forms = get_posts(
+		[
+			'post_type'   => 'wpcf7_contact_form',
+			'title'       => 'Contact',
+			'numberposts' => 1,
+			'fields'      => 'ids',
+		]
+	);
+	$cf    = $forms ? \WPCF7_ContactForm::get_instance( $forms[0] ) : null;
+
+	if ( $cf ) {
+		$props                      = $cf->get_properties();
+		$props['mail']['recipient'] = 'dawoodmehmood8150@gmail.com';
+		$cf->set_properties( $props );
+		$cf->save();
+	}
+}
+
+/**
+ * 3: contact form subject option without Next.js (29-11-2026).
+ */
+function migration_3(): void {
+	if ( ! class_exists( 'WPCF7_ContactForm' ) ) {
+		return;
+	}
+
+	$forms = get_posts(
+		[
+			'post_type'   => 'wpcf7_contact_form',
+			'title'       => 'Contact',
+			'numberposts' => 1,
+			'fields'      => 'ids',
+		]
+	);
+	$cf    = $forms ? \WPCF7_ContactForm::get_instance( $forms[0] ) : null;
+
+	if ( $cf ) {
+		$props         = $cf->get_properties();
+		$props['form'] = str_replace( '"A front-end or React / Next.js project"', '"A front-end or Figma-to-code project"', $props['form'] );
+		$cf->set_properties( $props );
+		$cf->save();
+	}
+}
+
 add_action(
 	'init',
 	static function (): void {
-		$done = (int) get_option( 'dawood_migration', 0 );
+		$done       = (int) get_option( 'dawood_migration', 0 );
+		$migrations = [
+			1 => __NAMESPACE__ . '\migration_1',
+			2 => __NAMESPACE__ . '\migration_2',
+			3 => __NAMESPACE__ . '\migration_3',
+		];
 
-		if ( $done >= 1 ) {
-			return;
+		foreach ( $migrations as $number => $migration ) {
+			if ( $number > $done ) {
+				$migration();
+				update_option( 'dawood_migration', $number, false );
+			}
 		}
-
-		migration_1();
-		update_option( 'dawood_migration', 1, false );
 	},
 	99
 );

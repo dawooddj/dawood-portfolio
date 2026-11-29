@@ -488,12 +488,13 @@ if ( class_exists( 'WPCF7_ContactForm' ) ) {
 		[
 			"<label> Your name (required)\n    [text* your-name autocomplete:name] </label>",
 			"<label> Email (required)\n    [email* your-email autocomplete:email] </label>",
-			"<label> What's it about?\n    [select your-subject \"A job opportunity\" \"A front-end or React / Next.js project\" \"A WordPress, Shopify or HubSpot website\" \"A slow or hacked website\" \"Requesting my CV\" \"Something else\"] </label>",
+			"<label> What's it about?\n    [select your-subject \"A job opportunity\" \"A front-end or Figma-to-code project\" \"A WordPress, Shopify or HubSpot website\" \"A slow or hacked website\" \"Requesting my CV\" \"Something else\"] </label>",
 			"<label> Message (required)\n    [textarea* your-message] </label>",
 			'[submit "Send message"]',
 		]
 	);
-	$props['mail']['subject'] = '[_site_title] [your-subject]: message from [your-name]';
+	$props['mail']['recipient'] = 'dawoodmehmood8150@gmail.com';
+	$props['mail']['subject'] ='[_site_title] [your-subject]: message from [your-name]';
 	$props['mail']['body']    = "From: [your-name] <[your-email]>\nSubject: [your-subject]\n\n[your-message]\n\n--\nSent from the contact form on [_site_title] ([_site_url])";
 	$props['mail']['additional_headers'] = 'Reply-To: [your-email]';
 	$cf->set_properties( $props );

@@ -54,7 +54,15 @@ the WordPress Site Address, so the move from `http://dawood.test` is a normal Wo
   `dawood_migration` option), mirror the change in `scripts/seed-content.php`, deploy the theme,
   open the site once, then clear the Hostinger cache. Migration 1 (29-11-2026) applied the
   "WordPress & Front-End Developer" positioning: tagline, SEO titles, contact page, Rex bullet
-  and share card.
+  and share card. Migration 2 sends contact form messages to dawoodmehmood8150@gmail.com;
+  migration 3 renamed the form's "React / Next.js project" option.
+
+## Contact form email
+
+The form sends from `wordpress@dawoodmehmood.site` through Hostinger's PHP mail. The domain has
+no mailbox, so DNS has only SPF (`v=spf1 include:_spf.mail.hostinger.com ~all`) and DMARC
+(`v=DMARC1; p=none`), added 29-11-2026; there is no DKIM. Gmail put the first test in spam, so
+the inbox has a filter on that sender: never send to spam, star it. Tested 29-11-2026: delivered.
 
 ## 3. Check after every deploy
 
