@@ -17,7 +17,7 @@ return [
 			'url'     => 'https://www.radstonegroup.com/',
 			'loc'     => 'Lahore, via Rex Technologies',
 			'mode'    => 'remote',
-			'type'    => 'full-time',
+			'type'    => '', // placement within the Rex Technologies job
 			'start'   => '20251101',
 			'end'     => '',
 			'current' => true,
@@ -68,7 +68,7 @@ return [
 			'title'   => 'WordPress Developer',
 			'company' => 'CMU Nerds',
 			'url'     => 'https://cmunerds.com/',
-			'loc'     => 'Texas, United States',
+			'loc'     => 'US company, Texas',
 			'mode'    => 'remote',
 			'type'    => 'full-time',
 			'start'   => '20231115',

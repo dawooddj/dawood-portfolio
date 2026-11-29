@@ -54,7 +54,9 @@ if ( ! empty( $block['anchor'] ) ) {
 		$end     = $current ? __( 'Present', 'dawood' ) : dawood_month( (string) get_field( 'end_date', $id ) );
 		$mode    = get_field( 'work_mode', $id ); // select field: returns [value, label]
 		$mode    = $modes[ is_array( $mode ) ? ( $mode['value'] ?? '' ) : (string) $mode ] ?? '';
-		$where   = implode( ' · ', array_filter( [ (string) get_field( 'location', $id ), $mode ] ) );
+		$type    = get_field( 'employment_type', $id ); // select field: returns [value, label]
+		$type    = is_array( $type ) ? (string) ( $type['label'] ?? '' ) : '';
+		$where   = implode( ' · ', array_filter( [ (string) get_field( 'location', $id ), $type, $mode ] ) );
 		?>
 		<li class="role<?php echo $current ? ' is-current' : ''; ?>">
 			<p class="dates">
