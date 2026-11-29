@@ -43,6 +43,7 @@ return [
 				'Recover hacked websites, remove malware, and manage hosting environments and server configurations.',
 				'Perform site recovery, security hardening and performance optimisation.',
 				'Use Git for version control across all development work.',
+				'Work with the team on front-end UI for Next.js projects.',
 				'Deliver projects for international clients across the US, the UK and the Middle East.',
 			],
 		],

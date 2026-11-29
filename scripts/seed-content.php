@@ -261,7 +261,7 @@ function seed_term( string $name, string $tax ): int {
  * ----------------------------------------------------------------------- */
 
 update_option( 'blogname', 'Dawood Mehmood' );
-update_option( 'blogdescription', 'Front-end & WordPress team lead' );
+update_option( 'blogdescription', 'WordPress & front-end developer' );
 update_option( 'blog_public', 1 );
 update_option( 'timezone_string', 'Asia/Karachi' );
 update_option( 'date_format', 'j M Y' );
@@ -276,7 +276,7 @@ wp_update_user(
 		'first_name'   => 'Dawood',
 		'last_name'    => 'Mehmood',
 		'nickname'     => 'Dawood',
-		'description'  => 'Front-end and WordPress team lead from Lahore. Pixel-perfect UI from Figma, custom themes, Gutenberg blocks, React and Next.js.',
+		'description'  => 'WordPress and front-end developer from Lahore. Custom WordPress, Elementor and Shopify sites built pixel-perfect from Figma.',
 	]
 );
 update_user_meta( $admin_id, 'linkedin', 'https://www.linkedin.com/in/dawood-mehmood-web-dev/' );
@@ -509,12 +509,12 @@ $pages = [
 	'home'    => [
 		'title'   => 'Home',
 		'content' => '<!-- wp:pattern {"slug":"dawood/home"} /-->',
-		'seo'     => [ 'Dawood Mehmood | Front-End & WordPress Team Lead', 'Front-end and WordPress team lead in Lahore. Pixel-perfect UI from Figma in WordPress, React and Next.js, built fast with AI tools and reviewed by hand.' ],
+		'seo'     => [ 'Dawood Mehmood | WordPress & Front-End Developer', 'WordPress and front-end developer in Lahore. Custom WordPress, Elementor and Shopify sites built pixel-perfect from Figma, fast and secure.' ],
 	],
 	'about'   => [
 		'title'   => 'About Dawood Mehmood',
 		'content' => '<!-- wp:pattern {"slug":"dawood/about"} /-->',
-		'seo'     => [ 'About Dawood Mehmood | Front-End & WordPress Developer, CV', 'Experience, skills and education of Dawood Mehmood: front-end and WordPress team lead with 4+ years building pixel-perfect sites in WordPress, React, Next.js, Shopify and HubSpot.' ],
+		'seo'     => [ 'About Dawood Mehmood | WordPress & Front-End Developer, CV', 'Experience, skills and education of Dawood Mehmood: WordPress and front-end developer and team lead with 4+ years building custom WordPress, Elementor, Shopify and HubSpot sites.' ],
 	],
 	'blog'    => [
 		'title'   => 'Blog',
@@ -524,7 +524,7 @@ $pages = [
 	'contact' => [
 		'title'   => 'Contact Dawood Mehmood',
 		'content' => '',
-		'seo'     => [ 'Contact Dawood Mehmood | Hire a Front-End & WordPress Developer', 'Contact Dawood Mehmood about a front-end or WordPress role, a React or Next.js build, a Figma-to-code project, or a slow or hacked website.' ],
+		'seo'     => [ 'Contact Dawood Mehmood | Hire a WordPress & Front-End Developer', 'Contact Dawood Mehmood about a WordPress or front-end role, a custom WordPress, Elementor or Shopify build, a Figma-to-code project, or a slow or hacked website.' ],
 	],
 ];
 
@@ -532,7 +532,7 @@ $pages['contact']['content'] = <<<HTML
 <!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"42%"} -->
 <div class="wp-block-column" style="flex-basis:42%"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead">Hiring a front-end or WordPress developer, planning a new website, or stuck with a slow or hacked site? Tell me about it.</p>
+<p class="is-style-lead">Hiring a WordPress or front-end developer, planning a new website, or stuck with a slow or hacked site? Tell me about it.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"style":{"typography":{"fontSize":"var(--wp--custom--type--title-sm)"}}} -->
@@ -541,15 +541,15 @@ $pages['contact']['content'] = <<<HTML
 
 <!-- wp:list {"className":"is-style-squares"} -->
 <ul class="wp-block-list is-style-squares"><!-- wp:list-item -->
-<li>Full-time front-end or WordPress roles, remote or on-site</li>
+<li>Full-time WordPress or front-end roles, remote or on-site</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Figma designs built pixel-perfect in React, Next.js, WordPress or HTML and CSS</li>
+<li>Figma designs built pixel-perfect in WordPress, Elementor, Shopify or HTML and CSS</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Custom WordPress themes and Gutenberg blocks, Shopify and HubSpot builds</li>
+<li>Custom WordPress themes and Gutenberg blocks, WooCommerce, Shopify and HubSpot builds</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -643,7 +643,7 @@ update_option( 'wpseo_titles', $titles );
 // Raster images for search and social (they don't accept SVG): scripts/brand/render-social.mjs.
 $brand     = get_theme_file_path( 'assets/brand' );
 $avatar_id = seed_attach_file( "{$brand}/avatar.png", 'brand-avatar', 'Cartoon illustration of Dawood Mehmood' );
-$card_id   = seed_attach_file( "{$brand}/social-card.png", 'brand-social-card', 'Dawood Mehmood, Front-End & WordPress Team Lead' );
+$card_id   = seed_attach_file( "{$brand}/social-card.png", 'brand-social-card', 'Dawood Mehmood, WordPress & Front-End Developer' );
 
 $titles                    = (array) get_option( 'wpseo_titles', [] );
 $titles['person_logo']     = wp_get_attachment_url( $avatar_id );

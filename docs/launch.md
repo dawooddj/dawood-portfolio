@@ -49,6 +49,12 @@ the WordPress Site Address, so the move from `http://dawood.test` is a normal Wo
   (or upload the changed folder). The database is untouched.
 - Content changed locally: repeat section 1. A site import overwrites the live database, so make
   any edits on the live site locally first, or they are lost.
+- Small content changes without a site import: add a numbered function to
+  `inc/migrations.php` (it runs once on the next page load and records its number in the
+  `dawood_migration` option), mirror the change in `scripts/seed-content.php`, deploy the theme,
+  open the site once, then clear the Hostinger cache. Migration 1 (29-11-2026) applied the
+  "WordPress & Front-End Developer" positioning: tagline, SEO titles, contact page, Rex bullet
+  and share card.
 
 ## 3. Check after every deploy
 

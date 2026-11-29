@@ -16,7 +16,7 @@ Labels used below:
 | Field | Value |
 |---|---|
 | Name | Dawood Mehmood |
-| Headline | Web Engineer · WordPress Team Lead · Full-Stack Web Developer |
+| Headline | WordPress & Front-End Developer (WordPress and CMS first, then front end; Next.js only as team work at Rex) |
 | Location | Lahore, Pakistan (open to remote and relocating to Europe) |
 | Email | dawoodmehmood8150@gmail.com |
 | Phone / WhatsApp | +92 301 494 5207 (decide whether to show it publicly) |

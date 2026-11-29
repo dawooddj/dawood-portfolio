@@ -1,0 +1,130 @@
+<?php
+/**
+ * One-off content migrations for sites already seeded (the live site cannot run
+ * scripts/seed-content.php). Each runs once, then records its number in the
+ * `dawood_migration` option. Locally the seed has already applied the same
+ * changes, so the replacements find nothing to change.
+ *
+ * @package Dawood
+ */
+
+namespace Dawood\Migrations;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Replace exact strings in a post's content, if found.
+ *
+ * @param array<string, string> $pairs Old => new.
+ */
+function replace_in_post( int $id, array $pairs ): void {
+	$post = get_post( $id );
+
+	if ( ! $post ) {
+		return;
+	}
+
+	$content = str_replace( array_keys( $pairs ), array_values( $pairs ), $post->post_content );
+
+	if ( $content !== $post->post_content ) {
+		wp_update_post( wp_slash( [ 'ID' => $id, 'post_content' => $content ] ) );
+	}
+}
+
+/**
+ * 1: "WordPress & Front-End Developer" positioning (29-11-2026).
+ */
+function migration_1(): void {
+	update_option( 'blogdescription', 'WordPress & front-end developer' );
+
+	wp_update_user(
+		[
+			'ID'          => 1,
+			'description' => 'WordPress and front-end developer from Lahore. Custom WordPress, Elementor and Shopify sites built pixel-perfect from Figma.',
+		]
+	);
+
+	$seo = [
+		'home'    => [ 'Dawood Mehmood | WordPress & Front-End Developer', 'WordPress and front-end developer in Lahore. Custom WordPress, Elementor and Shopify sites built pixel-perfect from Figma, fast and secure.' ],
+		'about'   => [ 'About Dawood Mehmood | WordPress & Front-End Developer, CV', 'Experience, skills and education of Dawood Mehmood: WordPress and front-end developer and team lead with 4+ years building custom WordPress, Elementor, Shopify and HubSpot sites.' ],
+		'contact' => [ 'Contact Dawood Mehmood | Hire a WordPress & Front-End Developer', 'Contact Dawood Mehmood about a WordPress or front-end role, a custom WordPress, Elementor or Shopify build, a Figma-to-code project, or a slow or hacked website.' ],
+	];
+
+	foreach ( $seo as $slug => [ $title, $desc ] ) {
+		$page = get_page_by_path( $slug );
+
+		if ( ! $page ) {
+			continue;
+		}
+
+		update_post_meta( $page->ID, '_yoast_wpseo_title', $title );
+		update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $desc );
+		wp_update_post( [ 'ID' => $page->ID ] ); // Lets Yoast rebuild the page's indexable.
+	}
+
+	$contact = get_page_by_path( 'contact' );
+
+	if ( $contact ) {
+		replace_in_post(
+			$contact->ID,
+			[
+				'Hiring a front-end or WordPress developer,'  => 'Hiring a WordPress or front-end developer,',
+				'Full-time front-end or WordPress roles, remote or on-site' => 'Full-time WordPress or front-end roles, remote or on-site',
+				'Figma designs built pixel-perfect in React, Next.js, WordPress or HTML and CSS' => 'Figma designs built pixel-perfect in WordPress, Elementor, Shopify or HTML and CSS',
+				'Custom WordPress themes and Gutenberg blocks, Shopify and HubSpot builds' => 'Custom WordPress themes and Gutenberg blocks, WooCommerce, Shopify and HubSpot builds',
+			]
+		);
+	}
+
+	$git  = "<li>Use Git for version control across all development work.</li>\n<!-- /wp:list-item -->";
+	$next = "\n\n<!-- wp:list-item -->\n<li>Work with the team on front-end UI for Next.js projects.</li>\n<!-- /wp:list-item -->";
+	$rex  = get_posts(
+		[
+			'post_type'   => 'experience',
+			'post_status' => 'publish',
+			'title'       => 'Team Lead & CMS Developer',
+			'numberposts' => 1,
+		]
+	);
+
+	if ( $rex && ! str_contains( $rex[0]->post_content, 'Next.js projects' ) ) {
+		replace_in_post( $rex[0]->ID, [ $git => $git . $next ] );
+	}
+
+	// Share card: copy the theme's re-rendered image over the uploaded one.
+	$card = get_posts(
+		[
+			'post_type'   => 'attachment',
+			'meta_key'    => '_dawood_seed_image', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'  => 'brand-social-card', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'numberposts' => 1,
+			'fields'      => 'ids',
+		]
+	);
+	$src  = get_theme_file_path( 'assets/brand/social-card.png' );
+
+	if ( $card && is_readable( $src ) ) {
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		$file = get_attached_file( $card[0] );
+		copy( $src, $file );
+		wp_update_attachment_metadata( $card[0], wp_generate_attachment_metadata( $card[0], $file ) );
+		wp_update_post( [ 'ID' => $card[0], 'post_title' => 'Dawood Mehmood, WordPress & Front-End Developer' ] );
+		update_post_meta( $card[0], '_wp_attachment_image_alt', 'Dawood Mehmood, WordPress & Front-End Developer' );
+	}
+}
+
+add_action(
+	'init',
+	static function (): void {
+		$done = (int) get_option( 'dawood_migration', 0 );
+
+		if ( $done >= 1 ) {
+			return;
+		}
+
+		migration_1();
+		update_option( 'dawood_migration', 1, false );
+	},
+	99
+);

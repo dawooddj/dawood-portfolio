@@ -15,7 +15,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- wp:columns {"align":"wide","className":"about-intro"} -->
 <div class="wp-block-columns alignwide about-intro"><!-- wp:column {"width":"62%"} -->
 <div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead">I'm a front-end and WordPress developer with 4+ years of building production websites for agencies and clients in the US, UK, Canada and the Middle East. Building UI is what I do best.</p>
+<p class="is-style-lead">I'm a WordPress and front-end developer with 4+ years of building production websites for agencies and clients in the US, UK, Canada and the Middle East. Most of my work is custom WordPress and Elementor, plus Shopify and other CMS platforms.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -23,7 +23,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>I learned the front end the long way: from 2022 to 2024 I wrote every layout in plain HTML, CSS and JavaScript, by hand. Today I turn Figma designs into pixel-perfect pages in React, Next.js, WordPress or plain HTML and CSS, and I've built Shopify stores, HubSpot landing pages and WooCommerce shops along the way. I hold a BS in Computer Science.</p>
+<p>I learned the front end the long way: from 2022 to 2024 I wrote every layout in plain HTML, CSS and JavaScript, by hand. Today I turn Figma designs into pixel-perfect sites in WordPress and Elementor, Shopify, HubSpot, Webflow or WooCommerce, or in plain HTML, CSS and JavaScript, and I also work on front-end UI in React and Next.js. I hold a BS in Computer Science.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -77,7 +77,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:dawood/tech-stack {"name":"dawood/tech-stack","data":{"items":["wordpress","gutenberg","woocommerce","elementor","php","mysql","javascript","react","nextdotjs","html5","css","sass","tailwindcss","bootstrap","mui","greensock","vite","git","github","shopify","hubspot","webflow","squarespace","figma","cloudflare","cpanel","python","claude"],"_items":"field_dawood_tech_stack_items","variant":"grid","_variant":"field_dawood_tech_stack_variant","label":"Technologies","_label":"field_dawood_tech_stack_label"},"mode":"preview"} /-->
+<!-- wp:dawood/tech-stack {"name":"dawood/tech-stack","data":{"items":["wordpress","elementor","woocommerce","gutenberg","shopify","hubspot","webflow","squarespace","php","mysql","html5","css","sass","javascript","tailwindcss","bootstrap","mui","react","nextdotjs","greensock","vite","figma","git","github","cloudflare","cpanel","python","claude"],"_items":"field_dawood_tech_stack_items","variant":"grid","_variant":"field_dawood_tech_stack_variant","label":"Technologies","_label":"field_dawood_tech_stack_label"},"mode":"preview"} /-->
 
 <!-- wp:group {"className":"services is-six","style":{"spacing":{"margin":{"top":"var:preset|spacing|32"}}},"layout":{"type":"default"}} -->
 <div class="wp-block-group services is-six" style="margin-top:var(--wp--preset--spacing--32)"><!-- wp:group {"className":"is-style-tile","backgroundColor":"sun","layout":{"type":"default"}} -->
@@ -96,7 +96,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>My strongest area. Semantic HTML, hand-written CSS and Sass, JavaScript (ES6+), React and Next.js, Tailwind, Bootstrap 5, Material UI, GSAP, responsive layouts and WCAG accessibility.</p>
+<p>Semantic HTML, hand-written CSS and Sass, JavaScript (ES6+), Tailwind, Bootstrap 5, Material UI, React and Next.js, GSAP, responsive layouts and WCAG accessibility. Clean, reusable code without repetition.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -106,7 +106,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Figma designs turned into exact, responsive builds in React, Next.js, WordPress or plain HTML and CSS, with reusable components and design tokens.</p>
+<p>Figma designs turned into exact, responsive builds in WordPress, Elementor, Shopify or plain HTML and CSS, with reusable components and design tokens.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -116,7 +116,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Core Web Vitals, caching, schema markup and on-page SEO. Malware removal, hardening, cPanel, DNS, SSL, migrations and backups.</p>
+<p>Core Web Vitals, caching, schema markup and on-page SEO. Hacked-site recovery, malware removal, security checks and hardening, hosting management, DNS, SSL, migrations and backups.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -126,7 +126,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Leading developer teams, code review, project planning, estimates and day-to-day client communication.</p>
+<p>Leading developer teams, code review, Git workflows, project planning, estimates and day-to-day client communication.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

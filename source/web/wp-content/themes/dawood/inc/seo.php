@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 add_filter(
 	'wpseo_schema_person',
 	static function ( array $data ): array {
-		$data['jobTitle']      = 'Front-End & WordPress Team Lead';
+		$data['jobTitle']      = 'WordPress & Front-End Developer';
 		$data['alternateName'] = [ 'dawooddev', 'Dawood Mehmood Web Developer' ];
 		$data['worksFor']      = [
 			[
@@ -38,23 +38,24 @@ add_filter(
 			'name'  => 'Pakistan',
 		];
 		$data['knowsAbout']    = [
-			'Front-end development',
-			'UI development',
-			'HTML',
-			'CSS',
-			'Sass',
-			'JavaScript',
-			'React',
-			'Next.js',
-			'Tailwind CSS',
 			'WordPress',
+			'Custom WordPress themes',
 			'Elementor Pro',
-			'WPBakery',
-			'Divi',
 			'Gutenberg blocks',
 			'WooCommerce',
 			'Shopify',
 			'HubSpot CMS',
+			'Webflow',
+			'WPBakery',
+			'Divi',
+			'Front-end development',
+			'HTML',
+			'CSS',
+			'Sass',
+			'JavaScript',
+			'Tailwind CSS',
+			'React',
+			'Next.js',
 			'Figma to code',
 			'Web accessibility',
 			'Core Web Vitals',

@@ -43,8 +43,8 @@ p{font:600 34px/1.25 Instrument;white-space:nowrap}
 </style>
 <div class="av">${avatar}</div>
 <div><span class="chip">Open to new roles</span><h1>Dawood<br>Mehmood</h1>
-<p>Front-End &amp; WordPress Team Lead</p>
-<div class="tags">React · Next.js · WordPress · Figma → code</div>
+<p>WordPress &amp; Front-End Developer</p>
+<div class="tags">WordPress · Elementor · Shopify · Figma</div>
 <div class="url">dawoodmehmood.site</div></div>`;
 
 const avatarPage = `<!doctype html><meta charset="utf-8"><style>${fonts}body{width:800px;height:800px}svg{display:block;width:800px;height:800px}</style>${avatar}`;
