@@ -49,7 +49,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 
 <!-- wp:group {"className":"is-style-tile avatar","backgroundColor":"mint","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-tile avatar has-mint-background-color has-background"><!-- wp:image {"sizeSlug":"full"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo $ill; ?>/avatar.svg" alt="Cartoon illustration of Dawood Mehmood" width="400" height="400"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/photos/avatar.webp' ) ); ?>" alt="Cartoon portrait of Dawood Mehmood in a blue hoodie" width="800" height="800"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"caption"} -->

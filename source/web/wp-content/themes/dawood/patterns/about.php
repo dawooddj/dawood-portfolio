@@ -46,8 +46,8 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:image {"width":"360px","height":"360px","sizeSlug":"full","className":"is-style-framed"} -->
-<figure class="wp-block-image size-full is-resized is-style-framed"><img src="<?php echo $ill; ?>/avatar.svg" alt="Cartoon illustration of Dawood Mehmood" width="360" height="360" style="width:360px;height:360px"/></figure>
+<div class="wp-block-column"><!-- wp:image {"width":"360px","sizeSlug":"full","className":"is-style-framed"} -->
+<figure class="wp-block-image size-full is-resized is-style-framed"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/photos/at-work.webp' ) ); ?>" alt="Dawood Mehmood at his desk, writing code on a large monitor" width="880" height="1100" style="width:360px"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
