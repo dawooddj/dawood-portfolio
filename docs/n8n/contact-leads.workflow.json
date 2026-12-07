@@ -1,0 +1,170 @@
+{
+	"name": "Portfolio: contact form leads",
+	"nodes": [
+		{
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "dawood-contact-0e4ca83ccc75cdba",
+				"responseMode": "onReceived",
+				"options": {}
+			},
+			"id": "a1000000-0000-4000-8000-000000000001",
+			"name": "Contact form",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [
+				0,
+				0
+			],
+			"webhookId": "a1000000-0000-4000-8000-0000000000aa"
+		},
+		{
+			"parameters": {
+				"assignments": {
+					"assignments": [
+						{
+							"id": "b0",
+							"name": "Date",
+							"value": "={{ $json.body.submitted_at }}",
+							"type": "string"
+						},
+						{
+							"id": "b1",
+							"name": "Name",
+							"value": "={{ $json.body.name }}",
+							"type": "string"
+						},
+						{
+							"id": "b2",
+							"name": "Email",
+							"value": "={{ $json.body.email }}",
+							"type": "string"
+						},
+						{
+							"id": "b3",
+							"name": "Subject",
+							"value": "={{ $json.body.subject }}",
+							"type": "string"
+						},
+						{
+							"id": "b4",
+							"name": "Message",
+							"value": "={{ $json.body.message }}",
+							"type": "string"
+						},
+						{
+							"id": "b5",
+							"name": "Page",
+							"value": "={{ $json.body.page }}",
+							"type": "string"
+						},
+						{
+							"id": "b6",
+							"name": "Status",
+							"value": "New",
+							"type": "string"
+						}
+					]
+				},
+				"options": {}
+			},
+			"id": "a1000000-0000-4000-8000-000000000002",
+			"name": "Lead fields",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [
+				240,
+				0
+			]
+		},
+		{
+			"parameters": {
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "url",
+					"value": ""
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "name",
+					"value": "Leads"
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": {},
+					"matchingColumns": [],
+					"schema": []
+				},
+				"options": {}
+			},
+			"id": "a1000000-0000-4000-8000-000000000003",
+			"name": "Save to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [
+				480,
+				0
+			]
+		},
+		{
+			"parameters": {
+				"sendTo": "={{ $('Lead fields').item.json.Email }}",
+				"subject": "=Thanks for your message, {{ $('Lead fields').item.json.Name }}",
+				"emailType": "text",
+				"message": "=Hi {{ $('Lead fields').item.json.Name }},\n\nThanks for getting in touch about \"{{ $('Lead fields').item.json.Subject || 'your project' }}\". Your message reached me and I'll reply personally soon.\n\nIf your site is down or hacked right now, reply to this email with the site address and what you're seeing, and screenshots if you have them.\n\nDawood Mehmood\nWordPress & front-end developer\nhttps://dawoodmehmood.site",
+				"options": {
+					"appendAttribution": false
+				}
+			},
+			"id": "a1000000-0000-4000-8000-000000000004",
+			"name": "Auto-reply (Gmail)",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.1,
+			"position": [
+				720,
+				0
+			]
+		}
+	],
+	"connections": {
+		"Contact form": {
+			"main": [
+				[
+					{
+						"node": "Lead fields",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Lead fields": {
+			"main": [
+				[
+					{
+						"node": "Save to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Save to Google Sheets": {
+			"main": [
+				[
+					{
+						"node": "Auto-reply (Gmail)",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"active": false,
+	"pinData": {}
+}

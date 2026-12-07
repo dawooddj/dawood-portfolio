@@ -21,7 +21,11 @@ const whenIdle = (callback) => {
 
 const startUiScripts = () => {
 	const root = document.documentElement;
-	const hasAnimations = document.querySelector('.js-animate, .js-animate-reset, .js-parallax');
+	// Scroll animations plus the effects in ui-scripts/fx (kept as a plain string so this
+	// entry never imports GSAP).
+	const hasAnimations = document.querySelector(
+		'.js-animate, .js-animate-reset, .js-parallax, .fx-words, .fx-hscroll, .fx-index, .fx-marquee, .experience, .wp-block-button'
+	);
 
 	if (siteVars.prefersReducedMotion || !hasAnimations) {
 		root.classList.add('anim-ready');

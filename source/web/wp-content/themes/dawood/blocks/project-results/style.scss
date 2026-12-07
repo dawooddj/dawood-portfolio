@@ -1,0 +1,71 @@
+// Project results (blocks/project-results/render.php): before → after number stickers.
+@use 'abstracts' as *;
+
+.project-results {
+	margin-block: space(56);
+
+	h2 {
+		@include type(title-md);
+		margin: space(10) 0 space(24);
+	}
+
+	.list {
+		@include reset-list;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+		gap: space(20);
+	}
+
+	.result {
+		@include tile;
+		display: grid;
+		align-content: space-between;
+		gap: space(14);
+		margin: 0;
+		padding: space(24);
+		color: color(contrast);
+
+		&:nth-child(4n + 1) {
+			background: color(sun);
+		}
+
+		&:nth-child(4n + 2) {
+			background: color(mint);
+		}
+
+		&:nth-child(4n + 3) {
+			background: color(lilac);
+		}
+	}
+
+	.value {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: space(8);
+		margin: 0;
+		font-family: font(secondary);
+		line-height: 1;
+	}
+
+	.after {
+		@include type(title-lg);
+		font-weight: 800;
+	}
+
+	.before {
+		@include type(title-xs);
+		text-decoration: line-through;
+		text-decoration-thickness: 0.12em;
+		opacity: 0.7;
+	}
+
+	.arrow {
+		@include type(title-xs);
+	}
+
+	.label {
+		@include type(label);
+		margin: 0;
+	}
+}

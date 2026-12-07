@@ -166,6 +166,61 @@ function migration_3(): void {
 	}
 }
 
+/**
+ * 4: "WordPress site rescue" service page, contact form subject can be preset from the
+ * URL (?your-subject=…), contact page links to the rescue page (07-12-2026).
+ */
+function migration_4(): void {
+	if ( ! get_page_by_path( 'site-rescue' ) ) {
+		$id = wp_insert_post(
+			wp_slash(
+				[
+					'post_type'    => 'page',
+					'post_status'  => 'publish',
+					'post_name'    => 'site-rescue',
+					'post_title'   => 'WordPress site rescue',
+					'post_content' => '<!-- wp:pattern {"slug":"dawood/site-rescue"} /-->',
+				]
+			)
+		);
+
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, '_yoast_wpseo_title', 'WordPress Site Rescue: Hacked, Broken or Slow Sites Fixed | Dawood Mehmood' );
+			update_post_meta( $id, '_yoast_wpseo_metadesc', 'Hacked, broken or slow WordPress site? Malware removal, white screen and critical error fixes, broken updates and speed fixes, then security hardening so it stays fixed.' );
+		}
+	}
+
+	$contact = get_page_by_path( 'contact' );
+
+	if ( $contact ) {
+		replace_in_post(
+			$contact->ID,
+			[ '<li>Speed fixes, security hardening and hacked-site recovery</li>' => '<li>Speed fixes, security hardening and <a href="/site-rescue/">hacked-site recovery</a></li>' ]
+		);
+	}
+
+	if ( ! class_exists( 'WPCF7_ContactForm' ) ) {
+		return;
+	}
+
+	$forms = get_posts(
+		[
+			'post_type'   => 'wpcf7_contact_form',
+			'title'       => 'Contact',
+			'numberposts' => 1,
+			'fields'      => 'ids',
+		]
+	);
+	$cf    = $forms ? \WPCF7_ContactForm::get_instance( $forms[0] ) : null;
+
+	if ( $cf && ! str_contains( $cf->get_properties()['form'], 'your-subject default:get' ) ) {
+		$props         = $cf->get_properties();
+		$props['form'] = str_replace( '[select your-subject "', '[select your-subject default:get "', $props['form'] );
+		$cf->set_properties( $props );
+		$cf->save();
+	}
+}
+
 add_action(
 	'init',
 	static function (): void {
@@ -174,12 +229,14 @@ add_action(
 			1 => __NAMESPACE__ . '\migration_1',
 			2 => __NAMESPACE__ . '\migration_2',
 			3 => __NAMESPACE__ . '\migration_3',
+			4 => __NAMESPACE__ . '\migration_4',
 		];
 
 		foreach ( $migrations as $number => $migration ) {
 			if ( $number > $done ) {
-				$migration();
+				// Claim the number first so a second request running at the same time skips it.
 				update_option( 'dawood_migration', $number, false );
+				$migration();
 			}
 		}
 	},

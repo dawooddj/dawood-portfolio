@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dawood/project-results",
+	"title": "Project results",
+	"description": "The measured results of the current project (before → after). Hidden when the project has none.",
+	"category": "dawood",
+	"icon": "chart-bar",
+	"textdomain": "dawood",
+	"usesContext": ["postId", "postType"],
+	"acf": { "mode": "preview", "renderTemplate": "render.php" },
+	"supports": { "html": false, "customClassName": true, "align": ["wide"] }
+}

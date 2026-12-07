@@ -488,7 +488,7 @@ if ( class_exists( 'WPCF7_ContactForm' ) ) {
 		[
 			"<label> Your name (required)\n    [text* your-name autocomplete:name] </label>",
 			"<label> Email (required)\n    [email* your-email autocomplete:email] </label>",
-			"<label> What's it about?\n    [select your-subject \"A job opportunity\" \"A front-end or Figma-to-code project\" \"A WordPress, Shopify or HubSpot website\" \"A slow or hacked website\" \"Requesting my CV\" \"Something else\"] </label>",
+			"<label> What's it about?\n    [select your-subject default:get \"A job opportunity\" \"A front-end or Figma-to-code project\" \"A WordPress, Shopify or HubSpot website\" \"A slow or hacked website\" \"Requesting my CV\" \"Something else\"] </label>",
 			"<label> Message (required)\n    [textarea* your-message] </label>",
 			'[submit "Send message"]',
 		]
@@ -522,6 +522,11 @@ $pages = [
 		'content' => '',
 		'seo'     => [ 'Blog | Dawood Mehmood', 'Practical articles on WordPress block themes, Core Web Vitals, accessibility and security, from real client builds.' ],
 	],
+	'site-rescue' => [
+		'title'   => 'WordPress site rescue',
+		'content' => '<!-- wp:pattern {"slug":"dawood/site-rescue"} /-->',
+		'seo'     => [ 'WordPress Site Rescue: Hacked, Broken or Slow Sites Fixed | Dawood Mehmood', 'Hacked, broken or slow WordPress site? Malware removal, white screen and critical error fixes, broken updates and speed fixes, then security hardening so it stays fixed.' ],
+	],
 	'contact' => [
 		'title'   => 'Contact Dawood Mehmood',
 		'content' => '',
@@ -554,7 +559,7 @@ $pages['contact']['content'] = <<<HTML
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Speed fixes, security hardening and hacked-site recovery</li>
+<li>Speed fixes, security hardening and <a href="/site-rescue/">hacked-site recovery</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 

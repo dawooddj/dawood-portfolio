@@ -28,6 +28,7 @@ const PAGES = {
 	blog: '/blog/',
 	post: '/theme-json-design-system/',
 	contact: '/contact/',
+	rescue: '/site-rescue/',
 };
 
 // Checks that can't pass on a local http:// site (and will on production HTTPS).

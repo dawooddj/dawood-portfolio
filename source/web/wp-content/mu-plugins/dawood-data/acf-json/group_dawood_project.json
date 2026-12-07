@@ -54,6 +54,45 @@
 			"new_lines": "br"
 		},
 		{
+			"key": "field_dawood_project_results",
+			"label": "Results",
+			"name": "results",
+			"type": "repeater",
+			"instructions": "Real, measured numbers only (PageSpeed, load time, traffic, recovery time). Leave empty if you have none: the Results section is then hidden.",
+			"layout": "table",
+			"button_label": "Add result",
+			"min": 0,
+			"max": 4,
+			"sub_fields": [
+				{
+					"key": "field_dawood_project_results_before",
+					"label": "Before",
+					"name": "before",
+					"type": "text",
+					"instructions": "Optional, e.g. 38",
+					"parent_repeater": "field_dawood_project_results"
+				},
+				{
+					"key": "field_dawood_project_results_after",
+					"label": "After / result",
+					"name": "after",
+					"type": "text",
+					"required": 1,
+					"instructions": "e.g. 94, 1.2s, 24h",
+					"parent_repeater": "field_dawood_project_results"
+				},
+				{
+					"key": "field_dawood_project_results_label",
+					"label": "What it measures",
+					"name": "label",
+					"type": "text",
+					"required": 1,
+					"instructions": "e.g. Mobile PageSpeed",
+					"parent_repeater": "field_dawood_project_results"
+				}
+			]
+		},
+		{
 			"key": "field_dawood_project_gallery",
 			"label": "Screenshots",
 			"name": "gallery",

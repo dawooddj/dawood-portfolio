@@ -1,0 +1,112 @@
+// Site rescue page (patterns/site-rescue.php). The tiles and the closing call to
+// action reuse .services and .cta-tile from _sections.scss.
+@use 'abstracts' as *;
+
+.rescue-intro {
+	gap: space(40);
+
+	.signs {
+		position: relative;
+		overflow: visible;
+
+		h2 {
+			margin: 0 0 space(16);
+		}
+
+		.wp-block-image.deco {
+			position: absolute;
+			inset-block-start: calc(#{space(32)} * -1);
+			inset-inline-end: space(16);
+			inline-size: clamp(3.5rem, 6vw, 5rem);
+			margin: 0;
+			rotate: 8deg;
+		}
+	}
+}
+
+// Numbered steps as sticker tiles.
+.steps {
+	@include reset-list;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	gap: space(20);
+	counter-reset: step;
+
+	li {
+		@include tile;
+		margin: 0;
+		padding: space(24);
+		counter-increment: step;
+
+		&::before {
+			content: counter(step, decimal-leading-zero);
+			display: block;
+			margin-block-end: space(14);
+			font-family: font(secondary);
+			font-size: fs('2xl');
+			font-weight: 800;
+			line-height: 1;
+		}
+
+		strong {
+			display: block;
+			margin-block-end: space(4);
+			font-family: font(secondary);
+			font-size: fs(md);
+		}
+	}
+}
+
+.rescue-details {
+	gap: space(40);
+
+	h2 {
+		@include type(title-md);
+		margin: 0 0 space(24);
+	}
+}
+
+// FAQ: native <details>, styled as stacked tiles.
+.faq {
+	display: grid;
+	gap: space(14);
+
+	.wp-block-details {
+		@include tile(hard-sm);
+		margin: 0;
+		padding: 0;
+
+		summary {
+			position: relative;
+			padding: space(16) space(56) space(16) space(20);
+			font-family: font(secondary);
+			font-weight: 700;
+			cursor: pointer;
+			list-style: none;
+
+			&::-webkit-details-marker {
+				display: none;
+			}
+
+			&::after {
+				content: '+';
+				position: absolute;
+				inset-block-start: 50%;
+				inset-inline-end: space(20);
+				translate: 0 -50%;
+				font-size: fs(xl);
+				line-height: 1;
+				@include transition(rotate);
+			}
+		}
+
+		&[open] summary::after {
+			rotate: 45deg;
+		}
+
+		p {
+			margin: 0;
+			padding: 0 space(20) space(20);
+		}
+	}
+}

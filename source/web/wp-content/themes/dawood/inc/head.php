@@ -81,3 +81,21 @@ add_filter(
  * are tiny, so allow a little more.
  */
 add_filter( 'styles_inline_size_limit', static fn(): int => 60000 );
+
+/**
+ * Chat widget trial (aibad.visco.autos), printed just before </body>.
+ * Local only: the live site (WP_ENVIRONMENT_TYPE "production") never gets it.
+ */
+add_action(
+	'wp_footer',
+	static function (): void {
+		if ( 'local' !== wp_get_environment_type() ) {
+			return;
+		}
+		// The widget calls crypto.randomUUID(), which browsers only provide on HTTPS or
+		// localhost; http://dawood.test is neither, so give it a fallback.
+		echo "<script>if(window.crypto&&!crypto.randomUUID){crypto.randomUUID=function(){return([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,function(c){return(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)})}}</script>\n";
+		echo '<script src="https://aibad.visco.autos/widget.js" data-business-id="cafe-dbow"></script>' . "\n";
+	},
+	100
+);

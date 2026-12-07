@@ -1,0 +1,346 @@
+// Home "Tier 1" motion sections (patterns/home.php + ui-dev/scripts/ui-scripts/fx/).
+// Every section here reads fine without JS or with reduced motion: the scripts only add
+// classes (is-hscroll, is-running) that switch on the moving layouts.
+@use 'abstracts' as *;
+
+// ---- Tier 3 -----------------------------------------------------------------
+
+// Work page 3D ring (fx/gallery3d). The height is reserved by CSS alone on the same
+// screens the script runs on, so the grid below never jumps when the canvas arrives.
+// The script adds .is-off to give the space back if WebGL or projects are missing.
+.fx-gallery {
+	position: relative;
+	margin-block: space(24) 0;
+
+	canvas {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		touch-action: pan-y;
+	}
+
+	.fx-gallery-label {
+		@include chip;
+		position: absolute;
+		inset-block-end: space(16);
+		inset-inline-start: 50%;
+		translate: -50% 0;
+		margin: 0;
+		font-weight: 700;
+		box-shadow: shadow(hard-sm);
+		pointer-events: none;
+	}
+
+	&.is-off {
+		display: none;
+	}
+}
+
+@media (width >= 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	html.js .fx-gallery:not(.is-off) {
+		block-size: clamp(22rem, 42vw, 34rem);
+	}
+}
+
+@media not ((width >= 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)) {
+	.fx-gallery {
+		display: none;
+	}
+}
+
+// ---- Tier 2 -----------------------------------------------------------------
+
+// Lenis (fx/smoothScroll.js) eases the scroll itself, so the browser's own smooth
+// scrolling must be off while it runs (same rules as lenis/dist/lenis.css).
+html.lenis,
+html.lenis body {
+	block-size: auto;
+}
+
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important; // stylelint-disable-line declaration-no-important
+}
+
+.lenis.lenis-stopped {
+	overflow: clip;
+}
+
+// Custom cursor (fx/cursor.js): ink dot → ring over links → "View" sticker over cards.
+.fx-cursor {
+	position: fixed;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	z-index: 95;
+	display: grid;
+	place-items: center;
+	inline-size: 12px;
+	block-size: 12px;
+	pointer-events: none;
+	visibility: hidden;
+	background: color(contrast);
+	border: bw() solid transparent;
+	border-radius: 50%;
+	@include transition(inline-size, block-size, background-color, border-color, opacity);
+
+	span {
+		@include type(caption);
+		font-weight: 700;
+		color: color(contrast);
+		opacity: 0;
+		text-transform: uppercase;
+	}
+
+	&.is-link {
+		inline-size: 44px;
+		block-size: 44px;
+		background: transparent;
+		border-color: color(contrast);
+	}
+
+	&.is-card {
+		inline-size: 84px;
+		block-size: 84px;
+		background: color(sun);
+		border-color: color(contrast);
+		box-shadow: shadow(hard-sm);
+
+		span {
+			opacity: 1;
+		}
+	}
+
+	&.is-hidden {
+		opacity: 0;
+	}
+}
+
+// Page transitions between pages of the site: native cross-document View Transitions,
+// no JS. The header stays still; the old page sinks back while the new one wipes up.
+// Browsers without support just navigate normally.
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	.site-header {
+		view-transition-name: site-header;
+	}
+
+	::view-transition-group(site-header) {
+		animation: none;
+	}
+
+	::view-transition-old(root) {
+		animation: fx-page-out 0.4s cubic-bezier(0.7, 0, 0.84, 0) both;
+	}
+
+	::view-transition-new(root) {
+		animation: fx-page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+}
+
+@keyframes fx-page-out {
+	to {
+		opacity: 0.5;
+		scale: 0.96;
+	}
+}
+
+@keyframes fx-page-in {
+	from {
+		clip-path: inset(100% 0 0 0 round 24px);
+	}
+
+	to {
+		clip-path: inset(0 0 0 0 round 0);
+	}
+}
+
+// ---- Tier 1 -----------------------------------------------------------------
+
+// Big statement: words go from faint to ink as you scroll (fx/statement.js).
+.statement {
+	.fx-words {
+		@include type(title-lg);
+		max-inline-size: 26ch;
+		margin: 0;
+	}
+
+	.mark {
+		background: color(sun);
+		color: color(contrast);
+		padding-inline: 0.08em;
+		box-decoration-break: clone;
+	}
+}
+
+// Selected work: a normal grid, turned into a pinned sideways track on wide
+// mouse screens (fx/hscroll.js adds .is-hscroll).
+.fx-hscroll.is-hscroll {
+	overflow: hidden;
+
+	.wp-block-post-template {
+		display: flex;
+		gap: space(24);
+		inline-size: auto;
+		padding-block-end: space(16); // room for the hard shadow
+
+		> li {
+			flex: 0 0 min(26rem, 40vw);
+			margin: 0;
+		}
+	}
+}
+
+// GSAP wraps a pinned element in .pin-spacer. As a direct child of the constrained
+// <main> it would get the 760px content width, pushing the wide section off to the
+// right, so give it the wide width back (GSAP sets its margins inline, hence !important).
+.pin-spacer:has(> .fx-hscroll) {
+	max-inline-size: var(--wp--style--global--wide-size) !important; // stylelint-disable-line declaration-no-important
+	margin-inline: auto !important; // stylelint-disable-line declaration-no-important
+}
+
+// Project index: a list of names; on hover a mock-up follows the cursor (fx/projectIndex.js).
+.project-index {
+	.fx-index {
+		@include reset-list;
+		border-block-start: bw() solid role(border);
+
+		> li {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: space(8);
+			margin: 0;
+			padding-block: space(16);
+			border-block-end: bw() solid role(border);
+			@include transition(padding, background-color);
+
+			&:hover,
+			&:focus-within {
+				padding-inline: space(16);
+				background: color(sun);
+			}
+		}
+
+		// Name and platform side by side from tablet up; stacked on phones.
+		@include up(md) {
+			> li {
+				flex-direction: row;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: space(24);
+			}
+		}
+
+		.wp-block-post-title {
+			@include type(title-sm);
+			margin: 0;
+
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+		}
+
+		.wp-block-post-terms {
+			@include type(caption);
+			margin: 0;
+		}
+
+		// The image is only the source for the floating preview.
+		.wp-block-post-featured-image {
+			display: none;
+		}
+	}
+}
+
+.fx-preview {
+	position: fixed;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	z-index: 90;
+	inline-size: 20rem;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	pointer-events: none;
+	visibility: hidden;
+	border: bw() solid color(contrast);
+	border-radius: radius(base);
+	box-shadow: shadow(hard);
+	background: color(surface);
+
+	img {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
+}
+
+// Skills band: two rows of sticker chips. Without JS they simply wrap; with JS
+// (fx/marquee.js adds .is-running) they slide sideways, faster when you scroll.
+.skills-band {
+	margin-block-start: space(section-sm);
+	padding-block: space(24);
+	background: color(sun);
+	border-block: bw() solid color(contrast);
+	overflow: hidden;
+
+	.marquee-row {
+		@include reset-list;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: space(14);
+		padding-inline: space(20);
+
+		& + .marquee-row {
+			margin-block-start: space(14);
+		}
+
+		li {
+			@include chip;
+			padding: space(8) space(14);
+			box-shadow: shadow(hard-sm);
+			font-weight: 700;
+			white-space: nowrap;
+
+			// Smaller stickers on phones, big ones from tablet up.
+			@include up(md) {
+				@include type(title-xs);
+				padding: space(8) space(20);
+			}
+		}
+
+		li:nth-child(3n + 2) {
+			background: color(mint);
+		}
+
+		li:nth-child(3n) {
+			background: color(lilac);
+		}
+	}
+
+	&.is-running .marquee-row {
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		gap: 0;
+		inline-size: max-content;
+		padding-inline: 0;
+
+		li {
+			margin-inline-end: space(14); // margin, not gap, so the two halves are equal
+		}
+	}
+
+	.marquee-toggle {
+		@include chip;
+		display: flex;
+		margin: space(14) auto 0;
+		cursor: pointer;
+		font-weight: 700;
+	}
+}

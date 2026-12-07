@@ -133,8 +133,14 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","className":"section","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide section"><!-- wp:group {"className":"section-head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<!-- wp:group {"align":"wide","className":"section statement","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide section statement"><!-- wp:paragraph {"className":"fx-words"} -->
+<p class="fx-words">Custom WordPress, Elementor and Shopify sites, built <mark class="mark">pixel-perfect</mark> from Figma. Then the quiet work after launch: speed, security, updates, and bringing hacked sites back to life.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"section fx-hscroll","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide section fx-hscroll"><!-- wp:group {"className":"section-head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group section-head"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
 <p class="is-style-eyebrow">Selected work</p>
@@ -152,7 +158,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":2,"query":{"perPage":3,"pages":0,"offset":0,"postType":"project","order":"asc","orderBy":"menu_order","author":"","search":"","exclude":[],"sticky":"","inherit":false}} -->
+<!-- wp:query {"queryId":2,"query":{"perPage":6,"pages":0,"offset":0,"postType":"project","order":"asc","orderBy":"menu_order","author":"","search":"","exclude":[],"sticky":"","inherit":false}} -->
 <div class="wp-block-query"><!-- wp:post-template {"className":"js-animate anim-batch anim-children","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"}} -->
 <!-- wp:post-featured-image {"aspectRatio":"16/10","sizeSlug":"medium_large"} /-->
 
@@ -161,6 +167,28 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- wp:post-title {"level":3,"isLink":true} /-->
 
 <!-- wp:post-excerpt {"excerptLength":18} /-->
+<!-- /wp:post-template --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"section project-index","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide section project-index"><!-- wp:group {"className":"section-head","layout":{"type":"default"}} -->
+<div class="wp-block-group section-head"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">Index</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">More sites I've built</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":4,"query":{"perPage":8,"pages":0,"offset":6,"postType":"project","order":"asc","orderBy":"menu_order","author":"","search":"","exclude":[],"sticky":"","inherit":false}} -->
+<div class="wp-block-query"><!-- wp:post-template {"className":"fx-index js-animate anim-batch anim-children"} -->
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+
+<!-- wp:post-terms {"term":"platform"} /-->
+
+<!-- wp:post-featured-image {"sizeSlug":"medium_large"} /-->
 <!-- /wp:post-template --></div>
 <!-- /wp:query --></div>
 <!-- /wp:group -->
@@ -243,7 +271,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Hacked-site recovery, malware removal and security checks, plus backups, hosting, DNS, SSL and safe migrations.</p>
+<p>Hacked-site recovery, malware removal and security checks, plus backups, hosting, DNS, SSL and safe migrations. <a href="/site-rescue/">More on site rescue</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -261,6 +289,96 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"skills-band fx-marquee","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull skills-band fx-marquee"><!-- wp:heading {"className":"screen-reader-text"} -->
+<h2 class="wp-block-heading screen-reader-text">Skills</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"marquee-row"} -->
+<ul class="wp-block-list marquee-row"><!-- wp:list-item -->
+<li>WordPress</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Custom themes</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Gutenberg blocks</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ACF</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Elementor Pro</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>WooCommerce</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Shopify</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>HubSpot CMS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Webflow</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Squarespace</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:list {"className":"marquee-row"} -->
+<ul class="wp-block-list marquee-row"><!-- wp:list-item -->
+<li>Figma to code</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>HTML</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>CSS &amp; Sass</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>JavaScript</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Tailwind CSS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>React</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Git</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Core Web Vitals</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Malware removal</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Hosting &amp; DNS</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"wide","className":"section","layout":{"type":"default"}} -->

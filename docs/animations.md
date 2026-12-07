@@ -70,3 +70,22 @@ In the editor: select a block → Advanced → Additional CSS class(es) → `js-
 3. Use it as `data-animation-tween="myTween"` or class `anim-my-tween`.
 
 Keep the motion subtle: fast loading and calm motion are part of the portfolio's pitch.
+
+## Interaction effects (`ui-scripts/fx/`)
+
+Started from `runUiScripts.js` (before the scroll animations), so they share the idle-loaded chunk and are never downloaded with reduced motion. Each script checks for its own markup and does nothing without it; every section still reads as plain content without JS.
+
+| Effect | Script | Markup / styles |
+| --- | --- | --- |
+| Statement words fill on scroll | `statement.js` | paragraph `.fx-words` (home) |
+| Pinned sideways "Selected work" (≥1024px, mouse) | `hscroll.js` | section `.fx-hscroll`; `.pin-spacer` width fix in `_fx.scss` |
+| Project index with floating preview (mouse) | `projectIndex.js` | post template `.fx-index` with a hidden featured image |
+| Timeline draws itself | `timeline.js` | `--line` and `.is-reached` in `blocks/experience/style.scss` |
+| Skills band, velocity marquee + Pause button | `marquee.js` | `.fx-marquee` with `.marquee-row` lists |
+| Magnetic buttons (mouse) | `magnetic.js` | moves `.wp-block-button`, so the link keeps its hover press |
+| Smooth scroll, Lenis (mouse/trackpad only) | `smoothScroll.js` | `html.lenis` rules in `_fx.scss` |
+| Hero letters thin near the cursor (mouse) | `heroType.js` | splits `.bento .intro h1` on first hover only (after LCP); widths are locked so lines never re-wrap |
+| Custom cursor: dot → ring → "View" sticker (mouse) | `cursor.js` | `.fx-cursor` in `_fx.scss`; the system cursor stays visible |
+| Page transitions | none (CSS) | cross-document View Transitions in `_fx.scss`, header stays still |
+| 3D tilt on card images and the hero avatar (mouse) | `tilt.js` | moves only the image, so the card's hover lift still works |
+| 3D project ring on the Work page (≥1024px, mouse, WebGL) | `gallery3d/index.js` → `gallery3d/scene.js` | slot `.fx-gallery` in `templates/archive-project.html`; height reserved in `_fx.scss` (no layout shift). Three.js is a separate chunk (~130 KB gzip) loaded only when the slot nears the viewport. Cards come from the grid below, which stays the accessible list. |

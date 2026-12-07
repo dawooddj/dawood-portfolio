@@ -5,12 +5,49 @@
 	@include reset-list;
 	@include tile;
 	@include container(timeline);
+	--rail: #{space(32)};
+	position: relative;
 	overflow: hidden;
 
+	// Timeline rail. fx/timeline.js scrubs --line from 0 to 1 as you scroll;
+	// without JS it is simply drawn in full.
+	&::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: calc(var(--rail) - 2px);
+		z-index: 1;
+		inline-size: 4px;
+		background: role(fg);
+		transform: scaleY(var(--line, 1));
+		transform-origin: top;
+	}
+
 	.role {
+		position: relative;
 		display: grid;
 		gap: space(8) space(24);
 		padding: space(24);
+		padding-inline-start: calc(var(--rail) + #{space(24)});
+
+		// Dot on the rail; pops in when the line reaches it (.is-reached).
+		&::before {
+			content: '';
+			position: absolute;
+			inset-block-start: calc(#{space(24)} + 0.2em);
+			inset-inline-start: calc(var(--rail) - 9px);
+			z-index: 2;
+			inline-size: 18px;
+			block-size: 18px;
+			background: color(sun);
+			border: bw() solid role(border);
+			border-radius: 50%;
+			@include transition(scale);
+		}
+
+		&.is-current::before {
+			background: color(lime);
+		}
 
 		& + .role {
 			border-block-start: bw() solid role(border);
@@ -77,5 +114,10 @@
 		li + li {
 			margin-block-start: space(4);
 		}
+	}
+
+	// Set by fx/timeline.js: dots wait for the line.
+	&.fx-timeline .role:not(.is-reached)::before {
+		scale: 0;
 	}
 }
