@@ -55,7 +55,33 @@ the WordPress Site Address, so the move from `http://dawood.test` is a normal Wo
   open the site once, then clear the Hostinger cache. Migration 1 (29-11-2026) applied the
   "WordPress & Front-End Developer" positioning: tagline, SEO titles, contact page, Rex bullet
   and share card. Migration 2 sends contact form messages to dawoodmehmood8150@gmail.com;
-  migration 3 renamed the form's "React / Next.js project" option.
+  migration 3 renamed the form's "React / Next.js project" option. Migration 4 added the
+  Site rescue page and the contact form's lead fields.
+
+### Code-only redeploy through the File Manager (used 07-12-2026 and 08-12-2026)
+
+1. `npm run packages:build`, then zip the *contents* of `wp-content/themes/dawood` (without
+   `node_modules`, `ui-dev`, `ui/hot`) and of `wp-content/mu-plugins/dawood-data`.
+2. hPanel → File Manager → upload each zip next to its folder, select it, **Extract** with the
+   existing folder's name (`dawood`, `dawood-data`) and tick **Overwrite existing files**.
+3. Move both zips to the Trash bin, open the site once, run the checks in section 3.
+
+### 08-12-2026: database error, then a backup restore
+
+- Before the 07-12 upload nobody checked the live site. Afterwards every page returned
+  "Error establishing a database connection". The upload does not touch `wp-config.php` or the
+  database; the password in `public_html/wp-config.php` no longer matched the database user
+  (the file was last saved on 02-12, the day of the wp-config mix-up with `public_html/designed/`).
+- The fix was a full Hostinger backup restore of dawoodmehmood.site. **A restore also rolls the
+  theme and mu-plugin files back**, so the new code and images disappeared and the code-only
+  redeploy above had to be repeated.
+- Rules from this:
+  - Check the live site returns 200 **before** uploading, so a broken state isn't blamed on
+    the deploy.
+  - After any backup restore, redeploy the latest theme and mu-plugin and compare a few files
+    with local (`sha1sum` of `style.css` and the files in `ui/assets/`).
+  - Database `u193833587_rZJy4`, user `u193833587_q6s5A5z`. hPanel lists it as "Not assigned";
+    that is normal.
 
 ## Contact form email
 
