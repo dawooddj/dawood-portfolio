@@ -500,6 +500,31 @@ function migration_9(): void {
 	);
 }
 
+/**
+ * 10: Desk illustration under the contact details on the Contact page (08-12-2026).
+ */
+function migration_10(): void {
+	$page = get_page_by_path( 'contact' );
+	$alt  = 'Illustration of a desk with a laptop and a large monitor showing code';
+	$cv   = "Choose \"Requesting my CV\" in the form and I'll email it to you.</p>\n<!-- /wp:paragraph -->";
+
+	if ( ! $page || ! str_contains( $page->post_content, $cv ) || str_contains( $page->post_content, 'dawood-contact-desk' ) ) {
+		return;
+	}
+
+	$id = attach_theme_image( 'assets/illustrations/desk-setup.webp', 'contact-desk', $alt, $page->ID );
+
+	if ( ! $id ) {
+		return;
+	}
+
+	$image = "\n\n<!-- wp:image {\"id\":{$id},\"sizeSlug\":\"large\",\"linkDestination\":\"none\",\"className\":\"is-style-framed\"} -->\n"
+		. '<figure class="wp-block-image size-large is-style-framed"><img src="' . esc_url( wp_get_attachment_image_url( $id, 'large' ) ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $id . '"/></figure>'
+		. "\n<!-- /wp:image -->";
+
+	replace_in_post( $page->ID, [ $cv => $cv . $image ] );
+}
+
 add_action(
 	'init',
 	static function (): void {
@@ -514,6 +539,7 @@ add_action(
 			7 => __NAMESPACE__ . '\migration_7',
 			8 => __NAMESPACE__ . '\migration_8',
 			9 => __NAMESPACE__ . '\migration_9',
+			10 => __NAMESPACE__ . '\migration_10',
 		];
 
 		foreach ( $migrations as $number => $migration ) {
