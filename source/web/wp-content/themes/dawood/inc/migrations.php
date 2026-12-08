@@ -222,22 +222,51 @@ function migration_4(): void {
 }
 
 /**
- * 5: blog post "I connected Claude Code to Elementor with MCP…" with its cover (08-12-2026).
- * The article is inc/migrations/claude-code-elementor-mcp.html; the cover was drawn once
- * with seed_post_image() and saved in assets/posts/.
+ * Copy an image from the theme into uploads and attach it. Returns 0 on failure.
  */
-function migration_5(): void {
-	$slug = 'claude-code-elementor-mcp';
+function attach_theme_image( string $theme_path, string $name, string $alt, int $parent ): int {
+	require_once ABSPATH . 'wp-admin/includes/image.php';
 
+	$file = trailingslashit( wp_upload_dir()['path'] ) . "dawood-{$name}.webp";
+
+	if ( ! copy( get_theme_file_path( $theme_path ), $file ) ) {
+		return 0;
+	}
+
+	$id = wp_insert_attachment(
+		[
+			'post_mime_type' => 'image/webp',
+			'post_title'     => $alt,
+			'post_status'    => 'inherit',
+		],
+		$file,
+		$parent
+	);
+
+	if ( ! $id || is_wp_error( $id ) ) {
+		return 0;
+	}
+
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+
+	return (int) $id;
+}
+
+/**
+ * Publish a blog article once. The text is inc/migrations/{slug}.html; the cover was drawn
+ * once with seed_post_image() and saved as assets/posts/{slug}.webp.
+ *
+ * @param string[] $tags Tag names.
+ */
+function add_article( string $slug, string $title, string $excerpt, string $category, array $tags ): void {
 	if ( get_page_by_path( $slug, OBJECT, 'post' ) ) {
 		return;
 	}
 
-	$title    = 'I connected Claude Code to Elementor with MCP and built a page without opening the editor';
-	$excerpt  = "I connected Claude Code to Elementor's built-in MCP server and built a draft page in four calls. Setup, gotchas and free vs Pro limits.";
-	$category = term_exists( 'WordPress', 'category' );
-	$category = $category ? $category : wp_insert_term( 'WordPress', 'category' );
-	$id       = wp_insert_post(
+	$term = term_exists( $category, 'category' );
+	$term = $term ? $term : wp_insert_term( $category, 'category' );
+	$id   = wp_insert_post(
 		wp_slash(
 			[
 				'post_type'     => 'post',
@@ -247,8 +276,8 @@ function migration_5(): void {
 				'post_title'    => $title,
 				'post_excerpt'  => $excerpt,
 				'post_content'  => (string) file_get_contents( get_theme_file_path( "inc/migrations/{$slug}.html" ) ), // phpcs:ignore WordPress.WP.AlternativeFunctions
-				'post_category' => is_array( $category ) ? [ (int) $category['term_id'] ] : [],
-				'tags_input'    => [ 'Elementor', 'MCP', 'Claude Code' ],
+				'post_category' => is_array( $term ) ? [ (int) $term['term_id'] ] : [],
+				'tags_input'    => $tags,
 			]
 		)
 	);
@@ -259,25 +288,126 @@ function migration_5(): void {
 
 	update_post_meta( $id, '_yoast_wpseo_metadesc', $excerpt );
 
-	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$cover = attach_theme_image( "assets/posts/{$slug}.webp", "post-{$slug}", 'Cover for the article "' . $title . '"', $id );
 
-	$file = trailingslashit( wp_upload_dir()['path'] ) . "dawood-post-{$slug}.webp";
-
-	if ( copy( get_theme_file_path( "assets/posts/{$slug}.webp" ), $file ) ) {
-		$alt   = 'Cover for the article "' . $title . '"';
-		$cover = wp_insert_attachment(
-			[
-				'post_mime_type' => 'image/webp',
-				'post_title'     => $alt,
-				'post_status'    => 'inherit',
-			],
-			$file,
-			$id
-		);
-
-		wp_update_attachment_metadata( $cover, wp_generate_attachment_metadata( $cover, $file ) );
-		update_post_meta( $cover, '_wp_attachment_image_alt', $alt );
+	if ( $cover ) {
 		set_post_thumbnail( $id, $cover );
+	}
+}
+
+/**
+ * 5: blog post "I connected Claude Code to Elementor with MCP…" (08-12-2026).
+ */
+function migration_5(): void {
+	add_article(
+		'claude-code-elementor-mcp',
+		'I connected Claude Code to Elementor with MCP and built a page without opening the editor',
+		"I connected Claude Code to Elementor's built-in MCP server and built a draft page in four calls. Setup, gotchas and free vs Pro limits.",
+		'WordPress',
+		[ 'Elementor', 'MCP', 'Claude Code' ]
+	);
+}
+
+/**
+ * 6: blog post on the PageSpeed scores, and this site as a project on the Work page
+ * (08-12-2026). The four results are the desktop PageSpeed Insights scores of the live
+ * home page, measured by Dawood on 08-12-2026.
+ */
+function migration_6(): void {
+	add_article(
+		'pagespeed-100-wordpress-claude-code',
+		'How I got 100 in all four PageSpeed scores on my WordPress portfolio, working with Claude Code',
+		'My WordPress portfolio scores 100 across PageSpeed on desktop. What got it there, and which parts Claude Code did.',
+		'Performance',
+		[ 'PageSpeed', 'Lighthouse', 'Claude Code' ]
+	);
+
+	$slug = 'dawood-portfolio';
+
+	if ( get_page_by_path( $slug, OBJECT, 'project' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	// The Work page sorts by date: place it after the three featured projects.
+	$fourth = get_posts(
+		[
+			'post_type'   => 'project',
+			'numberposts' => 1,
+			'offset'      => 3,
+		]
+	);
+	$id     = wp_insert_post(
+		wp_slash(
+			[
+				'post_type'    => 'project',
+				'post_status'  => 'publish',
+				'post_author'  => 1,
+				'post_name'    => $slug,
+				'post_title'   => 'Dawood Mehmood Portfolio',
+				'post_excerpt' => 'My own site: a custom WordPress block theme with no page builder, built with Claude Code. It scores 100 in all four PageSpeed categories on desktop.',
+				'post_date'    => $fourth ? gmdate( 'Y-m-d H:i:s', strtotime( $fourth[0]->post_date ) + MINUTE_IN_SECONDS ) : '',
+			]
+		)
+	);
+
+	if ( ! $id || is_wp_error( $id ) ) {
+		return;
+	}
+
+	$cover   = attach_theme_image( "assets/projects/{$slug}-cover.webp", "project-{$slug}", 'Desktop and mobile mock-up of the Dawood Mehmood Portfolio website', $id );
+	$page    = attach_theme_image( "assets/projects/{$slug}-page.webp", "project-page-{$slug}", 'Full home page of the Dawood Mehmood Portfolio website', $id );
+	$content = (string) file_get_contents( get_theme_file_path( "inc/migrations/{$slug}.html" ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+
+	if ( $page ) {
+		$content .= "\n<!-- wp:image {\"id\":{$page},\"sizeSlug\":\"large\",\"linkDestination\":\"none\",\"className\":\"is-style-framed\"} -->\n"
+			. '<figure class="wp-block-image size-large is-style-framed"><img src="' . esc_url( wp_get_attachment_image_url( $page, 'large' ) ) . '" alt="Full home page of the Dawood Mehmood Portfolio website" class="wp-image-' . $page . '"/>'
+			. "<figcaption class=\"wp-element-caption\">The home page on desktop.</figcaption></figure>\n<!-- /wp:image -->";
+	}
+
+	wp_update_post(
+		wp_slash(
+			[
+				'ID'           => $id,
+				'post_content' => $content,
+			]
+		)
+	);
+
+	if ( $cover ) {
+		set_post_thumbnail( $id, $cover );
+	}
+
+	$platform = term_exists( 'Custom WordPress', 'platform' );
+
+	if ( is_array( $platform ) ) {
+		wp_set_object_terms( $id, [ (int) $platform['term_id'] ], 'platform' );
+	}
+
+	$results = [];
+
+	foreach ( [ 'Performance', 'Accessibility', 'Best Practices', 'SEO' ] as $label ) {
+		$results[] = [
+			'field_dawood_project_results_before' => '',
+			'field_dawood_project_results_after'  => '100',
+			'field_dawood_project_results_label'  => "PageSpeed {$label} (desktop)",
+		];
+	}
+
+	$fields = [
+		'live_url'  => 'https://dawoodmehmood.site/',
+		'client'    => 'Personal project',
+		'company'   => '',
+		'role'      => 'WordPress Developer',
+		'year'      => 2026,
+		'stack'     => 'WordPress, block theme, theme.json, Vite, SCSS, GSAP, Secure Custom Fields, Claude Code',
+		'challenge' => 'A portfolio with bold colours and scroll animation can easily get slow or hard to read. A Lighthouse audit on every type of page keeps both in check before a change goes live.',
+		'results'   => $results,
+		'gallery'   => array_filter( [ $page ] ),
+		'featured'  => 0,
+	];
+
+	foreach ( $fields as $name => $value ) {
+		update_field( "field_dawood_project_{$name}", $value, $id );
 	}
 }
 
@@ -291,6 +421,7 @@ add_action(
 			3 => __NAMESPACE__ . '\migration_3',
 			4 => __NAMESPACE__ . '\migration_4',
 			5 => __NAMESPACE__ . '\migration_5',
+			6 => __NAMESPACE__ . '\migration_6',
 		];
 
 		foreach ( $migrations as $number => $migration ) {

@@ -1,0 +1,93 @@
+<!-- wp:paragraph -->
+<p>My portfolio scores 100 for Performance, Accessibility, Best Practices and SEO in PageSpeed Insights. The scores in this article are the desktop ones for the home page. I built the site with Claude Code. This article explains what got the scores there, and which parts the AI did.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Start with a light theme, not a plugin</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The biggest decision came before any AI work. The site is a custom WordPress block theme. There is no page builder, so there is no builder script for the browser to download.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Colours, type sizes and spacing live in one file, <code>theme.json</code>. The CSS and JavaScript are built with Vite, so each page loads small, hashed files. I only use free plugins, and few of them. Yoast SEO handles the titles, meta descriptions and the sitemap.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Make the audit part of the build</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This is the step I would copy to every project. The theme has a script that runs Lighthouse on every type of page: the home page, About, Work, a project, the blog, a post and so on.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The script fails if accessibility or SEO drops below 100 on any page, or if a best-practices check fails. It runs before a push. So a score cannot slip without me seeing it the same day.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Claude Code wrote that script with me, and it runs it after changes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The small fixes that the audit found</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The audit catches things I would not notice by eye. Three real examples from this site:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Animated text and screen readers.</strong> One section animates a paragraph word by word. The animation library added labels that the audit flagged. The fix was one setting.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Faded text and contrast.</strong> The same paragraph started at 15% opacity, which fails the contrast check. It now starts at 55%.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Images.</strong> The photos are WebP, between 60 and 65 KB each, and they have a width and a height so the page does not jump while loading.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Each of these was a change of one or two lines. The hard part was finding them, and the audit did that.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">SEO is mostly plain structure</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The SEO score of 100 did not need tricks. Every page has one clear title and a written meta description. The site has a sitemap. It has no hard-coded addresses, so links and canonical URLs are always right. The home and About pages carry Person and ProfilePage structured data, so search engines know the site is about one person.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What Claude Code did, and what I did</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Claude Code wrote most of the code, ran the linters and the audit, and fixed what the audit reported. It also tested pages at phone and desktop widths in a headless browser.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I made the decisions: the design, the block theme approach, the content, and what to leave out. I also decide what goes live.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It was not all smooth. A local Lighthouse run scores best practices lower because the local site has no HTTPS, and local performance numbers do not match production hosting. I only trust the performance score from the live site.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Verdict</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>AI did not get me the scores. A light theme and an audit that runs on every change did. What Claude Code changed is the cost: running a full audit and fixing a few small issues takes minutes, so I do it every time instead of once before launch.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The site itself is in my work list: <a href="/work/dawood-portfolio/">this portfolio as a project</a>.</p>
+<!-- /wp:paragraph -->
