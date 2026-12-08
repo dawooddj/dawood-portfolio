@@ -506,11 +506,14 @@ function migration_9(): void {
 function migration_10(): void {
 	$page = get_page_by_path( 'contact' );
 	$alt  = 'Illustration of a desk with a laptop and a large monitor showing code';
-	$cv   = "Choose \"Requesting my CV\" in the form and I'll email it to you.</p>\n<!-- /wp:paragraph -->";
+	$at   = $page ? strpos( $page->post_content, 'Requesting my CV' ) : false;
+	$end  = false === $at ? false : strpos( $page->post_content, '<!-- /wp:paragraph -->', $at );
 
-	if ( ! $page || ! str_contains( $page->post_content, $cv ) || str_contains( $page->post_content, 'dawood-contact-desk' ) ) {
+	if ( false === $end || str_contains( $page->post_content, 'dawood-contact-desk' ) ) {
 		return;
 	}
+
+	$end += strlen( '<!-- /wp:paragraph -->' );
 
 	$id = attach_theme_image( 'assets/illustrations/desk-setup.webp', 'contact-desk', $alt, $page->ID );
 
@@ -522,7 +525,12 @@ function migration_10(): void {
 		. '<figure class="wp-block-image size-large is-style-framed"><img src="' . esc_url( wp_get_attachment_image_url( $id, 'large' ) ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $id . '"/></figure>'
 		. "\n<!-- /wp:image -->";
 
-	replace_in_post( $page->ID, [ $cv => $cv . $image ] );
+	wp_update_post(
+		[
+			'ID'           => $page->ID,
+			'post_content' => wp_slash( substr_replace( $page->post_content, $image, $end, 0 ) ),
+		]
+	);
 }
 
 add_action(
@@ -540,6 +548,7 @@ add_action(
 			8 => __NAMESPACE__ . '\migration_8',
 			9 => __NAMESPACE__ . '\migration_9',
 			10 => __NAMESPACE__ . '\migration_10',
+			11 => __NAMESPACE__ . '\migration_10', // Rerun: 10's first text match missed the live page.
 		];
 
 		foreach ( $migrations as $number => $migration ) {
