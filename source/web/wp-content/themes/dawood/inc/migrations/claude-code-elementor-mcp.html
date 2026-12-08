@@ -1,0 +1,273 @@
+<!-- wp:paragraph -->
+<p>I use Elementor on client sites, and I wanted to know if an AI tool could build a page for me without clicking through the editor. Elementor now ships with something called an MCP server, so I tried it on a local site. This is what I did, what went wrong, and what I think of it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>My setup was simple:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>WordPress 7.1.5</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Elementor 4.4.2, the free version, no Pro</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>The Hello Elementor theme</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A local site on Laragon, on Windows</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Claude Code as the AI tool</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What MCP is, in simple words</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>MCP is a way to give an AI a set of proper tools. Instead of guessing, the AI calls a tool with a clear job.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Elementor has an MCP server built into the plugin. There is nothing extra to install. On my site it offered 36 tools. Some examples:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>create a page</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>build a layout</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>manage colour variables</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>manage classes</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>publish</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>upload media</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>manage revisions</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The AI sends instructions to WordPress, and Elementor builds the page itself. The AI does not open the editor or click anything.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How I connected Claude Code to Elementor</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>It took four steps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>I turned on MCP in the Elementor MCP settings page in wp-admin.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>I created a WordPress Application Password for my admin user. You find this under Users &gt; Profile &gt; Application Passwords.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>I added the site's MCP address to Claude Code as an HTTP MCP server, with that password. The address ends in <code>/wp-json/mcp/mcp-adapter-default-server</code>.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>I restarted Claude Code so the new tools could load.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Elementor's MCP page also has a "Generate Prompt" button. It gives you the connection instructions, ready to paste into your AI tool.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I hit three problems on the way.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Application Passwords were switched off.</strong> WordPress turns them off on sites without HTTPS. My local site runs on http, so I had to set <code>WP_ENVIRONMENT_TYPE</code> to <code>local</code> in <code>wp-config.php</code>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>The new tools did not appear.</strong> I added the server in an open Claude Code session and nothing showed up. A restart is needed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>"Error establishing a database connection".</strong> This one was my own mistake. Laragon had two MySQL versions installed. I created the database in the version Laragon was not running. If you see this error on Laragon, check which MySQL version is active.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The test: one page in four calls</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I kept the test small. Claude Code made four MCP calls:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>One colour variable.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>One reusable class for a card.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>One draft page.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>The whole layout in one call: a hero section and three cards.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Elementor accepted all of it with no warnings. The page looked right on desktop.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Two things made me comfortable trying this. The page stays a draft until I publish it. And the build can be undone from revisions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I have not tested everything. I did not check the tablet and mobile views. I also did not try editing the page afterwards in the Elementor editor. Both matter for real client work, so treat my result as a first look.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What works on free, and how MCP compares</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I only have the free version, so I could see where the line is.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Worked on free:</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>creating pages</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>building layouts</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>colour variables</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>global classes</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>Needs Pro:</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>forms</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>popups</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>header and footer (site parts)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>components</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>size variables</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>When I asked for one of the Pro features, the tool answered with a "Pro licence required" message. Nothing broke.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I also want to compare MCP with two other ways of working.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>MCP vs a browser extension that clicks for you.</strong> An extension clicks through the editor like a person does. That is slower and breaks more easily. MCP talks to Elementor directly. The browser is still useful for looking at the result.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>MCP vs writing code.</strong> Elementor pages live in the database, not in theme files. So there is no code to push. If you build with a custom block theme, you edit files and deploy them instead, and you do not need this MCP.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It also helps to know what MCP does not give the AI. It has no access to server files. It has no direct database access. The AI can only do what the tools allow, and it acts as the WordPress user whose password it has.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Should you try it on a real site?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The same steps should work on a staging or live site with HTTPS. It is only a WordPress address and a password. But I have not tested this yet, so I can't promise it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you try it, my advice is:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Try it on staging first.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Use a separate Application Password that you can revoke.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Never share that password or paste it anywhere public.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>My verdict so far: this is useful today for Elementor users who want a quick first version of a page. A hero section and a few cards took four calls, and I did not open the editor once. On the free version you can already create pages, build layouts and set up colours and classes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It is less useful if your work depends on forms, popups, headers and footers, components or size variables, because those need Pro. And if you build with a custom block theme, you don't need it at all.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What is still missing is on my side. I don't know yet how the page looks on tablet and mobile, how it behaves when I edit it in the Elementor editor, or how the setup goes on a staging or live site. Those are my next tests.</p>
+<!-- /wp:paragraph -->

@@ -221,6 +221,66 @@ function migration_4(): void {
 	}
 }
 
+/**
+ * 5: blog post "I connected Claude Code to Elementor with MCP…" with its cover (08-12-2026).
+ * The article is inc/migrations/claude-code-elementor-mcp.html; the cover was drawn once
+ * with seed_post_image() and saved in assets/posts/.
+ */
+function migration_5(): void {
+	$slug = 'claude-code-elementor-mcp';
+
+	if ( get_page_by_path( $slug, OBJECT, 'post' ) ) {
+		return;
+	}
+
+	$title    = 'I connected Claude Code to Elementor with MCP and built a page without opening the editor';
+	$excerpt  = "I connected Claude Code to Elementor's built-in MCP server and built a draft page in four calls. Setup, gotchas and free vs Pro limits.";
+	$category = term_exists( 'WordPress', 'category' );
+	$category = $category ? $category : wp_insert_term( 'WordPress', 'category' );
+	$id       = wp_insert_post(
+		wp_slash(
+			[
+				'post_type'     => 'post',
+				'post_status'   => 'publish',
+				'post_author'   => 1,
+				'post_name'     => $slug,
+				'post_title'    => $title,
+				'post_excerpt'  => $excerpt,
+				'post_content'  => (string) file_get_contents( get_theme_file_path( "inc/migrations/{$slug}.html" ) ), // phpcs:ignore WordPress.WP.AlternativeFunctions
+				'post_category' => is_array( $category ) ? [ (int) $category['term_id'] ] : [],
+				'tags_input'    => [ 'Elementor', 'MCP', 'Claude Code' ],
+			]
+		)
+	);
+
+	if ( ! $id || is_wp_error( $id ) ) {
+		return;
+	}
+
+	update_post_meta( $id, '_yoast_wpseo_metadesc', $excerpt );
+
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	$file = trailingslashit( wp_upload_dir()['path'] ) . "dawood-post-{$slug}.webp";
+
+	if ( copy( get_theme_file_path( "assets/posts/{$slug}.webp" ), $file ) ) {
+		$alt   = 'Cover for the article "' . $title . '"';
+		$cover = wp_insert_attachment(
+			[
+				'post_mime_type' => 'image/webp',
+				'post_title'     => $alt,
+				'post_status'    => 'inherit',
+			],
+			$file,
+			$id
+		);
+
+		wp_update_attachment_metadata( $cover, wp_generate_attachment_metadata( $cover, $file ) );
+		update_post_meta( $cover, '_wp_attachment_image_alt', $alt );
+		set_post_thumbnail( $id, $cover );
+	}
+}
+
 add_action(
 	'init',
 	static function (): void {
@@ -230,6 +290,7 @@ add_action(
 			2 => __NAMESPACE__ . '\migration_2',
 			3 => __NAMESPACE__ . '\migration_3',
 			4 => __NAMESPACE__ . '\migration_4',
+			5 => __NAMESPACE__ . '\migration_5',
 		];
 
 		foreach ( $migrations as $number => $migration ) {
