@@ -91,27 +91,36 @@ function migration_1(): void {
 		replace_in_post( $rex[0]->ID, [ $git => $git . $next ] );
 	}
 
-	// Share card: copy the theme's re-rendered image over the uploaded one.
-	$card = get_posts(
+	refresh_seed_image( 'brand-social-card', 'assets/brand/social-card.png', 'Dawood Mehmood, WordPress & Front-End Developer' );
+}
+
+/**
+ * Copy a re-rendered theme image over a seeded upload, keeping its URL, so Yoast's
+ * settings and schema need no change.
+ */
+function refresh_seed_image( string $key, string $theme_path, string $alt ): void {
+	$ids = get_posts(
 		[
 			'post_type'   => 'attachment',
 			'meta_key'    => '_dawood_seed_image', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_value'  => 'brand-social-card', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'  => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
 			'numberposts' => 1,
 			'fields'      => 'ids',
 		]
 	);
-	$src  = get_theme_file_path( 'assets/brand/social-card.png' );
+	$src = get_theme_file_path( $theme_path );
 
-	if ( $card && is_readable( $src ) ) {
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-
-		$file = get_attached_file( $card[0] );
-		copy( $src, $file );
-		wp_update_attachment_metadata( $card[0], wp_generate_attachment_metadata( $card[0], $file ) );
-		wp_update_post( [ 'ID' => $card[0], 'post_title' => 'Dawood Mehmood, WordPress & Front-End Developer' ] );
-		update_post_meta( $card[0], '_wp_attachment_image_alt', 'Dawood Mehmood, WordPress & Front-End Developer' );
+	if ( ! $ids || ! is_readable( $src ) ) {
+		return;
 	}
+
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	$file = get_attached_file( $ids[0] );
+	copy( $src, $file );
+	wp_update_attachment_metadata( $ids[0], wp_generate_attachment_metadata( $ids[0], $file ) );
+	wp_update_post( [ 'ID' => $ids[0], 'post_title' => $alt ] );
+	update_post_meta( $ids[0], '_wp_attachment_image_alt', $alt );
 }
 
 /**
@@ -411,6 +420,14 @@ function migration_6(): void {
 	}
 }
 
+/**
+ * 7: share card and Person schema image use the new portrait (08-12-2026).
+ */
+function migration_7(): void {
+	refresh_seed_image( 'brand-social-card', 'assets/brand/social-card.png', 'Dawood Mehmood, WordPress & Front-End Developer' );
+	refresh_seed_image( 'brand-avatar', 'assets/brand/avatar.png', 'Cartoon portrait of Dawood Mehmood in a blue hoodie' );
+}
+
 add_action(
 	'init',
 	static function (): void {
@@ -422,6 +439,7 @@ add_action(
 			4 => __NAMESPACE__ . '\migration_4',
 			5 => __NAMESPACE__ . '\migration_5',
 			6 => __NAMESPACE__ . '\migration_6',
+			7 => __NAMESPACE__ . '\migration_7',
 		];
 
 		foreach ( $migrations as $number => $migration ) {

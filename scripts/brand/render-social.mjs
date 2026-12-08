@@ -4,7 +4,7 @@
  *
  *   node scripts/brand/render-social.mjs
  *
- * - assets/brand/avatar.png       800x800, the cartoon avatar (Person schema image)
+ * - assets/brand/avatar.png       800x800, the cartoon portrait on mint (Person schema image)
  * - assets/brand/social-card.png  1200x630, default share image (og:image / twitter:image)
  *
  * - scripts/brand/linkedin-banner.png  3168x792 (1584x396 at 2x), LinkedIn cover image
@@ -12,7 +12,7 @@
  * The first two are attached to the media library by scripts/seed-content.php.
  */
 import { createRequire } from 'node:module';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -24,7 +24,7 @@ const puppeteer = req('puppeteer-core');
 const chromeLauncher = req('chrome-launcher');
 
 const url = (p) => pathToFileURL(join(theme, p)).href;
-const avatar = readFileSync(join(theme, 'assets/illustrations/avatar.svg'), 'utf8');
+const avatar = `<img src="${url('assets/photos/avatar.webp')}" alt="">`;
 
 const fonts = `
 @font-face{font-family:Bricolage;src:url(${url('assets/fonts/bricolage-grotesque-wght.woff2')}) format('woff2');font-weight:200 800}
@@ -35,8 +35,8 @@ body{width:1200px;height:630px;overflow:hidden}`;
 
 const card = `<!doctype html><meta charset="utf-8"><style>${fonts}
 body{background:#fffbf2 radial-gradient(#12121233 2px,transparent 2.5px) 0 0/32px 32px;font-family:Instrument;color:#121212;display:flex;align-items:center;gap:64px;padding:0 80px}
-.av{flex:none;width:400px;height:400px;border:6px solid #121212;border-radius:28px;overflow:hidden;box-shadow:16px 16px 0 #121212}
-.av svg{display:block;width:100%;height:100%}
+.av{flex:none;width:400px;height:400px;background:#8ee3c8;border:6px solid #121212;border-radius:28px;overflow:hidden;box-shadow:16px 16px 0 #121212}
+.av img{display:block;width:100%;height:100%}
 .chip{display:inline-block;font:700 22px Mono;letter-spacing:.06em;text-transform:uppercase;background:#ffd23f;border:4px solid #121212;border-radius:999px;padding:8px 20px;box-shadow:5px 5px 0 #121212;transform:rotate(-2deg)}
 h1{font:800 96px/0.95 Bricolage;letter-spacing:-.02em;margin:28px 0 18px}
 p{font:600 34px/1.25 Instrument;white-space:nowrap}
@@ -81,7 +81,7 @@ body{background:#fffbf2 radial-gradient(#12121233 2px,transparent 2.5px) 0 0/32p
 <div class="b blue"><span>Portfolio</span><h2>dawoodmehmood.site</h2></div>
 </div>`;
 
-const avatarPage =`<!doctype html><meta charset="utf-8"><style>${fonts}body{width:800px;height:800px}svg{display:block;width:800px;height:800px}</style>${avatar}`;
+const avatarPage =`<!doctype html><meta charset="utf-8"><style>${fonts}body{width:800px;height:800px;background:#8ee3c8}img{display:block;width:800px;height:800px}</style>${avatar}`;
 
 const chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new', '--allow-file-access-from-files'] });
 const browser = await puppeteer.connect({ browserURL: `http://127.0.0.1:${chrome.port}` });

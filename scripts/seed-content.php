@@ -648,7 +648,7 @@ update_option( 'wpseo_titles', $titles );
 
 // Raster images for search and social (they don't accept SVG): scripts/brand/render-social.mjs.
 $brand     = get_theme_file_path( 'assets/brand' );
-$avatar_id = seed_attach_file( "{$brand}/avatar.png", 'brand-avatar', 'Cartoon illustration of Dawood Mehmood' );
+$avatar_id = seed_attach_file( "{$brand}/avatar.png", 'brand-avatar', 'Cartoon portrait of Dawood Mehmood in a blue hoodie' );
 $card_id   = seed_attach_file( "{$brand}/social-card.png", 'brand-social-card', 'Dawood Mehmood, WordPress & Front-End Developer' );
 
 $titles                    = (array) get_option( 'wpseo_titles', [] );
