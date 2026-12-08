@@ -428,6 +428,32 @@ function migration_7(): void {
 	refresh_seed_image( 'brand-avatar', 'assets/brand/avatar.png', 'Cartoon portrait of Dawood Mehmood in a blue hoodie' );
 }
 
+/**
+ * 8: the PageSpeed Insights screenshot (desktop, 08-12-2026) on the portfolio project, as proof.
+ */
+function migration_8(): void {
+	$project = get_page_by_path( 'dawood-portfolio', OBJECT, 'project' );
+	$alt     = 'PageSpeed Insights on desktop: 100 for Performance, Accessibility, Best Practices and SEO';
+
+	if ( ! $project || str_contains( $project->post_content, 'PageSpeed Insights on desktop' ) ) {
+		return;
+	}
+
+	$id = attach_theme_image( 'assets/projects/dawood-portfolio-pagespeed.webp', 'project-pagespeed-dawood-portfolio', $alt, $project->ID );
+
+	if ( ! $id ) {
+		return;
+	}
+
+	$proof = "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">The result</h2>\n<!-- /wp:heading -->\n\n"
+		. "<!-- wp:image {\"id\":{$id},\"sizeSlug\":\"full\",\"linkDestination\":\"none\",\"className\":\"is-style-framed\"} -->\n"
+		. '<figure class="wp-block-image size-full is-style-framed"><img src="' . esc_url( wp_get_attachment_image_url( $id, 'full' ) ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $id . '"/>'
+		. "<figcaption class=\"wp-element-caption\">PageSpeed Insights for the home page on desktop, 8 December 2026.</figcaption></figure>\n<!-- /wp:image -->\n\n";
+	$intro = "<!-- wp:paragraph -->\n<p>I wrote up the details";
+
+	replace_in_post( $project->ID, [ $intro => $proof . $intro ] );
+}
+
 add_action(
 	'init',
 	static function (): void {
@@ -440,6 +466,7 @@ add_action(
 			5 => __NAMESPACE__ . '\migration_5',
 			6 => __NAMESPACE__ . '\migration_6',
 			7 => __NAMESPACE__ . '\migration_7',
+			8 => __NAMESPACE__ . '\migration_8',
 		];
 
 		foreach ( $migrations as $number => $migration ) {
