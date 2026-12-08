@@ -331,9 +331,7 @@ function migration_6(): void {
 		[ 'PageSpeed', 'Lighthouse', 'Claude Code' ]
 	);
 
-	$slug = 'dawood-portfolio';
-
-	if ( get_page_by_path( $slug, OBJECT, 'project' ) || ! function_exists( 'update_field' ) ) {
+	if ( get_page_by_path( 'dawood-portfolio', OBJECT, 'project' ) ) {
 		return;
 	}
 
@@ -345,16 +343,56 @@ function migration_6(): void {
 			'offset'      => 3,
 		]
 	);
-	$id     = wp_insert_post(
+	$results = [];
+
+	foreach ( [ 'Performance', 'Accessibility', 'Best Practices', 'SEO' ] as $label ) {
+		$results[] = [
+			'field_dawood_project_results_before' => '',
+			'field_dawood_project_results_after'  => '100',
+			'field_dawood_project_results_label'  => "PageSpeed {$label} (desktop)",
+		];
+	}
+
+	add_project(
+		'dawood-portfolio',
+		'Dawood Mehmood Portfolio',
+		'My own site: a custom WordPress block theme with no page builder, built with Claude Code. It scores 100 in all four PageSpeed categories on desktop.',
+		$fourth ? gmdate( 'Y-m-d H:i:s', strtotime( $fourth[0]->post_date ) + MINUTE_IN_SECONDS ) : '',
+		'Custom WordPress',
+		[
+			'live_url'  => 'https://dawoodmehmood.site/',
+			'client'    => 'Personal project',
+			'company'   => '',
+			'role'      => 'WordPress Developer',
+			'year'      => 2026,
+			'stack'     => 'WordPress, block theme, theme.json, Vite, SCSS, GSAP, Secure Custom Fields, Claude Code',
+			'challenge' => 'A portfolio with bold colours and scroll animation can easily get slow or hard to read. A Lighthouse audit on every type of page keeps both in check before a change goes live.',
+			'results'   => $results,
+		]
+	);
+}
+
+/**
+ * Publish a Work project once. The text is inc/migrations/{slug}.html; the cover and the
+ * full-page image are assets/projects/{slug}-cover.webp and -page.webp (scripts/mockups).
+ *
+ * @param array<string, mixed> $fields Project fields by name, without gallery and featured.
+ */
+function add_project( string $slug, string $title, string $excerpt, string $date, string $platform, array $fields ): void {
+	if ( get_page_by_path( $slug, OBJECT, 'project' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$id = wp_insert_post(
 		wp_slash(
 			[
 				'post_type'    => 'project',
 				'post_status'  => 'publish',
 				'post_author'  => 1,
 				'post_name'    => $slug,
-				'post_title'   => 'Dawood Mehmood Portfolio',
-				'post_excerpt' => 'My own site: a custom WordPress block theme with no page builder, built with Claude Code. It scores 100 in all four PageSpeed categories on desktop.',
-				'post_date'    => $fourth ? gmdate( 'Y-m-d H:i:s', strtotime( $fourth[0]->post_date ) + MINUTE_IN_SECONDS ) : '',
+				'post_title'   => $title,
+				'post_excerpt' => $excerpt,
+				'post_date'    => $date,
 			]
 		)
 	);
@@ -363,13 +401,13 @@ function migration_6(): void {
 		return;
 	}
 
-	$cover   = attach_theme_image( "assets/projects/{$slug}-cover.webp", "project-{$slug}", 'Desktop and mobile mock-up of the Dawood Mehmood Portfolio website', $id );
-	$page    = attach_theme_image( "assets/projects/{$slug}-page.webp", "project-page-{$slug}", 'Full home page of the Dawood Mehmood Portfolio website', $id );
+	$cover   = attach_theme_image( "assets/projects/{$slug}-cover.webp", "project-{$slug}", "Desktop and mobile mock-up of the {$title} website", $id );
+	$page    = attach_theme_image( "assets/projects/{$slug}-page.webp", "project-page-{$slug}", "Full home page of the {$title} website", $id );
 	$content = (string) file_get_contents( get_theme_file_path( "inc/migrations/{$slug}.html" ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 
 	if ( $page ) {
 		$content .= "\n<!-- wp:image {\"id\":{$page},\"sizeSlug\":\"large\",\"linkDestination\":\"none\",\"className\":\"is-style-framed\"} -->\n"
-			. '<figure class="wp-block-image size-large is-style-framed"><img src="' . esc_url( wp_get_attachment_image_url( $page, 'large' ) ) . '" alt="Full home page of the Dawood Mehmood Portfolio website" class="wp-image-' . $page . '"/>'
+			. '<figure class="wp-block-image size-large is-style-framed"><img src="' . esc_url( wp_get_attachment_image_url( $page, 'large' ) ) . '" alt="' . esc_attr( "Full home page of the {$title} website" ) . '" class="wp-image-' . $page . '"/>'
 			. "<figcaption class=\"wp-element-caption\">The home page on desktop.</figcaption></figure>\n<!-- /wp:image -->";
 	}
 
@@ -386,33 +424,15 @@ function migration_6(): void {
 		set_post_thumbnail( $id, $cover );
 	}
 
-	$platform = term_exists( 'Custom WordPress', 'platform' );
+	$term = term_exists( $platform, 'platform' );
 
-	if ( is_array( $platform ) ) {
-		wp_set_object_terms( $id, [ (int) $platform['term_id'] ], 'platform' );
+	if ( is_array( $term ) ) {
+		wp_set_object_terms( $id, [ (int) $term['term_id'] ], 'platform' );
 	}
 
-	$results = [];
-
-	foreach ( [ 'Performance', 'Accessibility', 'Best Practices', 'SEO' ] as $label ) {
-		$results[] = [
-			'field_dawood_project_results_before' => '',
-			'field_dawood_project_results_after'  => '100',
-			'field_dawood_project_results_label'  => "PageSpeed {$label} (desktop)",
-		];
-	}
-
-	$fields = [
-		'live_url'  => 'https://dawoodmehmood.site/',
-		'client'    => 'Personal project',
-		'company'   => '',
-		'role'      => 'WordPress Developer',
-		'year'      => 2026,
-		'stack'     => 'WordPress, block theme, theme.json, Vite, SCSS, GSAP, Secure Custom Fields, Claude Code',
-		'challenge' => 'A portfolio with bold colours and scroll animation can easily get slow or hard to read. A Lighthouse audit on every type of page keeps both in check before a change goes live.',
-		'results'   => $results,
-		'gallery'   => array_filter( [ $page ] ),
-		'featured'  => 0,
+	$fields += [
+		'gallery'  => array_filter( [ $page ] ),
+		'featured' => 0,
 	];
 
 	foreach ( $fields as $name => $value ) {
@@ -454,6 +474,32 @@ function migration_8(): void {
 	replace_in_post( $project->ID, [ $intro => $proof . $intro ] );
 }
 
+/**
+ * 9: Sitekeep, the concept Elementor site built through Elementor's MCP server, on the Work
+ * page after this portfolio (08-12-2026). Local only, so no live link.
+ */
+function migration_9(): void {
+	$after = get_page_by_path( 'dawood-portfolio', OBJECT, 'project' );
+
+	add_project(
+		'sitekeep',
+		'Sitekeep',
+		'A concept Elementor site for a WordPress care service, built with Claude Code through Elementor’s MCP server on the free version of Elementor.',
+		$after ? gmdate( 'Y-m-d H:i:s', strtotime( $after->post_date ) - 30 ) : '',
+		'Elementor + Figma',
+		[
+			'live_url'  => '',
+			'client'    => 'Concept site',
+			'company'   => '',
+			'role'      => 'WordPress & Elementor Developer',
+			'year'      => 2026,
+			'stack'     => 'WordPress, Elementor 4.4 (free), Hello Elementor, Elementor MCP, Claude Code',
+			'challenge' => 'Finding out whether an AI tool can build a full Elementor site through MCP, and where the free version of Elementor stops.',
+			'results'   => [],
+		]
+	);
+}
+
 add_action(
 	'init',
 	static function (): void {
@@ -467,6 +513,7 @@ add_action(
 			6 => __NAMESPACE__ . '\migration_6',
 			7 => __NAMESPACE__ . '\migration_7',
 			8 => __NAMESPACE__ . '\migration_8',
+			9 => __NAMESPACE__ . '\migration_9',
 		];
 
 		foreach ( $migrations as $number => $migration ) {

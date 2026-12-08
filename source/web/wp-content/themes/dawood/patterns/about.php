@@ -27,7 +27,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>That foundation is why AI tools make me faster, not careless. I work with Claude Code, OpenAI Codex and Google Antigravity every day: I plan the work, give the AI clear instructions, and review every line it writes, because I know what good HTML, CSS and JavaScript look like.</p>
+<p>That foundation is why AI tools make me faster, not careless. I work with Claude Code, OpenAI Codex and Google Antigravity every day: I plan the work, give the AI clear instructions, and review every line it writes, because I know what good HTML, CSS and JavaScript look like. I build my CMS sites this way, from WordPress and Elementor to Shopify, HubSpot and Webflow. On Elementor I connect Claude Code to Elementor's MCP server, so it builds pages and layouts directly.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -136,7 +136,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Claude Code, OpenAI Codex and Google Antigravity for planning, scaffolding, refactoring and debugging. I direct the AI and review every change, so it ships faster without cutting corners.</p>
+<p>Claude Code, OpenAI Codex and Google Antigravity on every CMS build: WordPress, Elementor, Shopify, HubSpot and Webflow. Elementor MCP to build Elementor pages straight from Claude Code. I direct the AI and review every change, so it ships faster without cutting corners.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
