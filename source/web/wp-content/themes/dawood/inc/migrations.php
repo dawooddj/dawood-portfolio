@@ -501,6 +501,38 @@ function migration_9(): void {
 }
 
 /**
+ * 12: the Elementor MCP article links to the Sitekeep project it led to (09-12-2026).
+ */
+function migration_12(): void {
+	$post = get_page_by_path( 'claude-code-elementor-mcp', OBJECT, 'post' );
+
+	if ( ! $post || str_contains( $post->post_content, '/work/sitekeep/' ) ) {
+		return;
+	}
+
+	$link = "\n\n<!-- wp:paragraph -->\n<p>Since then I have built a full seven-page concept site this way, on the free version of Elementor: <a href=\"/work/sitekeep/\">Sitekeep</a>, on my Work page.</p>\n<!-- /wp:paragraph -->";
+	wp_update_post( wp_slash( [ 'ID' => $post->ID, 'post_content' => rtrim( $post->post_content ) . $link ] ) );
+}
+
+/**
+ * 13: new Sitekeep cover: the phone frame's notch no longer covers the header, and the hero
+ * avatars no longer overlap their text on phones (09-12-2026). New file name for the CDN.
+ */
+function migration_13(): void {
+	$project = get_page_by_path( 'sitekeep', OBJECT, 'project' );
+
+	if ( ! $project ) {
+		return;
+	}
+
+	$id = attach_theme_image( 'assets/projects/sitekeep-cover.webp', 'project-sitekeep-v2', 'Desktop and mobile mock-up of the Sitekeep website', $project->ID );
+
+	if ( $id ) {
+		set_post_thumbnail( $project->ID, $id );
+	}
+}
+
+/**
  * 10: Desk illustration under the contact details on the Contact page (08-12-2026).
  */
 function migration_10(): void {
@@ -549,6 +581,8 @@ add_action(
 			9 => __NAMESPACE__ . '\migration_9',
 			10 => __NAMESPACE__ . '\migration_10',
 			11 => __NAMESPACE__ . '\migration_10', // Rerun: 10's first text match missed the live page.
+			12 => __NAMESPACE__ . '\migration_12',
+			13 => __NAMESPACE__ . '\migration_13',
 		];
 
 		foreach ( $migrations as $number => $migration ) {

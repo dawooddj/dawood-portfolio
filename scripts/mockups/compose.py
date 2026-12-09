@@ -66,6 +66,10 @@ def phone(shot, width):
     sw = width - 28
     s = s.resize((sw, round(s.height * sw / s.width)), Image.LANCZOS)
     s = s.crop((0, 0, sw, min(s.height, round(sw * 2.05))))
+    # Status bar strip in the page's top colour, so the notch doesn't cover a sticky header.
+    framed = Image.new("RGB", s.size, s.getpixel((2, 2)))
+    framed.paste(s, (0, 40))
+    s = framed
     h = s.height + 28
     ph = Image.new("RGBA", (width, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(ph)
