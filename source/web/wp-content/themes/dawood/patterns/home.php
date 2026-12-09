@@ -28,7 +28,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead">I'm Dawood Mehmood, a WordPress and front-end developer in Lahore. I build custom WordPress, Elementor and Shopify sites pixel-perfect from Figma, and use AI tools like Claude Code to ship them faster.</p>
+<p class="is-style-lead">I'm Dawood Mehmood, a WordPress and front-end developer in Lahore. I build custom WordPress, Elementor and Shopify sites pixel-perfect from Figma, and vibe-code them with Claude Code to ship faster.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|24"}}}} -->
@@ -285,7 +285,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Claude Code, OpenAI Codex and Google Antigravity in a reviewed workflow: faster builds and refactors, with every line checked by someone who knows the code.</p>
+<p>I vibe-code every CMS build and Next.js front end with Claude Code, OpenAI Codex and Google Antigravity, then test and check every change myself before it ships.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
