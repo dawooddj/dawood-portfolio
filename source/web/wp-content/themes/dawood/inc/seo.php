@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 add_filter(
 	'wpseo_schema_person',
 	static function ( array $data ): array {
-		$data['jobTitle']      = 'WordPress & Front-End Developer';
+		$data['jobTitle']      = 'Web Developer (WordPress & Front-End)';
 		$data['alternateName'] = [ 'dawooddev', 'Dawood Mehmood Web Developer' ];
 		$data['worksFor']      = [
 			[

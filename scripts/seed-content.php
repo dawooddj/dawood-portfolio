@@ -510,12 +510,12 @@ $pages = [
 	'home'    => [
 		'title'   => 'Home',
 		'content' => '<!-- wp:pattern {"slug":"dawood/home"} /-->',
-		'seo'     => [ 'Dawood Mehmood | WordPress & Front-End Developer', 'WordPress and front-end developer in Lahore. Custom WordPress, Elementor and Shopify sites built pixel-perfect from Figma, fast and secure.' ],
+		'seo'     => [ 'Dawood Mehmood | WordPress & Front-End Web Developer, Lahore', 'Web developer in Lahore: custom WordPress, Elementor, WooCommerce and Shopify sites, plus React and Next.js front ends. Built from Figma, fast and secure.' ],
 	],
 	'about'   => [
 		'title'   => 'About Dawood Mehmood',
 		'content' => '<!-- wp:pattern {"slug":"dawood/about"} /-->',
-		'seo'     => [ 'About Dawood Mehmood | WordPress & Front-End Developer, CV', 'Experience, skills and education of Dawood Mehmood: WordPress and front-end developer and team lead with 4+ years building custom WordPress, Elementor, Shopify and HubSpot sites.' ],
+		'seo'     => [ 'Dawood Mehmood, Web Developer CV | WordPress & Front-End, Lahore','Experience, skills and education of Dawood Mehmood: WordPress and front-end developer and team lead with 4+ years building custom WordPress, Elementor, Shopify and HubSpot sites.' ],
 	],
 	'blog'    => [
 		'title'   => 'Blog',

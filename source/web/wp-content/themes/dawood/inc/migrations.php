@@ -533,6 +533,33 @@ function migration_13(): void {
 }
 
 /**
+ * 14: "Web Developer" in the home and About search titles, to match the CV and LinkedIn
+ * (09-12-2026). Keeps "WordPress & Front-End", which already ranks for the name.
+ */
+function migration_14(): void {
+	$seo = [
+		'home'  => [ 'Dawood Mehmood | WordPress & Front-End Web Developer, Lahore', 'Web developer in Lahore: custom WordPress, Elementor, WooCommerce and Shopify sites, plus React and Next.js front ends. Built from Figma, fast and secure.' ],
+		'about' => [ 'Dawood Mehmood, Web Developer CV | WordPress & Front-End, Lahore', null ],
+	];
+
+	foreach ( $seo as $slug => [ $title, $desc ] ) {
+		$page = get_page_by_path( $slug );
+
+		if ( ! $page ) {
+			continue;
+		}
+
+		update_post_meta( $page->ID, '_yoast_wpseo_title', $title );
+
+		if ( $desc ) {
+			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $desc );
+		}
+
+		wp_update_post( [ 'ID' => $page->ID ] ); // Lets Yoast rebuild the page's indexable.
+	}
+}
+
+/**
  * 10: Desk illustration under the contact details on the Contact page (08-12-2026).
  */
 function migration_10(): void {
@@ -583,6 +610,7 @@ add_action(
 			11 => __NAMESPACE__ . '\migration_10', // Rerun: 10's first text match missed the live page.
 			12 => __NAMESPACE__ . '\migration_12',
 			13 => __NAMESPACE__ . '\migration_13',
+			14 => __NAMESPACE__ . '\migration_14',
 		];
 
 		foreach ( $migrations as $number => $migration ) {
