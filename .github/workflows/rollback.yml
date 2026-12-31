@@ -62,7 +62,11 @@ jobs:
       - name: Check the live site
         run: |
           sleep 5
-          code=$(curl -s -o /dev/null -A "$UA" -w '%{http_code}' "$SITE_URL/?cb=$RANDOM")
+          code=$(curl -s -o /dev/null -m 15 -A "$UA" -w '%{http_code}' "$SITE_URL/?cb=$RANDOM" || true)
+          # Hostinger sometimes stops answering GitHub's IPs: ask from the server instead.
+          if [ "$code" = 000 ] || [ -z "$code" ]; then
+            code=$(ssh live curl -s -o /dev/null -m 20 -A "\"$UA\"" -w %{http_code} "\"$SITE_URL/?cb=$RANDOM\"" || true)
+          fi
           echo "Home after rollback: $code"
           test "$code" = 200
 

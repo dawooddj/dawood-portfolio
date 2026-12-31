@@ -121,10 +121,26 @@ jobs:
             IdentitiesOnly yes
             StrictHostKeyChecking yes
           EOF
+          # HTTP checks: try from GitHub first; Hostinger sometimes stops answering GitHub's
+          # IP range, so on a timeout ask the same URL from the Hostinger server over SSH.
+          cat > ~/http.sh <<'EOF'
+          http_code() {
+            local c
+            c=$(curl -s -o /dev/null -m 15 -A "$UA" -w '%{http_code}' "$1" || true)
+            if [ "$c" = 000 ] || [ -z "$c" ]; then
+              c=$(ssh live curl -s -o /dev/null -m 20 -A "\"$UA\"" -w %{http_code} "\"$1\"" || true)
+            fi
+            echo "${c:-000}"
+          }
+          http_body() {
+            curl -s -m 15 -A "$UA" "$1" || ssh live curl -s -m 20 -A "\"$UA\"" "\"$1\"" || true
+          }
+          EOF
 
       - name: Check the live site works before uploading
         run: |
-          code=$(curl -s -o /dev/null -A "$UA" -w '%{http_code}' "$SITE_URL/?cb=$RANDOM")
+          . ~/http.sh
+          code=$(http_code "$SITE_URL/?cb=$RANDOM")
           echo "Live site before deploy: $code"
           test "$code" = 200 || { echo "Live site is already broken; not deploying over it."; exit 1; }
           ssh live "test -f $WP_ROOT/wp-config.php && test -d $WP_ROOT/wp-content/themes/dawood"
@@ -161,17 +177,18 @@ jobs:
 
       - name: Check the live site after deploy
         run: |
+          . ~/http.sh
           sleep 5
           fail=0
-          for p in / /about/ /work/ /contact/ /blog/ /sitemap_index.xml /robots.txt; do
-            code=$(curl -s -o /dev/null -A "$UA" -w '%{http_code}' "$SITE_URL$p?cb=$RANDOM")
+          for p in / /about/ /work/ /contact/ /blog/ /sitemap_index.xml /robots.txt /llms.txt; do
+            code=$(http_code "$SITE_URL$p?cb=$RANDOM")
             echo "$code  $p"
             [ "$code" = 200 ] || fail=1
           done
-          code=$(curl -s -o /dev/null -A "$UA" -w '%{http_code}' "$SITE_URL/no-such-page-$RANDOM/")
+          code=$(http_code "$SITE_URL/no-such-page-$RANDOM/")
           echo "$code  /no-such-page/ (expect 404)"
           [ "$code" = 404 ] || fail=1
-          html=$(curl -s -A "$UA" "$SITE_URL/?cb=$RANDOM")
+          html=$(http_body "$SITE_URL/?cb=$RANDOM")
           if echo "$html" | grep -qE 'dawood\.test|localhost:5173'; then echo "Local URL leaked into the page"; fail=1; fi
           if [ "$fail" = 1 ]; then
             echo "::error::Live checks failed. Roll back with the 'Roll back dawoodmehmood.site' workflow."
