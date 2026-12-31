@@ -34,11 +34,15 @@ env:
   UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36
 
 jobs:
-  deploy:
+  # npm packages run here, so this job gets no secrets. It hands over only the built ui/ folder.
+  build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -53,6 +57,32 @@ jobs:
           npm run lint
           npm run build
           test -f ui/.vite/manifest.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theme-ui
+          path: ${{ env.THEME_DIR }}/ui
+          include-hidden-files: true # ui/.vite/manifest.json
+          retention-days: 7
+
+  # Fresh runner: no npm, only the repo's PHP/theme files, the built ui/ and the SSH key.
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: theme-ui
+          path: ${{ env.THEME_DIR }}/ui
+
+      - name: Check the build arrived
+        run: test -f "$THEME_DIR/ui/.vite/manifest.json"
 
       - name: Check PHP syntax
         run: |
