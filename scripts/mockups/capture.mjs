@@ -31,7 +31,7 @@ const HIDE_CSS = `
 .cmplz-cookiebanner,#hs-eu-cookie-confirmation,#cookie-notice,.cookie-notice-container,#moove_gdpr_cookie_info_bar,
 .sqs-cookie-banner-v2,.sqs-cookie-banner,#cookie-law-info-bar,.cli-modal-backdrop,#usercentrics-root,#termly-code-snippet-support,
 [class*="cookie-banner"],[id*="cookie-banner"],[class*="CookieBanner"],#hubspot-messages-iframe-container,
-iframe[title*="chat" i],#tidio-chat,.grecaptcha-badge,#wpfront-notification-bar-spacer{display:none!important}
+iframe[title*="chat" i],#tidio-chat,.grecaptcha-badge,#wpfront-notification-bar-spacer,nextjs-portal{display:none!important}
 html,body{scroll-behavior:auto!important}`;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

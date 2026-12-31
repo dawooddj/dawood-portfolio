@@ -31,5 +31,10 @@
 	"python": "Python",
 	"jquery": "jQuery",
 	"nextdotjs": "Next.js",
-	"claude": "Claude"
+	"claude": "Claude",
+	"laravel": "Laravel",
+	"electron": "Electron",
+	"sqlite": "SQLite",
+	"postgresql": "PostgreSQL",
+	"threedotjs": "Three.js"
 }

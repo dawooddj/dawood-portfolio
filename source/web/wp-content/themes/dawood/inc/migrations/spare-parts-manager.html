@@ -1,0 +1,57 @@
+<!-- wp:heading -->
+<h2 class="wp-block-heading">About the project</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Spare Parts Manager is a Windows desktop app for a car spare-parts shop in Pakistan. It replaces paper registers and spreadsheets with one program for stock, sales, customer credit (khata), staff pay and reports. It works fully offline, because the shop can't depend on its internet connection.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What I built</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>A point-of-sale screen with barcode search, split payments (cash, bank, JazzCash, EasyPaisa) and sales on credit, plus printed receipts.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Inventory and purchasing: products with part numbers and the car models and years each part fits, stock history and supplier bills.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Customer and supplier khata with payment reminders, so the owner sees who owes money and which bills are due.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Staff payroll, expenses, and reports that print, save as PDF or open in Excel, including profit and loss.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Owner and cashier logins with separate permissions, a permanent audit log and encrypted backups.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A Windows installer, a 14-day demo edition with sample data, and plain-English guides for the shop.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How I built it</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I vibe-coded the app with Claude Code. I wrote the requirements with the owner, planned it in seven phases, and had the owner review each phase before the next one started. Claude Code wrote most of the code; I directed it, then tested and checked every change before it shipped. The app has unit tests, a smoke test that clicks through every page, and a speed test with 10,000 products and 100,000 sales.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The challenge</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Power cuts are common, and a sale must never be lost when the power goes. The database is set to write every sale to disk before the app moves on, and all money is stored in whole paisa, never in decimals, so totals can't drift by a rupee.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The screenshots come from the demo edition, so all names and amounts are sample data.</p>
+<!-- /wp:paragraph -->

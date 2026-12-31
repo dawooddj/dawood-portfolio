@@ -28,7 +28,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead">I'm Dawood Mehmood, a WordPress and front-end developer in Lahore. I build custom WordPress, Elementor and Shopify sites pixel-perfect from Figma, and vibe-code them with Claude Code to ship faster.</p>
+<p class="is-style-lead">I'm Dawood Mehmood, an AI-powered full-stack web developer in Lahore. I build custom WordPress, Elementor and Shopify sites with eye-catching, pixel-perfect design, plus full web and desktop apps, all vibe-coded with Claude Code to ship faster.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|24"}}}} -->
@@ -63,11 +63,11 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"role"} -->
-<p class="role">Freelance WordPress &amp; Front-End Developer</p>
+<p class="role">Freelance AI-Powered Full-Stack Developer</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Taking on custom WordPress, Elementor and Shopify projects for clients worldwide, working remotely.</p>
+<p>Taking on WordPress, Shopify and custom web app projects for clients worldwide, working remotely.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

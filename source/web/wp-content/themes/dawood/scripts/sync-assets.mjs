@@ -31,7 +31,7 @@ export const TECH_ICONS = [
 	'typescript', 'react', 'html5', 'css', 'sass', 'tailwindcss', 'bootstrap', 'mui',
 	'greensock', 'vite', 'nodedotjs', 'composer', 'git', 'github', 'shopify', 'hubspot',
 	'webflow', 'squarespace', 'wix', 'figma', 'cloudflare', 'cpanel', 'python', 'jquery',
-	'nextdotjs', 'claude',
+	'nextdotjs', 'claude', 'laravel', 'electron', 'sqlite', 'postgresql', 'threedotjs',
 ];
 
 mkdirSync(resolve(root, 'assets/fonts'), { recursive: true });

@@ -7,6 +7,8 @@ For each site in sites.json writes to scripts/seed/mockups/:
   {slug}-cover.webp  1600x1000 browser + phone on a dotted tile background (featured image)
   {slug}-page.webp   the long desktop page inside a browser frame (case study body)
 A site without a usable desktop shot ("mobile_only": true in sites.json) gets a phone-led cover.
+An app with no phone layout ("desktop_only": true) gets one large window; "bar" sets the URL-pill text.
+Pass slugs to rebuild only those: python scripts/mockups/compose.py siteops hr-cod
 """
 import json
 from pathlib import Path
@@ -101,12 +103,17 @@ def chip(base, text, x, y, fill):
 
 
 def build(i, site):
-    slug, domain = site["slug"], site["url"].split("//")[1].rstrip("/")
+    slug = site["slug"]
+    domain = site.get("bar") or site["url"].split("//")[1].rstrip("/")
     color = TILES[site.get("color") or ORDER[i % len(ORDER)]]
-    mob = Image.open(RAW / f"{slug}-mobile.png")
 
     cover = canvas(1600, 1000, color)
-    if site.get("mobile_only"):
+    if site.get("desktop_only"):
+        # Apps with no phone layout: one large window, centred.
+        win = browser(Image.open(RAW / f"{slug}-desktop.png"), 1380, domain, max_h=820)
+        drop(cover, win, (1600 - win.width) // 2 - 8, (1000 - win.height) // 2 - 8)
+    elif site.get("mobile_only"):
+        mob = Image.open(RAW / f"{slug}-mobile.png")
         p = phone(mob, 380)
         drop(cover, p, 1080, (1000 - p.height) // 2)
         d = ImageDraw.Draw(cover)
@@ -115,7 +122,7 @@ def build(i, site):
     else:
         win = browser(Image.open(RAW / f"{slug}-desktop.png"), 1180, domain)
         drop(cover, win, 90, 90)
-        p = phone(mob, 300)
+        p = phone(Image.open(RAW / f"{slug}-mobile.png"), 300)
         drop(cover, p, 1220, 300)
     cover.save(OUT / f"{slug}-cover.webp", "WEBP", quality=82, method=6)
 
@@ -124,9 +131,20 @@ def build(i, site):
         bg = canvas(page.width + 120, page.height + 120, color)
         drop(bg, page, 50, 50, 14)
         bg.save(OUT / f"{slug}-page.webp", "WEBP", quality=78, method=6)
+
+    # Extra app screens for the case study: raw/{slug}-{name}.png → {slug}-screen-{n}.webp
+    for n, name in enumerate(site.get("screens", []), 1):
+        win = browser(Image.open(RAW / f"{slug}-{name}.png"), 1200, domain, max_h=900)
+        bg = canvas(win.width + 120, win.height + 120, color)
+        drop(bg, win, 50, 50, 14)
+        bg.save(OUT / f"{slug}-screen-{n}.webp", "WEBP", quality=80, method=6)
     print(slug, "ok")
 
 
 if __name__ == "__main__":
-    for i, s in enumerate(json.loads((HERE / "sites.json").read_text())):
-        build(i, s)
+    import sys
+
+    only = sys.argv[1:]  # optional slugs: rebuild just these
+    for i, s in enumerate(json.loads((HERE / "sites.json").read_text(encoding="utf-8"))):
+        if not only or s["slug"] in only:
+            build(i, s)

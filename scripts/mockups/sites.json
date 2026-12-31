@@ -30,5 +30,9 @@
 	{"slug": "savvly", "url": "https://www.savvly.com/"},
 	{"slug": "fitmatch", "url": "https://www.fitmatch.ai/"},
 	{"slug": "dawood-portfolio", "url": "https://dawoodmehmood.site/", "color": "sun"},
-	{"slug": "sitekeep", "url": "http://elementor.test/", "color": "mint"}
+	{"slug": "sitekeep", "url": "http://elementor.test/", "color": "mint"},
+	{"slug": "qualified-care-leads", "url": "https://staging.qualifiedcareleads.com/", "bar": "qualifiedcareleads.com"},
+	{"slug": "spare-parts-manager", "url": "app://spare-parts-manager", "bar": "Spare Parts Manager · Windows app", "desktop_only": true, "screens": ["pos", "products", "customers"]},
+	{"slug": "siteops", "url": "http://localhost:3000/dashboard", "bar": "SiteOps · Next.js app", "desktop_only": true, "screens": ["sites", "approvals", "activity"]},
+	{"slug": "nextjs-portfolio", "url": "http://localhost:3001/", "bar": "Next.js portfolio"}
 ]

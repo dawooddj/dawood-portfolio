@@ -377,8 +377,9 @@ function migration_6(): void {
  * full-page image are assets/projects/{slug}-cover.webp and -page.webp (scripts/mockups).
  *
  * @param array<string, mixed> $fields Project fields by name, without gallery and featured.
+ * @param array<string, mixed> $media  Optional cover_alt, page_alt, page_caption, screens (captions).
  */
-function add_project( string $slug, string $title, string $excerpt, string $date, string $platform, array $fields ): void {
+function add_project( string $slug, string $title, string $excerpt, string $date, string $platform, array $fields, array $media = [] ): void {
 	if ( get_page_by_path( $slug, OBJECT, 'project' ) || ! function_exists( 'update_field' ) ) {
 		return;
 	}
@@ -401,14 +402,29 @@ function add_project( string $slug, string $title, string $excerpt, string $date
 		return;
 	}
 
-	$cover   = attach_theme_image( "assets/projects/{$slug}-cover.webp", "project-{$slug}", "Desktop and mobile mock-up of the {$title} website", $id );
-	$page    = attach_theme_image( "assets/projects/{$slug}-page.webp", "project-page-{$slug}", "Full home page of the {$title} website", $id );
-	$content = (string) file_get_contents( get_theme_file_path( "inc/migrations/{$slug}.html" ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	// $media lets apps say "app" and "screen" instead of "website" and "home page".
+	$page_alt = $media['page_alt'] ?? "Full home page of the {$title} website";
+	$cover    = attach_theme_image( "assets/projects/{$slug}-cover.webp", "project-{$slug}", $media['cover_alt'] ?? "Desktop and mobile mock-up of the {$title} website", $id );
+	$page     = attach_theme_image( "assets/projects/{$slug}-page.webp", "project-page-{$slug}", $page_alt, $id );
+	$content  = (string) file_get_contents( get_theme_file_path( "inc/migrations/{$slug}.html" ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$image    = static fn( int $img, string $alt, string $caption ): string => "\n<!-- wp:image {\"id\":{$img},\"sizeSlug\":\"large\",\"linkDestination\":\"none\",\"className\":\"is-style-framed\"} -->\n"
+		. '<figure class="wp-block-image size-large is-style-framed"><img src="' . esc_url( wp_get_attachment_image_url( $img, 'large' ) ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $img . '"/>'
+		. '<figcaption class="wp-element-caption">' . esc_html( $caption ) . "</figcaption></figure>\n<!-- /wp:image -->";
 
 	if ( $page ) {
-		$content .= "\n<!-- wp:image {\"id\":{$page},\"sizeSlug\":\"large\",\"linkDestination\":\"none\",\"className\":\"is-style-framed\"} -->\n"
-			. '<figure class="wp-block-image size-large is-style-framed"><img src="' . esc_url( wp_get_attachment_image_url( $page, 'large' ) ) . '" alt="' . esc_attr( "Full home page of the {$title} website" ) . '" class="wp-image-' . $page . '"/>'
-			. "<figcaption class=\"wp-element-caption\">The home page on desktop.</figcaption></figure>\n<!-- /wp:image -->";
+		$content .= $image( $page, $page_alt, $media['page_caption'] ?? 'The home page on desktop.' );
+	}
+
+	$gallery = array_filter( [ $page ] );
+
+	// Extra screens: assets/projects/{slug}-screen-{n}.webp, captions in order.
+	foreach ( $media['screens'] ?? [] as $n => $caption ) {
+		$shot = attach_theme_image( "assets/projects/{$slug}-screen-" . ( $n + 1 ) . '.webp', "project-{$slug}-screen-" . ( $n + 1 ), "{$title}: {$caption}", $id );
+
+		if ( $shot ) {
+			$content  .= $image( $shot, "{$title}: {$caption}", $caption );
+			$gallery[] = $shot;
+		}
 	}
 
 	wp_update_post(
@@ -431,7 +447,7 @@ function add_project( string $slug, string $title, string $excerpt, string $date
 	}
 
 	$fields += [
-		'gallery'  => array_filter( [ $page ] ),
+		'gallery'  => array_values( $gallery ),
 		'featured' => 0,
 	];
 
@@ -589,6 +605,129 @@ function migration_15(): void {
 }
 
 /**
+ * 16: four new case studies (31-12-2026): the spare-parts POS app (client), Qualified Care
+ * Leads (WordPress), and two personal Next.js projects. They sit right after the three
+ * featured projects. New platform tab "Web apps" for the apps.
+ */
+function migration_16(): void {
+	foreach ( [ 'Web apps', 'React / Next.js' ] as $name ) {
+		if ( ! term_exists( $name, 'platform' ) ) {
+			wp_insert_term( $name, 'platform' );
+		}
+	}
+
+	$third = get_posts(
+		[
+			'post_type'   => 'project',
+			'numberposts' => 1,
+			'offset'      => 2,
+		]
+	);
+	$at    = static fn( int $seconds ): string => $third ? gmdate( 'Y-m-d H:i:s', strtotime( $third[0]->post_date ) - $seconds ) : '';
+	$app   = static fn( string $title ): array => [
+		'cover_alt'    => "Mock-up of the {$title} app on a desktop screen",
+		'page_alt'     => "{$title}: main screen",
+		'page_caption' => 'The main screen on desktop.',
+	];
+
+	add_project(
+		'spare-parts-manager',
+		'Spare Parts Manager',
+		'An offline Windows app for a car spare-parts shop: point of sale, stock, customer credit (khata), payroll and reports. Built with Electron, React and SQLite.',
+		$at( 10 ),
+		'Web apps',
+		[
+			'live_url'  => '',
+			'client'    => 'Car spare-parts shop, Pakistan',
+			'company'   => '',
+			'role'      => 'Full-Stack Developer',
+			'year'      => 2026,
+			'stack'     => 'Electron, React 19, Tailwind CSS 4, SQLite, Recharts, ExcelJS, Vitest, Claude Code',
+			'challenge' => 'Power cuts are common, so every sale is written to disk before the app moves on, and money is stored in whole paisa so totals never drift.',
+			'results'   => [],
+		],
+		[ 'page_alt' => 'Spare Parts Manager: sales summary report', 'page_caption' => 'Reports print, save as PDF or open in Excel.', 'screens' => [ 'Point of sale screen', 'Products and stock', 'Customers and khata balances' ] ] + $app( 'Spare Parts Manager' )
+	);
+
+	add_project(
+		'qualified-care-leads',
+		'Qualified Care Leads',
+		'A lead-generation site for care, insurance and home-service companies: a custom WordPress block theme plus a leads plugin with secure, tested forms.',
+		$at( 20 ),
+		'Custom WordPress',
+		[
+			'live_url'  => '',
+			'client'    => 'Qualified Care Leads',
+			'company'   => '',
+			'role'      => 'WordPress Developer',
+			'year'      => 2026,
+			'stack'     => 'WordPress, custom block theme, custom plugin, PHP, JavaScript, automated tests, Claude Code',
+			'challenge' => 'Every enquiry is a lead the business pays for, so forms must never lose or duplicate one, and must work even without JavaScript.',
+			'results'   => [],
+		]
+	);
+
+	add_project(
+		'siteops',
+		'SiteOps',
+		'My own early-stage app for agencies: it watches client WordPress sites, tests updates on staging and asks a person before touching a live site.',
+		$at( 30 ),
+		'Web apps',
+		[
+			'live_url'  => '',
+			'client'    => 'Personal project',
+			'company'   => '',
+			'role'      => 'Full-Stack Developer',
+			'year'      => 2026,
+			'stack'     => 'Next.js 16, React 19, TypeScript, Tailwind CSS 4, Zod, Drizzle ORM, Claude Code',
+			'challenge' => 'An AI that can change live client sites must be trustworthy, so the safety rules are plain code, not the AI’s judgement.',
+			'results'   => [],
+		],
+		[ 'page_caption' => 'Every client site at a glance.', 'screens' => [ 'Sites with uptime, updates and SSL', 'Approval queue', 'Activity log' ] ] + $app( 'SiteOps' )
+	);
+
+	add_project(
+		'nextjs-portfolio',
+		'Next.js Portfolio',
+		'An experimental second portfolio in Next.js, with my name drawn in 3D particles that react to the mouse.',
+		$at( 40 ),
+		'React / Next.js',
+		[
+			'live_url'  => '',
+			'client'    => 'Personal project',
+			'company'   => '',
+			'role'      => 'Front-End Developer & Designer',
+			'year'      => 2026,
+			'stack'     => 'Next.js 16, React 19, Three.js, GSAP, TypeScript, Claude Code',
+			'challenge' => 'Keeping a heavy 3D hero smooth while every page stays static and fast.',
+			'results'   => [],
+		]
+	);
+
+	// New title: "AI-Powered Full-Stack Web Developer", WordPress still named first.
+	$seo = [
+		'home'  => [ 'Dawood Mehmood | AI-Powered Full-Stack Web Developer', 'AI-powered full-stack web developer in Lahore: custom WordPress, Elementor and Shopify sites with pixel-perfect design, plus Laravel, React and Next.js web apps.' ],
+		'about' => [ 'Dawood Mehmood, Full-Stack Web Developer CV | WordPress, Lahore', null ],
+	];
+
+	foreach ( $seo as $slug => [ $title, $desc ] ) {
+		$page = get_page_by_path( $slug );
+
+		if ( ! $page ) {
+			continue;
+		}
+
+		update_post_meta( $page->ID, '_yoast_wpseo_title', $title );
+
+		if ( $desc ) {
+			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $desc );
+		}
+
+		wp_update_post( [ 'ID' => $page->ID ] ); // Lets Yoast rebuild the page's indexable.
+	}
+}
+
+/**
  * 10: Desk illustration under the contact details on the Contact page (08-12-2026).
  */
 function migration_10(): void {
@@ -641,6 +780,7 @@ add_action(
 			13 => __NAMESPACE__ . '\migration_13',
 			14 => __NAMESPACE__ . '\migration_14',
 			15 => __NAMESPACE__ . '\migration_15',
+			16 => __NAMESPACE__ . '\migration_16',
 		];
 
 		foreach ( $migrations as $number => $migration ) {

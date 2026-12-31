@@ -15,7 +15,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- wp:columns {"align":"wide","className":"about-intro"} -->
 <div class="wp-block-columns alignwide about-intro"><!-- wp:column {"width":"62%"} -->
 <div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead">I'm a WordPress and front-end developer with 4+ years of building production websites for agencies and clients in the US, UK, Canada and the Middle East. Most of my work is custom WordPress and Elementor, plus Shopify and other CMS platforms.</p>
+<p class="is-style-lead">I'm an AI-powered full-stack web developer with 4+ years of building production websites for agencies and clients in the US, UK, Canada and the Middle East. WordPress is my main work, from Elementor and other page builders to custom themes and plugins, plus Shopify and other CMS platforms.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -27,7 +27,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>That foundation is why AI makes me faster, not careless. I vibe-code all of my work: every CMS build, from WordPress and Elementor to Shopify, HubSpot and Webflow, and my Next.js front ends. I plan the work, direct Claude Code, OpenAI Codex and Google Antigravity, then test and check every change before it ships, because I know what good HTML, CSS and JavaScript look like. On Elementor I connect Claude Code to Elementor's MCP server, so it builds pages and layouts directly.</p>
+<p>That foundation is why AI makes me faster, not careless. I vibe-code all of my work: every CMS build, from WordPress and Elementor to Shopify, HubSpot and Webflow, and full-stack apps too, like an offline point-of-sale app for a spare-parts shop and an HR and payroll system in Laravel and React. I plan the work, direct Claude Code, OpenAI Codex and Google Antigravity, then test and check every change before it ships, because I know what good HTML, CSS and JavaScript look like. On Elementor I connect Claude Code to Elementor's MCP server, so it builds pages and layouts directly.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -77,7 +77,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:dawood/tech-stack {"name":"dawood/tech-stack","data":{"items":["wordpress","elementor","woocommerce","gutenberg","shopify","hubspot","webflow","squarespace","php","mysql","html5","css","sass","javascript","tailwindcss","bootstrap","mui","react","nextdotjs","greensock","vite","figma","git","github","cloudflare","cpanel","python","claude"],"_items":"field_dawood_tech_stack_items","variant":"grid","_variant":"field_dawood_tech_stack_variant","label":"Technologies","_label":"field_dawood_tech_stack_label"},"mode":"preview"} /-->
+<!-- wp:dawood/tech-stack {"name":"dawood/tech-stack","data":{"items":["wordpress","elementor","woocommerce","gutenberg","shopify","hubspot","webflow","squarespace","php","laravel","mysql","postgresql","sqlite","electron","html5","css","sass","javascript","tailwindcss","bootstrap","mui","react","nextdotjs","threedotjs","greensock","vite","figma","git","github","cloudflare","cpanel","python","claude"],"_items":"field_dawood_tech_stack_items","variant":"grid","_variant":"field_dawood_tech_stack_variant","label":"Technologies","_label":"field_dawood_tech_stack_label"},"mode":"preview"} /-->
 
 <!-- wp:group {"className":"services is-six","style":{"spacing":{"margin":{"top":"var:preset|spacing|32"}}},"layout":{"type":"default"}} -->
 <div class="wp-block-group services is-six" style="margin-top:var(--wp--preset--spacing--32)"><!-- wp:group {"className":"is-style-tile","backgroundColor":"sun","layout":{"type":"default"}} -->
@@ -132,11 +132,11 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 
 <!-- wp:group {"className":"is-style-tile","backgroundColor":"lime","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-tile has-lime-background-color has-background"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">AI-assisted development</h3>
+<h3 class="wp-block-heading">AI-powered full-stack development</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Vibe coding with Claude Code, OpenAI Codex and Google Antigravity on all my work: WordPress, Elementor, Shopify, HubSpot, Webflow and Next.js. Elementor MCP to build Elementor pages straight from Claude Code. I direct the AI, then test and check every change, so it ships faster without cutting corners.</p>
+<p>Vibe coding with Claude Code, OpenAI Codex and Google Antigravity on all my work: WordPress, Elementor, Shopify, HubSpot and Webflow, plus full-stack apps in Laravel, React, Next.js and Electron with MySQL, PostgreSQL or SQLite. Elementor MCP to build Elementor pages straight from Claude Code. I direct the AI, then test and check every change, so it ships faster without cutting corners.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

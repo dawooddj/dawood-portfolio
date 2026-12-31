@@ -1,0 +1,45 @@
+<!-- wp:heading -->
+<h2 class="wp-block-heading">About the project</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>SiteOps is my own product idea, from years of looking after client WordPress sites: an app that watches every site an agency manages, tests updates on staging first, and asks a person before anything touches a live site. It is an early version. The dashboard, approvals and activity log work on sample data; the site connector and the AI agent are next.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What I built</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>A dashboard of every client site with uptime, pending updates, known vulnerabilities and SSL expiry.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>An approval queue: the agent proposes a change, marks it safe or risky, and nothing that touches a live site runs until someone approves it.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A fixed list of actions the agent may take, with a rule for each that decides whether it runs on its own, needs approval or is blocked.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>An append-only activity log and an API endpoint where each site reports its status.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How I built it</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I vibe-coded it with Claude Code on Next.js 16 and React 19, in TypeScript. I planned the structure first, so all data goes through one data layer and the AI agent can only use the actions on its list. Then I checked every change before keeping it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The challenge</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>An AI that can update live client sites is only useful if the agency can trust it. The safety rules are plain code, not the AI's judgement, so the same request always gets the same answer.</p>
+<!-- /wp:paragraph -->

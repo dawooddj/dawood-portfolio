@@ -24,7 +24,7 @@ if ( is_wp_error( $terms ) || ! $terms ) {
 }
 
 // Display order of the tabs; platforms not listed here follow, by name.
-$order = [ 'custom-wordpress', 'elementor-figma', 'shopify', 'hubspot', 'webflow', 'squarespace' ];
+$order = [ 'custom-wordpress', 'elementor-figma', 'shopify', 'web-apps', 'react-next-js', 'hubspot', 'webflow', 'squarespace' ];
 usort(
 	$terms,
 	static function ( $a, $b ) use ( $order ) {

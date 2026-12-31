@@ -34,7 +34,7 @@ function llms_txt(): string {
 		'',
 		'> ' . wp_strip_all_tags( html_entity_decode( get_bloginfo( 'description' ), ENT_QUOTES, 'UTF-8' ) ),
 		'',
-		'Portfolio of Dawood Mehmood, a web developer in Lahore, Pakistan. He builds custom WordPress themes, Elementor, WooCommerce and Shopify sites, and React and Next.js front ends, from Figma designs.',
+		'Portfolio of Dawood Mehmood, an AI-powered full-stack web developer in Lahore, Pakistan. His main work is WordPress (Elementor and other page builders, custom themes and plugins), plus WooCommerce, Shopify and other CMS sites built pixel-perfect from Figma, and full-stack web and desktop apps in Laravel, React, Next.js and Electron, vibe-coded with Claude Code.',
 		'',
 		'## Pages',
 		'',

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 add_filter(
 	'wpseo_schema_person',
 	static function ( array $data ): array {
-		$data['jobTitle']      = 'Web Developer (WordPress & Front-End)';
+		$data['jobTitle']      = 'AI-Powered Full-Stack Web Developer (WordPress, Shopify & Web Apps)';
 		$data['alternateName'] = [ 'dawooddev', 'Dawood Mehmood Web Developer' ];
 		$data['alumniOf']      = [
 			'@type' => 'CollegeOrUniversity',
@@ -49,6 +49,9 @@ add_filter(
 			'Tailwind CSS',
 			'React',
 			'Next.js',
+			'Laravel',
+			'Electron',
+			'Full-stack web development',
 			'Figma to code',
 			'Web accessibility',
 			'Core Web Vitals',
