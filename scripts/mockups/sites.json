@@ -34,5 +34,6 @@
 	{"slug": "qualified-care-leads", "url": "https://staging.qualifiedcareleads.com/", "bar": "qualifiedcareleads.com"},
 	{"slug": "spare-parts-manager", "url": "app://spare-parts-manager", "bar": "Spare Parts Manager · Windows app", "desktop_only": true, "screens": ["pos", "products", "customers"]},
 	{"slug": "siteops", "url": "http://localhost:3000/dashboard", "bar": "SiteOps · Next.js app", "desktop_only": true, "screens": ["sites", "approvals", "activity"]},
-	{"slug": "nextjs-portfolio", "url": "http://localhost:3001/", "bar": "Next.js portfolio"}
+	{"slug": "nextjs-portfolio", "url": "http://localhost:3001/", "bar": "Next.js portfolio"},
+	{"slug": "hr-cod", "url": "http://127.0.0.1:8123/", "bar": "HR COD · HR & payroll system", "desktop_only": true, "screens": ["reviews"]}
 ]

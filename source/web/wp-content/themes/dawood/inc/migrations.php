@@ -728,6 +728,39 @@ function migration_16(): void {
 }
 
 /**
+ * 17: HR COD case study (31-12-2026): HR, payroll and finance system built for Rextech.
+ * Screenshots from a demo copy with renamed people; no money screens. Placed first after
+ * the featured three, above Spare Parts Manager.
+ */
+function migration_17(): void {
+	$pos = get_page_by_path( 'spare-parts-manager', OBJECT, 'project' );
+
+	add_project(
+		'hr-cod',
+		'HR COD',
+		'An HR, payroll and finance system for Rextech, a Lahore software company: staff, attendance, leave, payroll with Pakistani tax, hiring, reviews and accounts. Built with Laravel and React.',
+		$pos ? gmdate( 'Y-m-d H:i:s', strtotime( $pos->post_date ) + 5 ) : '',
+		'Web apps',
+		[
+			'live_url'  => '',
+			'client'    => 'Rextech',
+			'company'   => '',
+			'role'      => 'Full-Stack Developer',
+			'year'      => 2026,
+			'stack'     => 'Laravel 13, PHP 8.4, React 19, TypeScript, Inertia, Tailwind CSS 4, PostgreSQL, Claude Code',
+			'challenge' => 'Payroll must be right to the rupee from the first month, so December runs in the app and in Excel side by side before the spreadsheets are retired.',
+			'results'   => [],
+		],
+		[
+			'cover_alt'    => 'Mock-up of the HR COD app on a desktop screen, showing the People page',
+			'page_alt'     => 'HR COD: daily attendance from the fingerprint machine',
+			'page_caption' => 'Daily attendance, imported from the office fingerprint machine.',
+			'screens'      => [ 'Performance reviews' ],
+		]
+	);
+}
+
+/**
  * 10: Desk illustration under the contact details on the Contact page (08-12-2026).
  */
 function migration_10(): void {
@@ -781,6 +814,7 @@ add_action(
 			14 => __NAMESPACE__ . '\migration_14',
 			15 => __NAMESPACE__ . '\migration_15',
 			16 => __NAMESPACE__ . '\migration_16',
+			17 => __NAMESPACE__ . '\migration_17',
 		];
 
 		foreach ( $migrations as $number => $migration ) {

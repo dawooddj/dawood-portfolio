@@ -1,0 +1,61 @@
+<!-- wp:heading -->
+<h2 class="wp-block-heading">About the project</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>HR COD is an HR, payroll and finance system I built for Rextech, a software company in Lahore. It replaces the spreadsheets the HR and finance teams kept by hand: staff records, attendance, leave, salaries, client invoices and the company's books. Rextech moves its payroll onto it from January 2027, after December is checked side by side against the old Excel sheets.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What I built</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Staff records with documents, probation and notice periods, and email invites so each person sets their own password.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Attendance imported from the office ZKTeco fingerprint machine, with late rules, shifts and requests to fix a missed check-in.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Leave with team-lead approval first, payroll with Pakistani income-tax slabs, loans and payslips, and final settlements when someone leaves.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Hiring with a public careers page, performance reviews that lead to raises, and company goals with tasks.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Finance: client invoices, bills, expense claims, bank statement matching, double-entry accounts and profit and loss.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>An Excel starting-data file that checks every row and explains problems in plain words before anything is saved.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Roles and permissions, two-factor sign-in and an audit log, built so more than one company can use it.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How I built it</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I vibe-coded HR COD with Claude Code on Laravel 13 and React 19, in TypeScript, with a PostgreSQL database. I designed the screens and the data model first, then directed the AI module by module and tested and checked every change. Automated tests cover the main flows, and the accounts are guarded inside the database itself, which refuses any journal entry that doesn't balance.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The challenge</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Payroll has to be right to the rupee from the first month. That's why the go-live plan runs December in the app and in Excel side by side, and every difference is settled before the spreadsheets are retired.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The screenshots come from a demo copy with made-up names, and screens that show money are left out.</p>
+<!-- /wp:paragraph -->
