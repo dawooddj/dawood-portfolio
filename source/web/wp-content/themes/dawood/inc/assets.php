@@ -57,15 +57,25 @@ function entry_files( string $entry ): array {
 		return [ 'js' => null, 'css' => [] ];
 	}
 
-	$is_css = str_ends_with( $chunk['file'], '.css' );
-	$css    = array_map( static fn( $file ) => 'ui/' . $file, $chunk['css'] ?? [] );
+	// Only plain files in ui/assets/: CSS is inlined with file_get_contents(), so a tampered
+	// manifest must not be able to point at ../wp-config.php or any other file.
+	$safe = static fn( $file, string $ext ): bool => is_string( $file )
+		&& 1 === preg_match( '#^assets/[A-Za-z0-9_.-]+\.' . $ext . '$#', $file )
+		&& ! str_contains( $file, '..' );
+
+	$file   = $chunk['file'] ?? '';
+	$is_css = $safe( $file, 'css' );
+	$css    = array_map(
+		static fn( $f ) => 'ui/' . $f,
+		array_values( array_filter( (array) ( $chunk['css'] ?? [] ), static fn( $f ) => $safe( $f, 'css' ) ) )
+	);
 
 	if ( $is_css ) {
-		array_unshift( $css, 'ui/' . $chunk['file'] );
+		array_unshift( $css, 'ui/' . $file );
 	}
 
 	return [
-		'js'  => $is_css ? null : 'ui/' . $chunk['file'],
+		'js'  => ! $is_css && $safe( $file, 'js' ) ? 'ui/' . $file : null,
 		'css' => $css,
 	];
 }

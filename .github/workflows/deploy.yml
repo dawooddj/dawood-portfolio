@@ -89,6 +89,11 @@ jobs:
             -o -name '*.woff2' -o -name '*.woff' -o -name '*.svg' -o -name '*.png' -o -name '*.jpg' \
             -o -name '*.webp' -o -name '*.avif' -o -name '*.map' -o -path '*/ui/.vite/manifest.json' \) \))
           test -z "$bad" || { echo "::error::Unexpected files in the build: $bad"; exit 1; }
+          # Every path in the manifest must be a plain file in assets/ (the theme also checks this).
+          jq -e '[.[] | .file, (.css // [])[], (.assets // [])[]]
+            | all(type == "string" and test("^assets/[A-Za-z0-9_.-]+$") and (contains("..") | not))' \
+            "$THEME_DIR/ui/.vite/manifest.json" > /dev/null \
+            || { echo "::error::Build manifest points outside ui/assets/"; exit 1; }
 
       - name: Check PHP syntax
         run: |
