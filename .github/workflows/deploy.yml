@@ -81,8 +81,14 @@ jobs:
           name: theme-ui
           path: ${{ env.THEME_DIR }}/ui
 
-      - name: Check the build arrived
-        run: test -f "$THEME_DIR/ui/.vite/manifest.json"
+      - name: Check the build arrived and holds only front-end assets
+        run: |
+          test -f "$THEME_DIR/ui/.vite/manifest.json"
+          # Refuse anything that could run on the server (.php, .htaccess, .user.ini, symlinks).
+          bad=$(find "$THEME_DIR/ui" ! -type d ! \( -type f \( -name '*.js' -o -name '*.css' \
+            -o -name '*.woff2' -o -name '*.woff' -o -name '*.svg' -o -name '*.png' -o -name '*.jpg' \
+            -o -name '*.webp' -o -name '*.avif' -o -name '*.map' -o -path '*/ui/.vite/manifest.json' \) \))
+          test -z "$bad" || { echo "::error::Unexpected files in the build: $bad"; exit 1; }
 
       - name: Check PHP syntax
         run: |
