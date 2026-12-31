@@ -560,6 +560,35 @@ function migration_14(): void {
 }
 
 /**
+ * 15: the Rex Technologies job and the Radstone role through it ended on 30-12-2026.
+ * Both get an end date (no more "Present") and past-tense bullets, as in the seed data.
+ */
+function migration_15(): void {
+	$past = [
+		'Build and maintain custom'   => 'Built and maintained custom',
+		'Oversee ongoing maintenance' => 'Oversaw ongoing maintenance',
+		'Lead and coordinate a team of developers, manage client communication end to end, and develop custom' => 'Led and coordinated a team of developers, managed client communication end to end, and developed custom',
+		'Recover hacked websites, remove malware, and manage hosting' => 'Recovered hacked websites, removed malware, and managed hosting',
+		'Perform site recovery'                => 'Performed site recovery',
+		'Use Git for version control'          => 'Used Git for version control',
+		'Work with the team on front-end UI'   => 'Worked with the team on front-end UI',
+		'Deliver projects for international'   => 'Delivered projects for international',
+	];
+
+	foreach ( [ 'radstone-group-custom-wordpress-developer', 'rex-technologies-team-lead-cms-developer' ] as $slug ) {
+		$role = get_page_by_path( $slug, OBJECT, 'experience' );
+
+		if ( ! $role ) {
+			continue;
+		}
+
+		update_field( 'end_date', '20261230', $role->ID );
+		update_field( 'current', 0, $role->ID );
+		replace_in_post( $role->ID, $past );
+	}
+}
+
+/**
  * 10: Desk illustration under the contact details on the Contact page (08-12-2026).
  */
 function migration_10(): void {
@@ -611,6 +640,7 @@ add_action(
 			12 => __NAMESPACE__ . '\migration_12',
 			13 => __NAMESPACE__ . '\migration_13',
 			14 => __NAMESPACE__ . '\migration_14',
+			15 => __NAMESPACE__ . '\migration_15',
 		];
 
 		foreach ( $migrations as $number => $migration ) {

@@ -19,7 +19,7 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Today I lead a development team at Rex Technologies and work as the dedicated WordPress developer for Radstone Group and its portfolio companies. Most of my days go into custom themes, Gutenberg blocks with ACF, and keeping live sites fast and secure.</p>
+<p>Until December 2026 I led a development team at Rex Technologies and was the dedicated WordPress developer for Radstone Group and its portfolio companies. Now I work freelance: custom themes, Gutenberg blocks with ACF, and keeping live sites fast and secure.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

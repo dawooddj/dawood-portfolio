@@ -63,11 +63,11 @@ $ill = esc_url( get_theme_file_uri( 'assets/illustrations' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"role"} -->
-<p class="role">Team Lead &amp; CMS Developer at Rex Technologies</p>
+<p class="role">Freelance WordPress &amp; Front-End Developer</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Also the Custom WordPress Developer for Radstone Group and its portfolio companies, working remotely.</p>
+<p>Taking on custom WordPress, Elementor and Shopify projects for clients worldwide, working remotely.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

@@ -4,7 +4,7 @@
  *
  * Yoast free outputs a Person node with a name, image and sameAs links. These filters
  * add the facts Google uses to tell this Dawood Mehmood apart from others: job title,
- * employer, education, location and skills. They must match the CV and About page.
+ * education, location and skills (no employer: freelance since 31-12-2026). They must match the CV and About page.
  * The About page is marked up as a ProfilePage about that Person.
  *
  * @package Dawood
@@ -17,13 +17,6 @@ add_filter(
 	static function ( array $data ): array {
 		$data['jobTitle']      = 'Web Developer (WordPress & Front-End)';
 		$data['alternateName'] = [ 'dawooddev', 'Dawood Mehmood Web Developer' ];
-		$data['worksFor']      = [
-			[
-				'@type' => 'Organization',
-				'name'  => 'Rex Technologies',
-				'url'   => 'https://www.rextech.pk/',
-			],
-		];
 		$data['alumniOf']      = [
 			'@type' => 'CollegeOrUniversity',
 			'name'  => 'Khwaja Fareed University of Engineering and Information Technology',
