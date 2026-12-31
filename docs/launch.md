@@ -76,6 +76,11 @@ Every push to `main` that changes the theme, `mu-plugins/dawood-data` or the MU 
 
 It can also be started by hand: GitHub → Actions → "Deploy to dawoodmehmood.site" → Run workflow.
 
+**If it fails with `Live site before deploy: 000` or `ssh: ... Network is unreachable`:** Hostinger
+didn't answer that GitHub runner's IP at all (seen in runs #3 to #5 on 31-12-2026; the site was fine
+from elsewhere). Nothing was uploaded. Open the run → Re-run jobs → Re-run failed jobs; a new
+runner gets a different IP. The re-run of #5 passed first time.
+
 **Rollback:** GitHub → Actions → "Roll back dawoodmehmood.site" → Run workflow. It puts back the
 code the last deploy replaced. Migrations already applied to the database are not undone.
 
