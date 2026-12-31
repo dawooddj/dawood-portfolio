@@ -1,0 +1,142 @@
+# Deploys the theme and the dawood-data mu-plugin to https://dawoodmehmood.site
+# on every push to main that touches them. Database content is not deployed:
+# content changes go through numbered migrations in inc/migrations.php.
+# Setup and rollback: docs/launch.md, "Auto-deploy from GitHub".
+name: Deploy to dawoodmehmood.site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source/web/wp-content/themes/dawood/**'
+      - 'source/web/wp-content/mu-plugins/dawood-data/**'
+      - 'source/web/wp-content/mu-plugins/00-dawood-loader.php'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer push waits for the running one.
+concurrency:
+  group: deploy-dawoodmehmood-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://dawoodmehmood.site
+  SSH_HOST: srv870.hstgr.io
+  SSH_PORT: '65002'
+  SSH_USER: u193833587
+  WP_ROOT: /home/u193833587/domains/dawoodmehmood.site/public_html
+  BACKUP_DIR: /home/u193833587/deploy-backups/dawoodmehmood.site
+  THEME_DIR: source/web/wp-content/themes/dawood
+  # Hostinger's bot protection answers 403 to unknown clients.
+  UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.THEME_DIR }}/package-lock.json
+
+      - name: Install, lint and build the theme
+        working-directory: ${{ env.THEME_DIR }}
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          test -f ui/.vite/manifest.json
+
+      - name: Check PHP syntax
+        run: |
+          find "$THEME_DIR" source/web/wp-content/mu-plugins/dawood-data \
+            source/web/wp-content/mu-plugins/00-dawood-loader.php \
+            -name '*.php' -not -path '*/node_modules/*' -print0 \
+            | xargs -0 -n1 php -l > /dev/null
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          test -n "$SSH_KEY" || { echo "Secret HOSTINGER_SSH_KEY is missing"; exit 1; }
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Pinned host key of srv870.hstgr.io (checked 31-12-2026), so a spoofed server is refused.
+          echo '[srv870.hstgr.io]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICdWSqGl7QJwuXz5ll3kQ3OhQMUnW9+Rhh7XLJpmy2HH' > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host live
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Check the live site works before uploading
+        run: |
+          code=$(curl -s -o /dev/null -A "$UA" -w '%{http_code}' "$SITE_URL/?cb=$RANDOM")
+          echo "Live site before deploy: $code"
+          test "$code" = 200 || { echo "Live site is already broken; not deploying over it."; exit 1; }
+          ssh live "test -f $WP_ROOT/wp-config.php && test -d $WP_ROOT/wp-content/themes/dawood"
+
+      - name: Back up the current live code (outside public_html)
+        run: |
+          ssh live "set -e
+            mkdir -p $BACKUP_DIR
+            rm -rf $BACKUP_DIR/previous
+            mkdir -p $BACKUP_DIR/previous
+            cp -a $WP_ROOT/wp-content/themes/dawood $BACKUP_DIR/previous/dawood
+            cp -a $WP_ROOT/wp-content/mu-plugins/dawood-data $BACKUP_DIR/previous/dawood-data
+            cp -a $WP_ROOT/wp-content/mu-plugins/00-dawood-loader.php $BACKUP_DIR/previous/
+            echo '${{ github.sha }}' > $BACKUP_DIR/previous/replaced-by.txt"
+
+      - name: Upload theme and mu-plugin
+        run: |
+          # --delete keeps the server in step with Git (old hashed assets, removed files).
+          # Excluded paths are never deleted on the server.
+          rsync -az --delete \
+            --exclude node_modules --exclude ui-dev --exclude ui/hot --exclude debug.log \
+            "$THEME_DIR/" "live:$WP_ROOT/wp-content/themes/dawood/"
+          rsync -az --delete \
+            source/web/wp-content/mu-plugins/dawood-data/ "live:$WP_ROOT/wp-content/mu-plugins/dawood-data/"
+          # Single file only: secure-custom-fields/ in mu-plugins is left alone.
+          rsync -az source/web/wp-content/mu-plugins/00-dawood-loader.php "live:$WP_ROOT/wp-content/mu-plugins/"
+
+      - name: Run migrations and clear caches
+        run: |
+          # Loading WordPress fires init, which runs any new numbered migration.
+          ssh live "cd $WP_ROOT && echo \"Migration now: \$(wp option get dawood_migration)\"
+            wp cache flush || true
+            wp litespeed-purge all 2>/dev/null || true"
+
+      - name: Check the live site after deploy
+        run: |
+          sleep 5
+          fail=0
+          for p in / /about/ /work/ /contact/ /blog/ /sitemap_index.xml /robots.txt; do
+            code=$(curl -s -o /dev/null -A "$UA" -w '%{http_code}' "$SITE_URL$p?cb=$RANDOM")
+            echo "$code  $p"
+            [ "$code" = 200 ] || fail=1
+          done
+          code=$(curl -s -o /dev/null -A "$UA" -w '%{http_code}' "$SITE_URL/no-such-page-$RANDOM/")
+          echo "$code  /no-such-page/ (expect 404)"
+          [ "$code" = 404 ] || fail=1
+          html=$(curl -s -A "$UA" "$SITE_URL/?cb=$RANDOM")
+          if echo "$html" | grep -qE 'dawood\.test|localhost:5173'; then echo "Local URL leaked into the page"; fail=1; fi
+          if [ "$fail" = 1 ]; then
+            echo "::error::Live checks failed. Roll back with the 'Roll back dawoodmehmood.site' workflow."
+            exit 1
+          fi
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

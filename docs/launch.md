@@ -58,7 +58,44 @@ the WordPress Site Address, so the move from `http://dawood.test` is a normal Wo
   migration 3 renamed the form's "React / Next.js project" option. Migration 4 added the
   Site rescue page and the contact form's lead fields.
 
+### Auto-deploy from GitHub (set up 31-12-2026)
+
+Every push to `main` that changes the theme, `mu-plugins/dawood-data` or the MU loader runs
+`.github/workflows/deploy.yml` on GitHub Actions:
+
+1. `npm ci`, `npm run lint`, `npm run build` and `php -l` on every PHP file. Any failure stops the
+   deploy before the server is touched.
+2. Checks the live home page returns 200, so a site that's already broken isn't blamed on the deploy.
+3. Copies the current live theme and mu-plugin to `~/deploy-backups/dawoodmehmood.site/previous/`
+   (outside `public_html`).
+4. `rsync --delete` of the theme (without `node_modules`, `ui-dev`, `ui/hot`) and of `dawood-data`.
+   `secure-custom-fields/`, uploads, plugins and `wp-config.php` are never touched.
+5. Runs `wp option get dawood_migration` over SSH. Loading WordPress fires `init`, which applies
+   any new numbered migration even when pages are cached. Then it flushes the caches.
+6. Checks the main pages return 200 and a made-up URL returns 404.
+
+It can also be started by hand: GitHub → Actions → "Deploy to dawoodmehmood.site" → Run workflow.
+
+**Rollback:** GitHub → Actions → "Roll back dawoodmehmood.site" → Run workflow. It puts back the
+code the last deploy replaced. Migrations already applied to the database are not undone.
+
+**Access:**
+
+- The repo secret `HOSTINGER_SSH_KEY` holds the private half of a key used only by GitHub
+  ("github-actions-deploy dawoodmehmood.site").
+- Its public half is an SSH login key on the Hostinger account, named `github-actions-deploy`.
+  The key reaches the **whole hosting account**, client sites included, because Hostinger can't
+  limit a key to one folder. To cut it off, delete that key in hPanel → Advanced → SSH Access
+  and remove the secret.
+- Server: `srv870.hstgr.io`, port 65002, user `u193833587`. The workflow pins the server's host
+  key; if Hostinger ever moves the account, update the line in both workflow files.
+
+Content made in WP Admin on the live site is not touched. Content made locally still needs a
+migration (see above) or a full site import (section 1).
+
 ### Code-only redeploy through the File Manager (used 07-12-2026 and 08-12-2026)
+
+Use this only if GitHub Actions is down.
 
 1. `npm run packages:build`, then zip the *contents* of `wp-content/themes/dawood` (without
    `node_modules`, `ui-dev`, `ui/hot`) and of `wp-content/mu-plugins/dawood-data`.

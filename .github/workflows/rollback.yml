@@ -1,0 +1,70 @@
+# Manual rollback: puts back the theme and mu-plugin that the last deploy replaced.
+# Run it from GitHub: Actions -> "Roll back dawoodmehmood.site" -> Run workflow.
+# Migrations already applied to the database are not undone.
+name: Roll back dawoodmehmood.site
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dawoodmehmood-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://dawoodmehmood.site
+  WP_ROOT: /home/u193833587/domains/dawoodmehmood.site/public_html
+  BACKUP_DIR: /home/u193833587/deploy-backups/dawoodmehmood.site
+  UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          test -n "$SSH_KEY" || { echo "Secret HOSTINGER_SSH_KEY is missing"; exit 1; }
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo '[srv870.hstgr.io]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICdWSqGl7QJwuXz5ll3kQ3OhQMUnW9+Rhh7XLJpmy2HH' > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host live
+            HostName srv870.hstgr.io
+            Port 65002
+            User u193833587
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Restore the previous code
+        run: |
+          ssh live "set -e
+            P=$BACKUP_DIR/previous
+            test -d \$P/dawood && test -d \$P/dawood-data || { echo 'No backup to restore'; exit 1; }
+            echo \"Undoing deploy of \$(cat \$P/replaced-by.txt 2>/dev/null)\"
+            rm -rf $WP_ROOT/wp-content/themes/dawood.rollback-tmp
+            cp -a \$P/dawood $WP_ROOT/wp-content/themes/dawood.rollback-tmp
+            rm -rf $WP_ROOT/wp-content/themes/dawood
+            mv $WP_ROOT/wp-content/themes/dawood.rollback-tmp $WP_ROOT/wp-content/themes/dawood
+            rm -rf $WP_ROOT/wp-content/mu-plugins/dawood-data
+            cp -a \$P/dawood-data $WP_ROOT/wp-content/mu-plugins/dawood-data
+            cp -a \$P/00-dawood-loader.php $WP_ROOT/wp-content/mu-plugins/
+            cd $WP_ROOT && (wp cache flush || true) && (wp litespeed-purge all 2>/dev/null || true)"
+
+      - name: Check the live site
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -A "$UA" -w '%{http_code}' "$SITE_URL/?cb=$RANDOM")
+          echo "Home after rollback: $code"
+          test "$code" = 200
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
