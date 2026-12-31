@@ -1,0 +1,9 @@
+Free placeholder photos from Unsplash (Unsplash licence). Replace with your own.
+hero.webp  1920x1280  https://unsplash.com/photos/1778828494354-9b717d36dc99
+lift-1.webp  1200x800  https://unsplash.com/photos/1605296867304-46d5465a13f1
+lift-2.webp  1200x1799  https://unsplash.com/photos/1722925541142-5db2668ca492
+dumbbell.webp  1200x800  https://unsplash.com/photos/1641337221253-fdc7237f6b61
+floor.webp  1400x2099  https://unsplash.com/photos/1722925541321-f52d45b29c17
+carry.webp  1200x1800  https://unsplash.com/photos/1605490855119-94921710a47f
+class.webp  1200x1799  https://unsplash.com/photos/1674834727149-00812f907676
+machines.webp  1400x2102  https://unsplash.com/photos/1637430308606-86576d8fef3c

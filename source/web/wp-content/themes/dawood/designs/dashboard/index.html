@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallywing: cash-flow dashboard for small studios · Concept design by Dawood Mehmood</title>
+<meta name="description" content="Concept web app dashboard in a glassmorphism style, with a collapsible sidebar, cards, charts and loading animations, designed and built by Dawood Mehmood.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#f7e4dc">
+<link rel="preload" href="/wp-content/themes/dawood/assets/fonts/instrument-sans-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}/style.css?v={{v}}">
+<script>document.documentElement.classList.add('js');</script>
+<script src="{{base}}/script.js?v={{v}}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="concept-bar">
+	<span><strong>Concept design</strong> by Dawood Mehmood. Tallywing is a made-up business.</span>
+	<a href="/designs/">&larr; All designs</a>
+</div>
+
+<div class="backdrop" aria-hidden="true">
+	<span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span><span class="orb orb-4"></span><span class="orb orb-5"></span>
+</div>
+
+<div class="app" data-app>
+	<aside class="sidebar glass" id="sidebar" aria-label="Sidebar" data-sidebar>
+		<div class="side-top">
+			<a class="logo" href="#main" aria-label="Tallywing overview">
+				<svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5b"/><stop offset=".55" stop-color="#e2507f"/><stop offset="1" stop-color="#7a63f0"/></linearGradient></defs><rect width="36" height="36" rx="11" fill="url(#lg)"/><path d="M9 21c4-1 6-6 9-6s4 4 9 3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M11 13l5 2-5 2" fill="#fff" opacity=".85"/></svg>
+				<span class="label">Tallywing</span>
+			</a>
+			<button class="icon-btn collapse-btn" type="button" aria-expanded="true" aria-controls="sidebar" data-collapse>
+				<span class="sr-only">Collapse sidebar</span>
+				<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 4.5v15M15.5 10l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			</button>
+			<button class="icon-btn close-btn" type="button" data-drawer-close>
+				<span class="sr-only">Close menu</span>
+				<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+			</button>
+		</div>
+
+		<nav class="side-nav" aria-label="Main">
+			<p class="nav-title">Workspace</p>
+			<ul>
+				<li><a href="#main" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="8" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="14.5" width="7" height="6" rx="2"/></svg><span class="label">Overview</span></a></li>
+				<li><a href="#transactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span class="label">Transactions</span></a></li>
+				<li><a href="#transactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9.5 11h6M9.5 15h6M9.5 7h3"/></svg><span class="label">Invoices</span><b class="count">3</b></a></li>
+				<li><a href="#spending"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg><span class="label">Cards</span></a></li>
+				<li><a href="#goal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span class="label">Budgets</span></a></li>
+				<li><a href="#cashflow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="label">Reports</span></a></li>
+			</ul>
+			<p class="nav-title">Studio</p>
+			<ul>
+				<li><a href="#tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c1.9.8 3.2 2.9 3.5 5.6"/></svg><span class="label">Team</span></a></li>
+				<li><a href="#main"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3"/></svg><span class="label">Settings</span></a></li>
+			</ul>
+		</nav>
+
+		<div class="side-promo">
+			<p class="promo-tag">Pro trial</p>
+			<p><b>9 days left</b> on your trial. Keep forecasts and multi-currency.</p>
+			<div class="promo-meter" aria-hidden="true"><span></span></div>
+			<a class="btn btn-dark btn-block" href="#main">Upgrade plan</a>
+		</div>
+
+		<p class="side-concept"><span class="label"><strong>Concept design</strong> by <a href="/">Dawood Mehmood</a>. <a href="/designs/">All designs</a></span></p>
+	</aside>
+
+	<div class="scrim" data-scrim hidden></div>
+
+	<div class="main-col">
+		<header class="topbar glass">
+			<button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" data-drawer-toggle>
+				<span class="sr-only">Open menu</span>
+				<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+			</button>
+
+			<form class="search" role="search" data-search>
+				<label class="sr-only" for="q">Search</label>
+				<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+				<input id="q" type="search" placeholder="Search anything" autocomplete="off">
+				<kbd aria-hidden="true">/</kbd>
+			</form>
+
+			<div class="top-actions">
+				<div class="pop-wrap">
+					<button class="icon-btn bell" type="button" aria-expanded="false" aria-controls="notes" data-pop-toggle>
+						<span class="sr-only">Notifications, <span data-unread-label>3 unread</span></span>
+						<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+						<b class="dot-badge" data-badge aria-hidden="true">3</b>
+					</button>
+					<div class="popover glass" id="notes" data-popover hidden>
+						<div class="pop-head"><h2>Notifications</h2><button type="button" class="link-btn" data-mark-read>Mark all read</button></div>
+						<ul class="notes">
+							<li class="unread"><span class="n-icon n-coral" aria-hidden="true">B</span><p><b>Bluegill Outdoor</b> viewed invoice #1048<small>12 minutes ago</small></p></li>
+							<li class="unread"><span class="n-icon n-violet" aria-hidden="true">%</span><p>Your <b>Q4 tax estimate</b> is ready to review<small>2 hours ago</small></p></li>
+							<li class="unread"><span class="n-icon n-amber" aria-hidden="true">R</span><p>Studio rent of <b>$4,800</b> is scheduled for 1 Jan<small>Yesterday</small></p></li>
+						</ul>
+					</div>
+				</div>
+				<a class="profile" href="#tasks">
+					<img src="{{base}}/../shared/img/person-2.webp" width="40" height="40" alt="" decoding="async">
+					<span><b>Leah Ortiz</b><small>Juniper &amp; Moss</small></span>
+				</a>
+			</div>
+		</header>
+
+		<main id="main">
+			<div class="page-head">
+				<div>
+					<p class="crumb">Juniper &amp; Moss Studio &middot; Thursday, 31 December</p>
+					<h1>Overview</h1>
+				</div>
+				<div class="head-actions">
+					<div class="seg glass" role="group" aria-label="Period">
+						<button type="button" aria-pressed="false">30 days</button>
+						<button type="button" aria-pressed="false">Quarter</button>
+						<button type="button" aria-pressed="true">Year</button>
+					</div>
+					<a class="btn btn-glass" href="#transactions">
+						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						Export
+					</a>
+					<a class="btn btn-dark" href="#transactions">
+						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+						New invoice
+					</a>
+				</div>
+			</div>
+
+			<section class="kpis" aria-label="Key figures">
+				<article class="card kpi glass" data-card>
+					<div class="kpi-top"><span class="kpi-icon ic-coral" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 10h18M7 6l8-3 2 3"/></svg></span><h2>Cash balance</h2></div>
+					<p class="kpi-value" data-count="184250.40" data-prefix="$" data-decimals="2">$184,250.40</p>
+					<p class="kpi-foot"><span class="delta up">+8.2%</span> vs last month</p>
+					<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L12 22 L24 23 L36 18 L48 19 L60 14 L72 15 L84 9 L100 5"/></svg>
+				</article>
+				<article class="card kpi glass" data-card>
+					<div class="kpi-top"><span class="kpi-icon ic-magenta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8M15 8h5v5"/></svg></span><h2>Revenue, December</h2></div>
+					<p class="kpi-value" data-count="68400" data-prefix="$">$68,400</p>
+					<p class="kpi-foot"><span class="delta up">+5.6%</span> vs November</p>
+					<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 L12 20 L24 24 L36 16 L48 17 L60 12 L72 14 L84 8 L100 6"/></svg>
+				</article>
+				<article class="card kpi glass" data-card>
+					<div class="kpi-top"><span class="kpi-icon ic-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7l5 5 4-4 7 8M15 16h5v-5"/></svg></span><h2>Expenses, December</h2></div>
+					<p class="kpi-value" data-count="43200" data-prefix="$">$43,200</p>
+					<p class="kpi-foot"><span class="delta flat">+4.6%</span> vs November</p>
+					<svg class="spark spark-violet" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 L12 16 L24 20 L36 15 L48 17 L60 13 L72 16 L84 12 L100 11"/></svg>
+				</article>
+				<article class="card kpi glass" data-card>
+					<div class="kpi-top"><span class="kpi-icon ic-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9.5 11h6M9.5 15h4"/></svg></span><h2>Unpaid invoices</h2></div>
+					<p class="kpi-value" data-count="21340" data-prefix="$">$21,340</p>
+					<p class="kpi-foot"><span class="delta up">&minus;12.1%</span> 7 open, 1 overdue</p>
+					<svg class="spark spark-amber" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 L12 10 L24 9 L36 14 L48 12 L60 17 L72 16 L84 21 L100 23"/></svg>
+				</article>
+			</section>
+
+			<div class="board">
+				<section class="card glass card-cash" id="cashflow" aria-labelledby="cash-title" data-card>
+					<div class="card-head">
+						<div>
+							<h2 id="cash-title">Cash flow</h2>
+							<p class="card-sub">Revenue and expenses, January to December</p>
+						</div>
+						<div class="legend" role="group" aria-label="Show series">
+							<button type="button" class="lg-rev" aria-pressed="true" data-series-toggle="rev"><i aria-hidden="true"></i>Revenue</button>
+							<button type="button" class="lg-exp" aria-pressed="true" data-series-toggle="exp"><i aria-hidden="true"></i>Expenses</button>
+						</div>
+					</div>
+					<div class="cash-sum">
+						<p><small>Net this year</small><b data-count="199800" data-prefix="$">$199,800</b><span class="delta up">+21.4%</span></p>
+						<p><small>Best month</small><b>December</b></p>
+						<p><small>Avg. margin</small><b data-count="31.6" data-suffix="%" data-decimals="1">31.6%</b></p>
+					</div>
+					<div class="line-chart" tabindex="0" role="img" aria-label="Line chart: revenue grew from $38,200 in January to $68,400 in December, while expenses rose from $29,400 to $43,200. Use the left and right arrow keys to read each month." data-line-chart
+						data-months="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec"
+						data-rev="38.2,42.6,40.1,47.3,51.8,49.2,55.4,58.9,54.7,61.3,64.8,68.4"
+						data-exp="29.4,31.2,30.6,33.8,35.1,34.2,36.9,39.4,37.2,40.6,41.3,43.2"
+						data-max="80">
+						<div class="y-axis" aria-hidden="true"><span>$80k</span><span>$60k</span><span>$40k</span><span>$20k</span><span>$0</span></div>
+						<div class="plot">
+							<div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+							<svg class="lines" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+								<defs>
+									<linearGradient id="g-rev-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef6a4c" stop-opacity=".42"/><stop offset="1" stop-color="#ef6a4c" stop-opacity="0"/></linearGradient>
+									<linearGradient id="g-exp-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d5ce6" stop-opacity=".3"/><stop offset="1" stop-color="#6d5ce6" stop-opacity="0"/></linearGradient>
+									<linearGradient id="g-rev-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f58a4b"/><stop offset=".6" stop-color="#e8553a"/><stop offset="1" stop-color="#d23f7e"/></linearGradient>
+								</defs>
+								<g class="s-exp">
+									<path d="M0.0 189.8 C15.2 188.6 60.6 183.8 90.9 183.0 C121.2 182.2 151.5 186.9 181.8 185.2 C212.1 183.6 242.4 176.1 272.7 173.2 C303.0 170.4 333.3 168.6 363.6 168.4 C393.9 168.1 424.2 172.9 454.5 171.8 C484.8 170.6 515.2 164.9 545.5 161.6 C575.8 158.4 606.1 152.4 636.4 152.2 C666.7 152.1 697.0 161.2 727.3 160.5 C757.6 159.8 787.9 150.3 818.2 147.7 C848.5 145.2 878.8 146.8 909.1 145.1 C939.4 143.5 984.8 139.2 1000.0 138.0 L1000 300 L0 300Z" fill="url(#g-exp-fill)"/>
+									<path d="M0.0 189.8 C15.2 188.6 60.6 183.8 90.9 183.0 C121.2 182.2 151.5 186.9 181.8 185.2 C212.1 183.6 242.4 176.1 272.7 173.2 C303.0 170.4 333.3 168.6 363.6 168.4 C393.9 168.1 424.2 172.9 454.5 171.8 C484.8 170.6 515.2 164.9 545.5 161.6 C575.8 158.4 606.1 152.4 636.4 152.2 C666.7 152.1 697.0 161.2 727.3 160.5 C757.6 159.8 787.9 150.3 818.2 147.7 C848.5 145.2 878.8 146.8 909.1 145.1 C939.4 143.5 984.8 139.2 1000.0 138.0" fill="none" stroke="#6d5ce6" stroke-width="2.5" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/>
+								</g>
+								<g class="s-rev">
+									<path d="M0.0 156.8 C15.2 154.0 60.6 141.4 90.9 140.2 C121.2 139.1 151.5 152.6 181.8 149.6 C212.1 146.7 242.4 129.9 272.7 122.6 C303.0 115.3 333.3 106.9 363.6 105.8 C393.9 104.6 424.2 117.8 454.5 115.5 C484.8 113.2 515.2 98.3 545.5 92.2 C575.8 86.2 606.1 78.7 636.4 79.1 C666.7 79.6 697.0 96.4 727.3 94.9 C757.6 93.4 787.9 76.4 818.2 70.1 C848.5 63.8 878.8 61.4 909.1 57.0 C939.4 52.6 984.8 45.8 1000.0 43.5 L1000 300 L0 300Z" fill="url(#g-rev-fill)"/>
+									<path d="M0.0 156.8 C15.2 154.0 60.6 141.4 90.9 140.2 C121.2 139.1 151.5 152.6 181.8 149.6 C212.1 146.7 242.4 129.9 272.7 122.6 C303.0 115.3 333.3 106.9 363.6 105.8 C393.9 104.6 424.2 117.8 454.5 115.5 C484.8 113.2 515.2 98.3 545.5 92.2 C575.8 86.2 606.1 78.7 636.4 79.1 C666.7 79.6 697.0 96.4 727.3 94.9 C757.6 93.4 787.9 76.4 818.2 70.1 C848.5 63.8 878.8 61.4 909.1 57.0 C939.4 52.6 984.8 45.8 1000.0 43.5" fill="none" stroke="url(#g-rev-line)" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+								</g>
+							</svg>
+							<div class="guide" aria-hidden="true" data-guide><i class="pt pt-rev"></i><i class="pt pt-exp"></i></div>
+							<div class="tip flip" aria-hidden="true" data-tip><b data-tip-month>Dec</b><span class="t-rev">Revenue <em data-tip-rev>$68.4k</em></span><span class="t-exp">Expenses <em data-tip-exp>$43.2k</em></span><span class="t-net">Net <em data-tip-net>$25.2k</em></span></div>
+						</div>
+						<div class="x-axis" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+					</div>
+				</section>
+
+				<section class="card glass card-donut" id="spending" aria-labelledby="spend-title" data-card>
+					<div class="card-head">
+						<div>
+							<h2 id="spend-title">Spending by category</h2>
+							<p class="card-sub">December, all accounts</p>
+						</div>
+					</div>
+					<div class="donut-wrap">
+						<div class="donut" data-donut>
+							<svg viewBox="0 0 120 120" role="img" aria-label="Donut chart of December spending: payroll 46%, rent 18%, contractors 15%, software 14%, other 7%.">
+								<circle class="track" cx="60" cy="60" r="46" pathLength="100"/>
+								<circle class="seg-arc" cx="60" cy="60" r="46" pathLength="100" style="--p:46;--o:0;--c:#ef6a4c" data-seg="0"/>
+								<circle class="seg-arc" cx="60" cy="60" r="46" pathLength="100" style="--p:18;--o:46;--c:#d8467f" data-seg="1"/>
+								<circle class="seg-arc" cx="60" cy="60" r="46" pathLength="100" style="--p:15;--o:64;--c:#6d5ce6" data-seg="2"/>
+								<circle class="seg-arc" cx="60" cy="60" r="46" pathLength="100" style="--p:14;--o:79;--c:#f2a33a" data-seg="3"/>
+								<circle class="seg-arc" cx="60" cy="60" r="46" pathLength="100" style="--p:7;--o:93;--c:#2f9e8f" data-seg="4"/>
+							</svg>
+							<p class="donut-center" aria-hidden="true"><small data-donut-label>Total spent</small><b data-donut-value>$43.2k</b></p>
+						</div>
+						<ul class="donut-legend">
+							<li data-seg-key="0" style="--c:#ef6a4c"><i></i><span>Payroll</span><b>$19,870</b></li>
+							<li data-seg-key="1" style="--c:#d8467f"><i></i><span>Rent &amp; office</span><b>$7,780</b></li>
+							<li data-seg-key="2" style="--c:#6d5ce6"><i></i><span>Contractors</span><b>$6,480</b></li>
+							<li data-seg-key="3" style="--c:#f2a33a"><i></i><span>Software</span><b>$6,050</b></li>
+							<li data-seg-key="4" style="--c:#2f9e8f"><i></i><span>Other</span><b>$3,020</b></li>
+						</ul>
+					</div>
+				</section>
+
+				<section class="card glass card-bars" aria-labelledby="bars-title" data-card>
+					<div class="card-head">
+						<div>
+							<h2 id="bars-title">Invoices paid</h2>
+							<p class="card-sub">Last 8 weeks</p>
+						</div>
+						<p class="big-num"><b data-count="133.6" data-prefix="$" data-suffix="k" data-decimals="1">$133.6k</b><span class="delta up">+18%</span></p>
+					</div>
+					<ul class="bars">
+						<li style="--h:49.6%"><span class="bar" tabindex="0" role="img" aria-label="Week 1: $12,400 paid"><span class="bar-tip">$12.4k</span></span><small>W1</small></li>
+						<li style="--h:60.4%"><span class="bar" tabindex="0" role="img" aria-label="Week 2: $15,100 paid"><span class="bar-tip">$15.1k</span></span><small>W2</small></li>
+						<li style="--h:55.2%"><span class="bar" tabindex="0" role="img" aria-label="Week 3: $13,800 paid"><span class="bar-tip">$13.8k</span></span><small>W3</small></li>
+						<li style="--h:68.8%"><span class="bar" tabindex="0" role="img" aria-label="Week 4: $17,200 paid"><span class="bar-tip">$17.2k</span></span><small>W4</small></li>
+						<li style="--h:64%"><span class="bar" tabindex="0" role="img" aria-label="Week 5: $16,000 paid"><span class="bar-tip">$16.0k</span></span><small>W5</small></li>
+						<li style="--h:77.6%"><span class="bar" tabindex="0" role="img" aria-label="Week 6: $19,400 paid"><span class="bar-tip">$19.4k</span></span><small>W6</small></li>
+						<li style="--h:72.4%"><span class="bar" tabindex="0" role="img" aria-label="Week 7: $18,100 paid"><span class="bar-tip">$18.1k</span></span><small>W7</small></li>
+						<li style="--h:86.4%" class="is-now"><span class="bar" tabindex="0" role="img" aria-label="Week 8, this week: $21,600 paid"><span class="bar-tip">$21.6k</span></span><small>W8</small></li>
+					</ul>
+				</section>
+
+				<section class="card glass card-goal" id="goal" aria-labelledby="goal-title" data-card>
+					<div class="card-head">
+						<div>
+							<h2 id="goal-title">Tax reserve</h2>
+							<p class="card-sub">Due 15 April</p>
+						</div>
+					</div>
+					<div class="ring" style="--p:72">
+						<svg viewBox="0 0 120 120" aria-hidden="true">
+							<defs><linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f58a4b"/><stop offset="1" stop-color="#d23f7e"/></linearGradient></defs>
+							<circle class="ring-track" cx="60" cy="60" r="50" pathLength="100"/>
+							<circle class="ring-bar" cx="60" cy="60" r="50" pathLength="100"/>
+						</svg>
+						<p><b data-count="72" data-suffix="%">72%</b><small>saved</small></p>
+					</div>
+					<p class="goal-text"><b>$36,000</b> of $50,000</p>
+					<p class="goal-hint">Set aside <b>$4,700</b> a month to finish on time.</p>
+				</section>
+
+				<section class="card glass card-tasks" id="tasks" aria-labelledby="tasks-title" data-card>
+					<div class="card-head">
+						<div>
+							<h2 id="tasks-title">Year-end checklist</h2>
+							<p class="card-sub"><span data-done-count>2</span> of 5 done</p>
+						</div>
+						<span class="stack" aria-label="Team: Leah, Omar, Priya and Sam">
+							<img src="{{base}}/../shared/img/person-2.webp" width="32" height="32" alt="" loading="lazy" decoding="async">
+							<img src="{{base}}/../shared/img/person-1.webp" width="32" height="32" alt="" loading="lazy" decoding="async">
+							<img src="{{base}}/../shared/img/person-6.webp" width="32" height="32" alt="" loading="lazy" decoding="async">
+							<img src="{{base}}/../shared/img/person-3.webp" width="32" height="32" alt="" loading="lazy" decoding="async">
+						</span>
+					</div>
+					<div class="task-meter" aria-hidden="true"><span data-task-meter style="--p:40%"></span></div>
+					<ul class="tasks" data-tasks>
+						<li><label><input type="checkbox" checked><span class="box" aria-hidden="true"></span><span class="t-text">Reconcile December card statements</span></label><img src="{{base}}/../shared/img/person-1.webp" width="28" height="28" alt="Omar" loading="lazy" decoding="async"></li>
+						<li><label><input type="checkbox" checked><span class="box" aria-hidden="true"></span><span class="t-text">Send Q4 invoices to all clients</span></label><img src="{{base}}/../shared/img/person-2.webp" width="28" height="28" alt="Leah" loading="lazy" decoding="async"></li>
+						<li><label><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="t-text">Chase the overdue Fieldnote invoice</span></label><img src="{{base}}/../shared/img/person-6.webp" width="28" height="28" alt="Priya" loading="lazy" decoding="async"><em class="due due-hot">Today</em></li>
+						<li><label><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="t-text">Review contractor 1099 forms</span></label><img src="{{base}}/../shared/img/person-3.webp" width="28" height="28" alt="Sam" loading="lazy" decoding="async"><em class="due">8 Jan</em></li>
+						<li><label><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="t-text">Set the 2027 software budget</span></label><img src="{{base}}/../shared/img/person-2.webp" width="28" height="28" alt="Leah" loading="lazy" decoding="async"><em class="due">15 Jan</em></li>
+					</ul>
+				</section>
+
+				<section class="card glass card-table" id="transactions" aria-labelledby="tx-title" data-card>
+					<div class="card-head">
+						<div>
+							<h2 id="tx-title">Recent transactions</h2>
+							<p class="card-sub">All accounts, last 7 days</p>
+						</div>
+						<a class="btn btn-glass btn-sm" href="#transactions">View all</a>
+					</div>
+					<div class="table-scroll" tabindex="0" role="region" aria-labelledby="tx-title">
+						<table class="tx">
+							<thead>
+								<tr><th scope="col">Name</th><th scope="col">Category</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col" class="num">Amount</th></tr>
+							</thead>
+							<tbody>
+								<tr><td><span class="who"><i style="--c:#2f9e8f">BO</i><span><b>Bluegill Outdoor</b><small>Invoice #1048</small></span></span></td><td><span class="cat">Client income</span></td><td>30 Dec</td><td><span class="status st-pending">Pending</span></td><td class="num pos">+$12,750.00</td></tr>
+								<tr><td><span class="who"><i style="--c:#ef6a4c">FC</i><span><b>Fieldnote Coffee Co.</b><small>Invoice #1041</small></span></span></td><td><span class="cat">Client income</span></td><td>30 Dec</td><td><span class="status st-done">Completed</span></td><td class="num pos">+$8,400.00</td></tr>
+								<tr><td><span class="who"><i style="--c:#6d5ce6">PP</i><span><b>Pixel &amp; Pine</b><small>Illustration, Dec</small></span></span></td><td><span class="cat">Contractors</span></td><td>29 Dec</td><td><span class="status st-done">Completed</span></td><td class="num">&minus;$2,150.00</td></tr>
+								<tr><td><span class="who"><i style="--c:#d8467f">HS</i><span><b>Harbor Street Lofts</b><small>Studio rent, Jan</small></span></span></td><td><span class="cat">Rent &amp; office</span></td><td>28 Dec</td><td><span class="status st-pending">Scheduled</span></td><td class="num">&minus;$4,800.00</td></tr>
+								<tr><td><span class="who"><i style="--c:#f2a33a">CH</i><span><b>Cloudframe Hosting</b><small>Annual plan</small></span></span></td><td><span class="cat">Software</span></td><td>28 Dec</td><td><span class="status st-done">Completed</span></td><td class="num">&minus;$189.00</td></tr>
+								<tr><td><span class="who"><i style="--c:#7a6f86">NT</i><span><b>Northpaw Type Foundry</b><small>Font licence</small></span></span></td><td><span class="cat">Software</span></td><td>26 Dec</td><td><span class="status st-failed">Declined</span></td><td class="num">&minus;$64.00</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+			</div>
+
+			<footer class="page-foot">
+				<p><strong>Concept design</strong> by <a href="/">Dawood Mehmood</a>. Tallywing, Juniper &amp; Moss Studio and every figure here are made up.</p>
+				<a href="/designs/">See all designs</a>
+			</footer>
+		</main>
+	</div>
+</div>
+
+<p class="sr-only" aria-live="polite" data-live></p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Free placeholder photos from Unsplash (Unsplash licence). Replace with your own.
+hero.webp  1920x1281  https://unsplash.com/photos/1613977257363-707ba9348227
+house-1.webp  1200x900  https://unsplash.com/photos/1580587771525-78b9dba3b914
+house-2.webp  1200x796  https://unsplash.com/photos/1600596542815-ffad4c1539a9
+house-3.webp  1200x800  https://unsplash.com/photos/1757524492552-d47a66a2b63e
+house-4.webp  1200x675  https://unsplash.com/photos/1706808849780-7a04fbac83ef
+house-5.webp  1200x802  https://unsplash.com/photos/1627141234469-24711efb373c
+house-6.webp  1200x933  https://unsplash.com/photos/1748063578185-3d68121b11ff
+living-1.webp  1600x1067  https://unsplash.com/photos/1598928506311-c55ded91a20c
+living-2.webp  1400x933  https://unsplash.com/photos/1600121848594-d8644e57abab
+kitchen.webp  1400x933  https://unsplash.com/photos/1649083048428-3d8ed23a3ce0
+bedroom.webp  1400x674  https://unsplash.com/photos/1740842311434-522bb411af15
+agent.webp  800x1007  https://unsplash.com/photos/1580489944761-15a19d654956

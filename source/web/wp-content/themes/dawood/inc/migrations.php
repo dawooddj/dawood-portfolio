@@ -761,6 +761,33 @@ function migration_17(): void {
 }
 
 /**
+ * 18: Design showcase page at /designs/ (31-12-2026). The demos themselves are files in
+ * designs/<slug>/, served by inc/designs.php.
+ */
+function migration_18(): void {
+	if ( get_page_by_path( 'designs' ) ) {
+		return;
+	}
+
+	$id = wp_insert_post(
+		wp_slash(
+			[
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_name'    => 'designs',
+				'post_title'   => 'Design showcase',
+				'post_content' => '<!-- wp:pattern {"slug":"dawood/designs"} /-->',
+			]
+		)
+	);
+
+	if ( $id && ! is_wp_error( $id ) ) {
+		update_post_meta( $id, '_yoast_wpseo_title', 'Design Showcase: Concept Website Designs | Dawood Mehmood' );
+		update_post_meta( $id, '_yoast_wpseo_metadesc', 'Concept homepages in different visual styles, from gradient SaaS to dark restaurant and glassmorphism dashboards, designed and built by Dawood Mehmood.' );
+	}
+}
+
+/**
  * 10: Desk illustration under the contact details on the Contact page (08-12-2026).
  */
 function migration_10(): void {
@@ -815,6 +842,7 @@ add_action(
 			15 => __NAMESPACE__ . '\migration_15',
 			16 => __NAMESPACE__ . '\migration_16',
 			17 => __NAMESPACE__ . '\migration_17',
+			18 => __NAMESPACE__ . '\migration_18',
 		];
 
 		foreach ( $migrations as $number => $migration ) {

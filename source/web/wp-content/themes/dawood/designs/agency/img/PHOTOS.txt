@@ -1,0 +1,9 @@
+Free placeholder photos from Unsplash (Unsplash licence). Replace with your own.
+studio.webp  1600x1067  https://unsplash.com/photos/1768471125958-78556538fadc
+team.webp  1400x934  https://unsplash.com/photos/1742440710226-450e3b85c100
+art.webp  1400x954  https://unsplash.com/photos/1759333213207-daabf2584348
+office.webp  1400x933  https://unsplash.com/photos/1785423832602-53aa5bfd6cd6
+work-1.webp  1400x1050  https://unsplash.com/photos/1618005198919-d3d4b5a92ead
+work-2.webp  1400x2489  https://unsplash.com/photos/1643139863038-7355941e9e89
+work-3.webp  1400x788  https://unsplash.com/photos/1627637819794-fba32f82be16
+work-4.webp  1400x788  https://unsplash.com/photos/1622737133809-d95047b9e673

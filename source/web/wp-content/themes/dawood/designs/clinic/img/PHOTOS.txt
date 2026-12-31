@@ -1,0 +1,7 @@
+Free placeholder photos from Unsplash (Unsplash licence). Replace with your own.
+hero.webp  1600x1043  https://unsplash.com/photos/1631217868264-e5b90bb7e133
+consult.webp  1400x788  https://unsplash.com/photos/1758691462878-6edc3d3da1be
+checkup.webp  1400x788  https://unsplash.com/photos/1758691462123-8a17ae95d203
+doctor-1.webp  800x450  https://unsplash.com/photos/1758691463582-11aea602cd4a
+doctor-2.webp  800x533  https://unsplash.com/photos/1673865641073-4479f93a7776
+doctor-4.webp  800x533  https://unsplash.com/photos/1612531385446-f7e6d131e1d0

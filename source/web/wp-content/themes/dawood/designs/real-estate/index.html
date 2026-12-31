@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder &amp; Stone: coastal real estate in Bayhaven · Concept design by Dawood Mehmood</title>
+<meta name="description" content="Concept real estate agency homepage in a clean style with large photos, split-screen sections and slide-up scroll effects, designed and built by Dawood Mehmood.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/wp-content/themes/dawood/assets/fonts/instrument-sans-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}/style.css?v={{v}}">
+<script>document.documentElement.classList.add('js');</script>
+<script src="{{base}}/script.js?v={{v}}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="concept-bar">
+	<span><strong>Concept design</strong> by Dawood Mehmood. Alder &amp; Stone is a made-up business.</span>
+	<a href="/designs/">&larr; All designs</a>
+</div>
+
+<header class="site-header" data-header>
+	<div class="wrap nav-row">
+		<a class="logo" href="#top" aria-label="Alder and Stone home">
+			<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f4f46"/><path d="M8 23V14.5L16 8l8 6.5V23" fill="none" stroke="#f3efe6" stroke-width="2" stroke-linejoin="round"/><path d="M13 23v-5h6v5" fill="none" stroke="#d9b27c" stroke-width="2" stroke-linejoin="round"/></svg>
+			<span>Alder <i>&amp;</i> Stone</span>
+		</a>
+		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+			<span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+		</button>
+		<nav class="menu" id="menu" aria-label="Main">
+			<ul>
+				<li><a href="#listings">Buy</a></li>
+				<li><a href="#sell">Sell</a></li>
+				<li><a href="#areas">Neighbourhoods</a></li>
+				<li><a href="#agent">Our team</a></li>
+				<li><a href="#reviews">Reviews</a></li>
+			</ul>
+			<div class="menu-actions">
+				<a class="phone" href="tel:+15550142290">
+					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+					(555) 014-2290
+				</a>
+				<a class="btn btn-primary btn-sm" href="#valuation">Free valuation</a>
+			</div>
+		</nav>
+	</div>
+</header>
+
+<main id="main">
+	<section class="hero" id="top" aria-labelledby="hero-title">
+		<div class="hero-copy">
+			<div class="hero-inner" data-stagger>
+				<p class="eyebrow" data-reveal>Coastal homes in Bayhaven since 2009</p>
+				<h1 id="hero-title" data-reveal>Homes with room <span class="accent">to breathe.</span></h1>
+				<p class="lead" data-reveal>From clifftop villas in Seacliff to cottages near the old harbour, we help families buy and sell homes along the Bayhaven coast, with one agent from first viewing to keys.</p>
+
+				<form class="search" data-search data-reveal aria-label="Search homes">
+					<div class="field">
+						<label for="s-loc">Location</label>
+						<select id="s-loc" name="location">
+							<option>Any area</option>
+							<option selected>Seacliff</option>
+							<option>Old Harbour</option>
+							<option>Linden Heights</option>
+							<option>Juniper Park</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="s-type">Property type</label>
+						<select id="s-type" name="type">
+							<option>Any type</option>
+							<option selected>House</option>
+							<option>Villa</option>
+							<option>Apartment</option>
+							<option>Townhouse</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="s-price">Price range</label>
+						<select id="s-price" name="price">
+							<option>Any price</option>
+							<option>Up to $1M</option>
+							<option selected>$1M &ndash; $2.5M</option>
+							<option>$2.5M &ndash; $4M</option>
+							<option>$4M and above</option>
+						</select>
+					</div>
+					<button class="btn btn-primary search-btn" type="submit">
+						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+						Search
+					</button>
+				</form>
+				<p class="search-msg" data-search-msg role="status" aria-live="polite"></p>
+
+				<ul class="hero-trust" data-reveal>
+					<li><b>4.9</b> from 860 reviews</li>
+					<li><b>18 days</b> average time to sell</li>
+				</ul>
+			</div>
+		</div>
+		<div class="hero-photo">
+			<img src="{{base}}/img/hero.webp" alt="White modern villa with a long swimming pool and palm trees" width="1920" height="1281" fetchpriority="high" decoding="async">
+			<a class="hero-card" href="#listings">
+				<span class="tag">Just listed</span>
+				<b>Villa Marisol, Seacliff</b>
+				<span>5 bed &middot; 4 bath &middot; Pool</span>
+				<strong>$2,980,000</strong>
+			</a>
+		</div>
+	</section>
+
+	<section class="stats-strip" aria-label="Our numbers">
+		<dl class="wrap stats" data-stagger>
+			<div data-reveal><dt>Homes sold in 2026</dt><dd>312</dd></div>
+			<div data-reveal><dt>In sales since 2009</dt><dd>$1.4B</dd></div>
+			<div data-reveal><dt>Of asking price, on average</dt><dd>101.6%</dd></div>
+			<div data-reveal><dt>Local agents, no call centre</dt><dd>14</dd></div>
+		</dl>
+	</section>
+
+	<section class="section" id="listings" aria-labelledby="listings-title">
+		<div class="wrap">
+			<div class="section-head" data-stagger>
+				<div>
+					<p class="eyebrow" data-reveal>Featured listings</p>
+					<h2 id="listings-title" data-reveal>Fresh on the market this week</h2>
+				</div>
+				<a class="link-arrow" href="#listings" data-reveal>View all 86 homes <span aria-hidden="true">&rarr;</span></a>
+			</div>
+
+			<div class="listings" data-stagger>
+				<article class="listing" data-reveal>
+					<div class="l-photo">
+						<img src="{{base}}/img/house-1.webp" alt="Two-storey white villa with a terrace and infinity pool" width="1200" height="900" loading="lazy" decoding="async">
+						<span class="tag">New listing</span>
+						<button class="l-save" type="button" aria-pressed="false"><span class="sr-only">Save 14 Seacliff Road</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+					</div>
+					<div class="l-body">
+						<p class="l-price">$2,450,000</p>
+						<h3 class="l-title"><a href="#listings">14 Seacliff Road</a></h3>
+						<p class="l-area">Seacliff, Bayhaven</p>
+						<ul class="l-specs">
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 18v-6.5A1.5 1.5 0 0 1 4.5 10h15a1.5 1.5 0 0 1 1.5 1.5V18M3 15h18M5 10V6.5h14V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>5 beds</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2ZM6 12V5.5A1.5 1.5 0 0 1 8.5 4.4L9 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>4 baths</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h5V4M15 20v-6h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>4,120 sq ft</li>
+						</ul>
+					</div>
+				</article>
+
+				<article class="listing" data-reveal>
+					<div class="l-photo">
+						<img src="{{base}}/img/house-2.webp" alt="Cubic white house with glass balconies above a blue pool" width="1200" height="796" loading="lazy" decoding="async">
+						<button class="l-save" type="button" aria-pressed="false"><span class="sr-only">Save 7 Marina View</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+					</div>
+					<div class="l-body">
+						<p class="l-price">$1,895,000</p>
+						<h3 class="l-title"><a href="#listings">7 Marina View</a></h3>
+						<p class="l-area">Old Harbour, Bayhaven</p>
+						<ul class="l-specs">
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 18v-6.5A1.5 1.5 0 0 1 4.5 10h15a1.5 1.5 0 0 1 1.5 1.5V18M3 15h18M5 10V6.5h14V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>4 beds</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2ZM6 12V5.5A1.5 1.5 0 0 1 8.5 4.4L9 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3 baths</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h5V4M15 20v-6h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3,300 sq ft</li>
+						</ul>
+					</div>
+				</article>
+
+				<article class="listing" data-reveal>
+					<div class="l-photo">
+						<img src="{{base}}/img/house-3.webp" alt="Low glass-fronted house lit up at dusk above a reflecting pool" width="1200" height="800" loading="lazy" decoding="async">
+						<span class="tag tag-sand">Open house Sat</span>
+						<button class="l-save" type="button" aria-pressed="false"><span class="sr-only">Save 22 Ridgeback Lane</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+					</div>
+					<div class="l-body">
+						<p class="l-price">$3,200,000</p>
+						<h3 class="l-title"><a href="#listings">22 Ridgeback Lane</a></h3>
+						<p class="l-area">Linden Heights, Bayhaven</p>
+						<ul class="l-specs">
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 18v-6.5A1.5 1.5 0 0 1 4.5 10h15a1.5 1.5 0 0 1 1.5 1.5V18M3 15h18M5 10V6.5h14V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>5 beds</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2ZM6 12V5.5A1.5 1.5 0 0 1 8.5 4.4L9 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>5 baths</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h5V4M15 20v-6h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>5,050 sq ft</li>
+						</ul>
+					</div>
+				</article>
+
+				<article class="listing" data-reveal>
+					<div class="l-photo">
+						<img src="{{base}}/img/house-4.webp" alt="Single-storey modern home with a lawn, pool and parasols" width="1200" height="675" loading="lazy" decoding="async">
+						<button class="l-save" type="button" aria-pressed="false"><span class="sr-only">Save 3 Juniper Crescent</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+					</div>
+					<div class="l-body">
+						<p class="l-price">$2,750,000</p>
+						<h3 class="l-title"><a href="#listings">3 Juniper Crescent</a></h3>
+						<p class="l-area">Juniper Park, Bayhaven</p>
+						<ul class="l-specs">
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 18v-6.5A1.5 1.5 0 0 1 4.5 10h15a1.5 1.5 0 0 1 1.5 1.5V18M3 15h18M5 10V6.5h14V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>4 beds</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2ZM6 12V5.5A1.5 1.5 0 0 1 8.5 4.4L9 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>4 baths</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h5V4M15 20v-6h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3,900 sq ft</li>
+						</ul>
+					</div>
+				</article>
+
+				<article class="listing" data-reveal>
+					<div class="l-photo">
+						<img src="{{base}}/img/house-5.webp" alt="Narrow three-storey townhouse clad in dark wood on a leafy street" width="1200" height="802" loading="lazy" decoding="async">
+						<span class="tag tag-dark">Under offer</span>
+						<button class="l-save" type="button" aria-pressed="false"><span class="sr-only">Save 61 Alder Street</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+					</div>
+					<div class="l-body">
+						<p class="l-price">$1,280,000</p>
+						<h3 class="l-title"><a href="#listings">61 Alder Street</a></h3>
+						<p class="l-area">Old Harbour, Bayhaven</p>
+						<ul class="l-specs">
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 18v-6.5A1.5 1.5 0 0 1 4.5 10h15a1.5 1.5 0 0 1 1.5 1.5V18M3 15h18M5 10V6.5h14V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3 beds</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2ZM6 12V5.5A1.5 1.5 0 0 1 8.5 4.4L9 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>2 baths</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h5V4M15 20v-6h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>2,150 sq ft</li>
+						</ul>
+					</div>
+				</article>
+
+				<article class="listing" data-reveal>
+					<div class="l-photo">
+						<img src="{{base}}/img/house-6.webp" alt="Modern white house with warm wood soffits glowing at twilight" width="1200" height="933" loading="lazy" decoding="async">
+						<button class="l-save" type="button" aria-pressed="false"><span class="sr-only">Save 9 Lantern Way</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+					</div>
+					<div class="l-body">
+						<p class="l-price">$2,100,000</p>
+						<h3 class="l-title"><a href="#listings">9 Lantern Way</a></h3>
+						<p class="l-area">Seacliff, Bayhaven</p>
+						<ul class="l-specs">
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 18v-6.5A1.5 1.5 0 0 1 4.5 10h15a1.5 1.5 0 0 1 1.5 1.5V18M3 15h18M5 10V6.5h14V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>4 beds</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2ZM6 12V5.5A1.5 1.5 0 0 1 8.5 4.4L9 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3 baths</li>
+							<li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h5V4M15 20v-6h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3,480 sq ft</li>
+						</ul>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="split split-why" aria-labelledby="why-title">
+		<div class="split-photo photo" data-reveal>
+			<img src="{{base}}/img/living-1.webp" alt="Bright living room with a coffered ceiling, fireplace and built-in shelves" width="1600" height="1067" loading="lazy" decoding="async">
+			<div class="photo-note">
+				<b>Sold in 9 days</b>
+				<span>12 Linden Close, 6% over asking</span>
+			</div>
+		</div>
+		<div class="split-copy">
+			<div class="split-inner" data-stagger>
+				<p class="eyebrow" data-reveal>Why Alder &amp; Stone</p>
+				<h2 id="why-title" data-reveal>Local agents who know every street, and pick up the phone.</h2>
+				<p class="lead" data-reveal>We are a small, independent team that only works in Bayhaven. That means honest prices, fewer surprises and an agent who has probably sold the house next door.</p>
+				<dl class="why-stats" data-stagger>
+					<div data-reveal><dt>Average days to sell</dt><dd>18</dd></div>
+					<div data-reveal><dt>Buyers on our private list</dt><dd>4,600</dd></div>
+					<div data-reveal><dt>Sales that closed on time</dt><dd>97%</dd></div>
+					<div data-reveal><dt>Years in Bayhaven</dt><dd>17</dd></div>
+				</dl>
+			</div>
+		</div>
+	</section>
+
+	<section class="split split-sell reverse" id="sell" aria-labelledby="sell-title">
+		<div class="split-photo photo" data-reveal>
+			<img src="{{base}}/img/kitchen.webp" alt="White open-plan kitchen with an island, pendant lights and bar stools" width="1400" height="933" loading="lazy" decoding="async">
+		</div>
+		<div class="split-copy">
+			<div class="split-inner" data-stagger>
+				<p class="eyebrow" data-reveal>Selling with us</p>
+				<h2 id="sell-title" data-reveal>Three steps from valuation to sold.</h2>
+				<ol class="steps" data-stagger>
+					<li data-reveal><span>01</span><div><h3>An honest valuation</h3><p>We visit, walk the rooms and show you real sales from your street, not a number pulled from a website.</p></div></li>
+					<li data-reveal><span>02</span><div><h3>Photos that do the work</h3><p>Professional photos, floor plans and a film tour, then a launch to our private buyer list before the portals.</p></div></li>
+					<li data-reveal><span>03</span><div><h3>We handle the rest</h3><p>Viewings, offers, surveys and solicitors. You get a weekly update and one number to call.</p></div></li>
+				</ol>
+				<a class="btn btn-dark" href="#valuation" data-reveal>Book a free valuation</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section areas" id="areas" aria-labelledby="areas-title">
+		<div class="wrap areas-grid">
+			<div class="areas-copy">
+				<div data-stagger>
+					<p class="eyebrow" data-reveal>Neighbourhoods</p>
+					<h2 id="areas-title" data-reveal>Four corners of Bayhaven, one team.</h2>
+					<p class="lead" data-reveal>Hover or tap a neighbourhood to see a home we sold there this year.</p>
+				</div>
+				<ul class="area-list" data-stagger data-areas>
+					<li data-reveal><button type="button" aria-pressed="true" data-img="{{base}}/img/house-1.webp" data-alt="White villa with a pool in Seacliff"><span class="a-name">Seacliff</span><span class="a-meta">Clifftop villas and sea views</span><span class="a-price">Median $2.4M</span></button></li>
+					<li data-reveal><button type="button" aria-pressed="false" data-img="{{base}}/img/house-5.webp" data-alt="Wood-clad townhouse in Old Harbour"><span class="a-name">Old Harbour</span><span class="a-meta">Townhouses, cafés and the ferry</span><span class="a-price">Median $1.3M</span></button></li>
+					<li data-reveal><button type="button" aria-pressed="false" data-img="{{base}}/img/house-3.webp" data-alt="Glass-fronted house at dusk in Linden Heights"><span class="a-name">Linden Heights</span><span class="a-meta">Quiet streets, big gardens, top schools</span><span class="a-price">Median $2.9M</span></button></li>
+					<li data-reveal><button type="button" aria-pressed="false" data-img="{{base}}/img/house-4.webp" data-alt="Single-storey home with a pool in Juniper Park"><span class="a-name">Juniper Park</span><span class="a-meta">New builds beside the nature reserve</span><span class="a-price">Median $2.1M</span></button></li>
+				</ul>
+			</div>
+			<div class="areas-photo photo" data-reveal>
+				<img src="{{base}}/img/house-1.webp" alt="White villa with a pool in Seacliff" width="1200" height="900" loading="lazy" decoding="async" data-area-img>
+			</div>
+		</div>
+	</section>
+
+	<section class="section agent" id="agent" aria-labelledby="agent-title">
+		<div class="wrap agent-grid">
+			<div class="agent-photo photo" data-reveal>
+				<img src="{{base}}/img/agent.webp" alt="Portrait of Clara Whitfield smiling" width="800" height="1007" loading="lazy" decoding="async">
+			</div>
+			<div class="agent-copy" data-stagger>
+				<p class="eyebrow" data-reveal>Meet your agent</p>
+				<h2 id="agent-title" data-reveal>Clara Whitfield</h2>
+				<p class="role" data-reveal>Founder and lead agent &middot; 17 years in Bayhaven</p>
+				<blockquote data-reveal>"I grew up two streets from the harbour. Selling a home here is personal for me, so I'll tell you what I really think it's worth, and then work hard to beat it."</blockquote>
+				<ul class="agent-facts" data-reveal>
+					<li><b>640+</b>homes sold</li>
+					<li><b>4.9</b>average rating</li>
+					<li><b>EN, ES</b>languages</li>
+				</ul>
+				<div class="agent-ctas" data-reveal>
+					<a class="btn btn-primary" href="tel:+15550142290">Call Clara</a>
+					<a class="btn btn-line" href="mailto:clara@alderstone.example">Send an email</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+		<div class="wrap">
+			<div class="section-head" data-stagger>
+				<div>
+					<p class="eyebrow" data-reveal>Reviews</p>
+					<h2 id="reviews-title" data-reveal>Moving stories from our clients</h2>
+				</div>
+				<p class="rating" data-reveal><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 from 860 reviews</p>
+			</div>
+			<div class="quotes" data-stagger>
+				<figure class="quote" data-reveal>
+					<blockquote>"We had three offers in the first week and sold above asking. Clara talked us through every step, even on a Sunday."</blockquote>
+					<figcaption><img src="{{base}}/../shared/img/person-3.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Daniel Okafor</b>Sold in Linden Heights</span></figcaption>
+				</figure>
+				<figure class="quote" data-reveal>
+					<blockquote>"Moving from another city, we bought without visiting twice. The video tours and honest advice made it feel safe."</blockquote>
+					<figcaption><img src="{{base}}/../shared/img/person-6.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Priya Nair</b>Bought in Seacliff</span></figcaption>
+				</figure>
+				<figure class="quote" data-reveal>
+					<blockquote>"Their valuation was lower than one other agent's, and it was right. We sold in 16 days with no price drops."</blockquote>
+					<figcaption><img src="{{base}}/../shared/img/person-5.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Mark Ellison</b>Sold in Old Harbour</span></figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="split valuation" id="valuation" aria-labelledby="val-title">
+		<div class="split-photo photo" data-reveal>
+			<img src="{{base}}/img/living-2.webp" alt="Grey living room with a large rug, sofas and a window seat" width="1400" height="933" loading="lazy" decoding="async">
+		</div>
+		<div class="split-copy">
+			<div class="split-inner" data-stagger>
+				<p class="eyebrow" data-reveal>Free valuation</p>
+				<h2 id="val-title" data-reveal>What is your home worth today?</h2>
+				<p class="lead" data-reveal>Tell us the address and we will send a written valuation within 48 hours, based on real sales nearby. No obligation, no pushy calls.</p>
+				<form class="val-form" data-val data-reveal novalidate>
+					<label class="sr-only" for="v-address">Property address</label>
+					<input id="v-address" name="address" type="text" placeholder="Property address" autocomplete="street-address" required>
+					<label class="sr-only" for="v-email">Email address</label>
+					<input id="v-email" name="email" type="email" placeholder="Email address" autocomplete="email" required>
+					<button class="btn btn-sand" type="submit">Get my valuation</button>
+				</form>
+				<p class="val-msg" data-val-msg role="status" aria-live="polite"></p>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap foot-grid">
+		<div class="foot-brand">
+			<a class="logo" href="#top"><span>Alder <i>&amp;</i> Stone</span></a>
+			<p>18 Quay Street, Old Harbour, Bayhaven<br>Open Monday to Saturday, 9am to 6pm</p>
+		</div>
+		<nav aria-label="Buy and sell"><h2>Property</h2><ul><li><a href="#listings">Homes for sale</a></li><li><a href="#sell">Sell your home</a></li><li><a href="#valuation">Free valuation</a></li></ul></nav>
+		<nav aria-label="Company"><h2>Company</h2><ul><li><a href="#agent">Our team</a></li><li><a href="#areas">Neighbourhoods</a></li><li><a href="#reviews">Reviews</a></li></ul></nav>
+		<div class="foot-contact"><h2>Contact</h2><p><a href="tel:+15550142290">(555) 014-2290</a><br><a href="mailto:hello@alderstone.example">hello@alderstone.example</a></p></div>
+	</div>
+	<div class="wrap foot-note">
+		<p><strong>Concept design</strong> by <a href="/">Dawood Mehmood</a>. Alder &amp; Stone, its homes, prices and clients are made up.</p>
+		<a href="/designs/">See all designs</a>
+	</div>
+</footer>
+</body>
+</html>

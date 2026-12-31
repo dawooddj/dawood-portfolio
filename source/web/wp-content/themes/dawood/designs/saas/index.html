@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulseboard: product analytics for small SaaS teams · Concept design by Dawood Mehmood</title>
+<meta name="description" content="Concept SaaS landing page in a gradient style with a bento grid, designed and built by Dawood Mehmood.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0a0a1f">
+<link rel="preload" href="/wp-content/themes/dawood/assets/fonts/instrument-sans-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}/style.css?v={{v}}">
+<script>document.documentElement.classList.add('js');</script>
+<script src="{{base}}/script.js?v={{v}}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="concept-bar">
+	<span><strong>Concept design</strong> by Dawood Mehmood. Pulseboard is a made-up business.</span>
+	<a href="/designs/">&larr; All designs</a>
+</div>
+
+<header class="site-header" data-header>
+	<div class="wrap nav-row">
+		<a class="logo" href="#top" aria-label="Pulseboard home">
+			<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset=".55" stop-color="#3ec5ff"/><stop offset="1" stop-color="#ff5ca8"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M6 17h5l3-7 4 13 3-6h5" fill="none" stroke="#0a0a1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			Pulseboard
+		</a>
+		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+			<span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+		</button>
+		<nav class="menu" id="menu" aria-label="Main">
+			<ul>
+				<li><a href="#features">Features</a></li>
+				<li><a href="#how">How it works</a></li>
+				<li><a href="#customers">Customers</a></li>
+				<li><a href="#pricing">Pricing</a></li>
+				<li><a href="#faq">FAQ</a></li>
+			</ul>
+			<div class="menu-actions">
+				<a class="link-quiet" href="#pricing">Sign in</a>
+				<a class="btn btn-primary btn-sm" href="#pricing">Start free trial</a>
+			</div>
+		</nav>
+	</div>
+</header>
+
+<main id="main">
+	<section class="hero" id="top">
+		<div class="glow glow-a" aria-hidden="true"></div>
+		<div class="glow glow-b" aria-hidden="true"></div>
+		<div class="wrap hero-copy" data-stagger>
+			<a class="pill" href="#features" data-reveal><span class="pill-tag">New</span> AI weekly digest, written for your team &rarr;</a>
+			<h1 data-reveal>Know which features your users <span class="grad-text">actually love.</span></h1>
+			<p class="lead" data-reveal>Pulseboard shows where people get stuck, which features keep them coming back, and what to build next. One snippet, no data team needed.</p>
+			<div class="hero-ctas" data-reveal>
+				<a class="btn btn-primary" href="#pricing">Start your 14-day trial</a>
+				<a class="btn btn-ghost" href="#how"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6.5v7l5.5-3.5z" fill="currentColor"/></svg> See how it works</a>
+			</div>
+			<p class="fine" data-reveal>No credit card. Set up in about five minutes.</p>
+		</div>
+
+		<div class="wrap">
+			<div class="app-window" data-reveal role="img" aria-label="Pulseboard dashboard showing weekly active users rising, a signup funnel and top features">
+				<div class="win-bar"><span></span><span></span><span></span><em>app.pulseboard.io/overview</em></div>
+				<div class="win-body">
+					<aside class="win-side" aria-hidden="true">
+						<i class="on"></i><i></i><i></i><i></i><i></i>
+					</aside>
+					<div class="win-main">
+						<div class="kpis">
+							<div class="kpi"><small>Weekly active users</small><b>18,420</b><span class="up">+12.4%</span></div>
+							<div class="kpi"><small>Activation rate</small><b>46.8%</b><span class="up">+3.1 pts</span></div>
+							<div class="kpi"><small>Churned this month</small><b>2.1%</b><span class="down">&minus;0.6 pts</span></div>
+						</div>
+						<div class="charts">
+							<div class="chart line-chart">
+								<small>Active users, last 12 weeks</small>
+								<svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+									<defs>
+										<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b6cff" stop-opacity=".55"/><stop offset="1" stop-color="#8b6cff" stop-opacity="0"/></linearGradient>
+										<linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b6cff"/><stop offset=".6" stop-color="#3ec5ff"/><stop offset="1" stop-color="#ff5ca8"/></linearGradient>
+									</defs>
+									<path d="M0 118 L36 110 L72 114 L109 96 L145 100 L182 82 L218 86 L254 64 L291 70 L327 46 L363 40 L400 22 L400 140 L0 140Z" fill="url(#area)"/>
+									<path class="draw" d="M0 118 L36 110 L72 114 L109 96 L145 100 L182 82 L218 86 L254 64 L291 70 L327 46 L363 40 L400 22" fill="none" stroke="url(#stroke)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+								</svg>
+							</div>
+							<div class="chart funnel">
+								<small>Signup funnel</small>
+								<div class="bar" style="--w:100%"><span>Visited</span><b>100%</b></div>
+								<div class="bar" style="--w:64%"><span>Signed up</span><b>64%</b></div>
+								<div class="bar" style="--w:47%"><span>Activated</span><b>47%</b></div>
+								<div class="bar" style="--w:21%"><span>Paid</span><b>21%</b></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="logos" aria-labelledby="logos-title">
+		<div class="wrap">
+			<p id="logos-title" data-reveal>Trusted by 1,200+ product teams</p>
+			<ul data-stagger>
+				<li data-reveal>Kitepath</li>
+				<li data-reveal>Northlane</li>
+				<li data-reveal>Brightdock</li>
+				<li data-reveal>Fernwork</li>
+				<li data-reveal>Quillstack</li>
+				<li data-reveal>Harborly</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="section" id="features" aria-labelledby="features-title">
+		<div class="wrap">
+			<div class="section-head" data-stagger>
+				<p class="eyebrow" data-reveal>Features</p>
+				<h2 id="features-title" data-reveal>Everything you need to understand your product, <span class="grad-text">nothing you don't.</span></h2>
+			</div>
+
+			<div class="bento" data-stagger>
+				<article class="tile tile-funnels" data-reveal>
+					<h3>Live funnels</h3>
+					<p>Build a funnel from any events in seconds and watch people move through it in real time.</p>
+					<div class="steps-viz" aria-hidden="true">
+						<div style="--h:100%"><span>Landing</span></div>
+						<div style="--h:72%"><span>Pricing</span></div>
+						<div style="--h:51%"><span>Signup</span></div>
+						<div style="--h:38%"><span>Invite team</span></div>
+						<div style="--h:24%"><span>Upgrade</span></div>
+					</div>
+				</article>
+
+				<article class="tile tile-cohorts" data-reveal>
+					<h3>Retention cohorts</h3>
+					<p>See which week's signups stick around, and what they did differently.</p>
+					<div class="heat" aria-hidden="true">
+						<i style="--o:1"></i><i style="--o:.82"></i><i style="--o:.66"></i><i style="--o:.58"></i><i style="--o:.5"></i>
+						<i style="--o:1"></i><i style="--o:.78"></i><i style="--o:.6"></i><i style="--o:.52"></i><i style="--o:.12"></i>
+						<i style="--o:1"></i><i style="--o:.86"></i><i style="--o:.71"></i><i style="--o:.12"></i><i style="--o:.12"></i>
+						<i style="--o:1"></i><i style="--o:.9"></i><i style="--o:.12"></i><i style="--o:.12"></i><i style="--o:.12"></i>
+					</div>
+				</article>
+
+				<article class="tile tile-digest" data-reveal>
+					<h3>AI weekly digest</h3>
+					<p>Every Monday, a plain-English summary of what changed and why, in Slack or email.</p>
+					<div class="bubble" aria-hidden="true">
+						<b>This week</b>
+						Activation rose 3 points after the new onboarding checklist. Teams that invite a colleague on day one are 2&times; more likely to upgrade.
+					</div>
+				</article>
+
+				<article class="tile tile-replay" data-reveal>
+					<h3>Session replays</h3>
+					<p>Watch the exact clicks behind a drop-off, with private fields hidden automatically.</p>
+					<div class="player" aria-hidden="true">
+						<div class="screen"><i class="cursor"></i></div>
+						<div class="scrub"><span></span></div>
+					</div>
+				</article>
+
+				<article class="tile tile-flags" data-reveal>
+					<h3>Feature flags</h3>
+					<p>Release to 10% of users, compare, then roll out to everyone.</p>
+					<ul class="toggles" aria-hidden="true">
+						<li>New checklist <i class="on"></i></li>
+						<li>Dark mode beta <i class="on"></i></li>
+						<li>Usage pricing <i></i></li>
+					</ul>
+				</article>
+
+				<article class="tile tile-stack" data-reveal>
+					<div>
+						<h3>Works with your stack</h3>
+						<p>Send events from your app, or connect the tools you already use. Two-way sync, no CSV exports.</p>
+					</div>
+					<ul class="chips" aria-label="Integrations">
+						<li>Segment</li><li>Stripe</li><li>Slack</li><li>HubSpot</li><li>Intercom</li><li>Postgres</li><li>BigQuery</li><li>Zapier</li>
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section how" id="how" aria-labelledby="how-title">
+		<div class="wrap">
+			<div class="section-head" data-stagger>
+				<p class="eyebrow" data-reveal>How it works</p>
+				<h2 id="how-title" data-reveal>From install to your first answer in an afternoon.</h2>
+			</div>
+			<ol class="steps" data-stagger>
+				<li data-reveal><span class="num">01</span><h3>Add one snippet</h3><p>Paste a single script tag, or install our SDK for React, Vue, iOS or Android. Pageviews and clicks are tracked straight away.</p></li>
+				<li data-reveal><span class="num">02</span><h3>Pick your goals</h3><p>Tell Pulseboard what success looks like: a signup, a first project, an upgrade. It builds the funnels for you.</p></li>
+				<li data-reveal><span class="num">03</span><h3>Get answers</h3><p>Ask questions in plain English, like "why did trials drop last week?", and get a chart with the reason.</p></li>
+			</ol>
+			<dl class="stats" data-stagger>
+				<div data-reveal><dt>Faster decisions</dt><dd>3&times;</dd></div>
+				<div data-reveal><dt>Events tracked each month</dt><dd>4.2B</dd></div>
+				<div data-reveal><dt>Average setup time</dt><dd>6 min</dd></div>
+				<div data-reveal><dt>Customer rating</dt><dd>4.9/5</dd></div>
+			</dl>
+		</div>
+	</section>
+
+	<section class="section" id="customers" aria-labelledby="customers-title">
+		<div class="wrap">
+			<div class="section-head" data-stagger>
+				<p class="eyebrow" data-reveal>Customers</p>
+				<h2 id="customers-title" data-reveal>Loved by teams who ship every week.</h2>
+			</div>
+			<div class="quotes" data-stagger>
+				<figure class="quote" data-reveal>
+					<blockquote>"We found out half our trial users never reached the editor. One onboarding fix later, activation is up 18%."</blockquote>
+					<figcaption><span class="avatar" style="--a:#8b6cff">MR</span><span><b>Maya Rahman</b>Head of Product, Kitepath</span></figcaption>
+				</figure>
+				<figure class="quote" data-reveal>
+					<blockquote>"The Monday digest replaced a two-hour metrics meeting. Everyone reads it, even our CEO."</blockquote>
+					<figcaption><span class="avatar" style="--a:#3ec5ff">JO</span><span><b>Jonas Olsen</b>Co-founder, Fernwork</span></figcaption>
+				</figure>
+				<figure class="quote" data-reveal>
+					<blockquote>"We switched from a tool five times the price. Setup took one afternoon and the funnels just worked."</blockquote>
+					<figcaption><span class="avatar" style="--a:#ff5ca8">AE</span><span><b>Amara Eze</b>Growth Lead, Harborly</span></figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="pricing" aria-labelledby="pricing-title">
+		<div class="wrap">
+			<div class="section-head center" data-stagger>
+				<p class="eyebrow" data-reveal>Pricing</p>
+				<h2 id="pricing-title" data-reveal>Simple plans that grow with you.</h2>
+				<div class="billing" role="group" aria-label="Billing period" data-reveal>
+					<button type="button" aria-pressed="false" data-billing="monthly">Monthly</button>
+					<button type="button" aria-pressed="true" data-billing="yearly">Yearly <span>save 20%</span></button>
+				</div>
+			</div>
+			<div class="plans" data-stagger>
+				<article class="plan" data-reveal>
+					<h3>Starter</h3>
+					<p class="price"><b>$0</b><span>forever</span></p>
+					<p>For side projects and early products.</p>
+					<ul><li>Up to 10,000 events a month</li><li>Funnels and retention</li><li>1 project, 2 seats</li><li>30 days of history</li></ul>
+					<a class="btn btn-ghost" href="#top">Start free</a>
+				</article>
+				<article class="plan featured" data-reveal>
+					<p class="badge">Most popular</p>
+					<h3>Growth</h3>
+					<p class="price"><b data-monthly="$49" data-yearly="$39">$39</b><span>per month</span></p>
+					<p>For teams with real users and real questions.</p>
+					<ul><li>Up to 2 million events a month</li><li>AI weekly digest</li><li>Session replays and feature flags</li><li>Unlimited seats, 2 years of history</li></ul>
+					<a class="btn btn-primary" href="#top">Start 14-day trial</a>
+				</article>
+				<article class="plan" data-reveal>
+					<h3>Scale</h3>
+					<p class="price"><b data-monthly="$149" data-yearly="$119">$119</b><span>per month</span></p>
+					<p>For larger products and data teams.</p>
+					<ul><li>Up to 20 million events a month</li><li>Warehouse sync and SQL access</li><li>SSO and audit log</li><li>Priority support</li></ul>
+					<a class="btn btn-ghost" href="#top">Talk to sales</a>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="faq" aria-labelledby="faq-title">
+		<div class="wrap narrow">
+			<div class="section-head center" data-stagger>
+				<p class="eyebrow" data-reveal>FAQ</p>
+				<h2 id="faq-title" data-reveal>Questions, answered.</h2>
+			</div>
+			<div class="faq" data-stagger>
+				<details data-reveal><summary>Will the snippet slow down my app?</summary><p>No. The script is under 9&nbsp;KB, loads after your page, and sends events in small batches.</p></details>
+				<details data-reveal><summary>Is my users' data private?</summary><p>Yes. Passwords and form fields are hidden from replays by default, data is stored in the EU or US, and we never sell it.</p></details>
+				<details data-reveal><summary>What happens when the trial ends?</summary><p>You choose a plan or drop to Starter. Nothing is deleted, and you keep your dashboards.</p></details>
+				<details data-reveal><summary>Can I import data from another tool?</summary><p>Yes. We import from most analytics tools and from CSV, and our team will help for free on Growth and Scale.</p></details>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap">
+			<div class="cta" data-reveal>
+				<h2>Stop guessing what to build next.</h2>
+				<p>Start your free trial today. Your first funnel is five minutes away.</p>
+				<a class="btn btn-light" href="#top">Start your 14-day trial</a>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap foot-grid">
+		<div>
+			<a class="logo" href="#top">Pulseboard</a>
+			<p>Product analytics for small SaaS teams.</p>
+		</div>
+		<nav aria-label="Product"><h2>Product</h2><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+		<nav aria-label="Company"><h2>Company</h2><ul><li><a href="#customers">Customers</a></li><li><a href="#how">How it works</a></li><li><a href="#top">Back to top</a></li></ul></nav>
+	</div>
+	<div class="wrap foot-note">
+		<p><strong>Concept design</strong> by <a href="/">Dawood Mehmood</a>. Pulseboard, its customers and its numbers are made up.</p>
+		<a href="/designs/">See all designs</a>
+	</div>
+</footer>
+</body>
+</html>

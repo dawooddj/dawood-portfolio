@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azuline: small hotels in wild, quiet places · Concept design by Dawood Mehmood</title>
+<meta name="description" content="Concept boutique resort and travel homepage in a full-screen photography style with a horizontal scroll section, designed and built by Dawood Mehmood.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#10232d">
+<link rel="preload" href="/wp-content/themes/dawood/assets/fonts/bricolage-grotesque-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}/style.css?v={{v}}">
+<script>document.documentElement.classList.add('js');</script>
+<script src="{{base}}/script.js?v={{v}}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="concept-bar">
+	<span><strong>Concept design</strong> by Dawood Mehmood. Azuline is a made-up business.</span>
+	<a href="/designs/">&larr; All designs</a>
+</div>
+
+<header class="site-header" data-header>
+	<div class="wrap nav-row">
+		<a class="logo" href="#top" aria-label="Azuline home">
+			<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor" opacity=".14"/><circle cx="16" cy="13" r="5" fill="#f0a27f"/><path d="M4 19.5c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2M6 24c2.5 0 2.5-1.6 5-1.6s2.5 1.6 5 1.6 2.5-1.6 5-1.6 2.5 1.6 5 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+			<span>Azuline</span>
+		</a>
+		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+			<span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+		</button>
+		<nav class="menu" id="menu" aria-label="Main">
+			<ul>
+				<li><a href="#destinations">Destinations</a></li>
+				<li><a href="#suites">Rooms &amp; suites</a></li>
+				<li><a href="#offers">Offers</a></li>
+				<li><a href="#reviews">Reviews</a></li>
+			</ul>
+			<a class="btn btn-light btn-sm" href="#book">Book a stay</a>
+		</nav>
+	</div>
+</header>
+
+<main id="main">
+	<section class="hero" id="top" aria-labelledby="hero-title">
+		<div class="hero-media" aria-hidden="true">
+			<img src="{{base}}/img/hero.webp" alt="" width="1920" height="1280" fetchpriority="high" decoding="async">
+		</div>
+		<div class="wrap hero-copy" data-stagger>
+			<p class="hero-tag" data-reveal><span class="dot" aria-hidden="true"></span>Now open: Azuline Reine, Lofoten</p>
+			<h1 id="hero-title" data-reveal>Stay where the <span class="hl">horizon</span> begins.</h1>
+			<p class="lead" data-reveal>Nine small hotels on quiet coasts, high valleys and desert edges. Fewer than thirty rooms each, and a view you will still talk about years later.</p>
+		</div>
+
+		<div class="wrap" id="book">
+			<form class="booking" data-booking aria-label="Check availability" data-reveal>
+				<div class="b-field b-where">
+					<label for="b-where">Where</label>
+					<select id="b-where" name="where">
+						<option>Any Azuline hotel</option>
+						<option>Tamarind Bay, Sri Lanka</option>
+						<option>Göreme, Cappadocia</option>
+						<option>Reine, Lofoten</option>
+						<option>Wakatipu, New Zealand</option>
+						<option>Rum, Jordan</option>
+						<option>Vík, Iceland</option>
+						<option>Agistri, Greece</option>
+					</select>
+				</div>
+				<div class="b-field">
+					<label for="b-in">Check in</label>
+					<input id="b-in" name="checkin" type="date">
+				</div>
+				<div class="b-field">
+					<label for="b-out">Check out</label>
+					<input id="b-out" name="checkout" type="date">
+				</div>
+				<div class="b-field">
+					<label for="b-guests">Guests</label>
+					<select id="b-guests" name="guests">
+						<option value="1">1 adult</option>
+						<option value="2" selected>2 adults</option>
+						<option value="3">2 adults, 1 child</option>
+						<option value="4">2 adults, 2 children</option>
+						<option value="5">4 adults</option>
+					</select>
+				</div>
+				<button class="btn btn-coral" type="submit">Check availability</button>
+				<p class="booking-msg" data-booking-msg role="status"></p>
+			</form>
+		</div>
+	</section>
+
+	<section class="intro section" aria-labelledby="intro-title">
+		<div class="wrap">
+			<p class="eyebrow" data-reveal>About Azuline</p>
+			<h2 id="intro-title" class="statement" data-reveal>
+				We build small hotels
+				<span class="pill-img" aria-hidden="true"><img src="{{base}}/img/dock.webp" alt="" width="1600" height="1280" loading="lazy" decoding="async"></span>
+				in places most people only see from a plane window
+				<span class="pill-img" aria-hidden="true"><img src="{{base}}/img/fjord.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+				then we get out of the way and let the view do the talking.
+			</h2>
+			<div class="intro-grid">
+				<p data-reveal>Every Azuline hotel is run by people from the valley, island or town it stands in. They cook what grows nearby, know which beach is empty at 7&nbsp;am, and will happily tell you to skip the famous viewpoint for a better one.</p>
+				<dl class="stats" data-stagger>
+					<div data-reveal><dt>Small hotels</dt><dd>9</dd></div>
+					<div data-reveal><dt>Rooms, at most</dt><dd>28</dd></div>
+					<div data-reveal><dt>Guest rating</dt><dd>4.9</dd></div>
+				</dl>
+			</div>
+		</div>
+	</section>
+
+	<section class="hscroll" id="destinations" aria-labelledby="dest-title" data-hscroll>
+		<div class="hscroll-sticky">
+			<div class="wrap hscroll-head">
+				<div data-stagger>
+					<p class="eyebrow" data-reveal>Destinations</p>
+					<h2 id="dest-title" data-reveal>Six places, one slow way of staying.</h2>
+				</div>
+				<div class="hscroll-meter" aria-hidden="true">
+					<span class="count"><b data-count>01</b> / 06</span>
+					<span class="bar"><i data-progress></i></span>
+				</div>
+			</div>
+			<div class="hscroll-viewport" data-viewport>
+				<ul class="hscroll-track" data-track>
+					<li class="dest">
+						<img src="{{base}}/img/balloons.webp" alt="Hot air balloons rising over the rock valleys of Cappadocia at sunrise" width="1600" height="1067" loading="lazy" decoding="async">
+						<div class="dest-info">
+							<p class="dest-no">01 &middot; Cappadocia, Türkiye</p>
+							<h3>Azuline Göreme</h3>
+							<p>Twelve cave suites cut into the rock, breakfast on the roof as the balloons go up.</p>
+							<p class="dest-price">From <b>$310</b> a night</p>
+						</div>
+					</li>
+					<li class="dest">
+						<img src="{{base}}/img/fjord.webp" alt="A green fjord between steep grey mountains under low cloud" width="1600" height="900" loading="lazy" decoding="async">
+						<div class="dest-info">
+							<p class="dest-no">02 &middot; Lofoten, Norway</p>
+							<h3>Azuline Reine</h3>
+							<p>Red fishing cabins on stilts, a wood-fired sauna and the northern lights from October.</p>
+							<p class="dest-price">From <b>$420</b> a night</p>
+						</div>
+					</li>
+					<li class="dest">
+						<img src="{{base}}/img/lake.webp" alt="Snow-dusted mountains above a dark, still alpine lake" width="1600" height="1067" loading="lazy" decoding="async">
+						<div class="dest-info">
+							<p class="dest-no">03 &middot; Otago, New Zealand</p>
+							<h3>Azuline Wakatipu</h3>
+							<p>A lodge on the quiet side of the lake, with kayaks, trails and a very good wine cellar.</p>
+							<p class="dest-price">From <b>$380</b> a night</p>
+						</div>
+					</li>
+					<li class="dest">
+						<img src="{{base}}/img/desert.webp" alt="A lone figure crossing wide red desert under a pale blue sky" width="1600" height="1067" loading="lazy" decoding="async">
+						<div class="dest-info">
+							<p class="dest-no">04 &middot; Wadi Rum, Jordan</p>
+							<h3>Azuline Rum</h3>
+							<p>Ten domed tents in a canyon, Bedouin dinners and a sky with no light pollution at all.</p>
+							<p class="dest-price">From <b>$290</b> a night</p>
+						</div>
+					</li>
+					<li class="dest">
+						<img src="{{base}}/img/road.webp" alt="An empty road running straight towards snowy mountains in Iceland" width="1600" height="978" loading="lazy" decoding="async">
+						<div class="dest-info">
+							<p class="dest-no">05 &middot; South Iceland</p>
+							<h3>Azuline Vík</h3>
+							<p>A black-sand-beach farmhouse, three glaciers within an hour, and a hot tub for the aurora.</p>
+							<p class="dest-price">From <b>$450</b> a night</p>
+						</div>
+					</li>
+					<li class="dest">
+						<img src="{{base}}/img/bay.webp" alt="Calm grey-blue sea in front of a low island mountain" width="1600" height="1065" loading="lazy" decoding="async">
+						<div class="dest-info">
+							<p class="dest-no">06 &middot; Saronic Gulf, Greece</p>
+							<h3>Azuline Agistri</h3>
+							<p>Whitewashed rooms above a pine-fringed cove, an hour by ferry from Athens.</p>
+							<p class="dest-price">From <b>$260</b> a night</p>
+						</div>
+					</li>
+					<li class="dest dest-end">
+						<p>Plus three more, on islands we are not ready to name yet.</p>
+						<a class="btn btn-ink" href="#newsletter">Hear about them first</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="suites section" id="suites" aria-labelledby="suites-title">
+		<div class="wrap">
+			<div class="section-head" data-stagger>
+				<p class="eyebrow" data-reveal>Rooms &amp; suites</p>
+				<h2 id="suites-title" data-reveal>At Tamarind Bay, our flagship on Sri Lanka's south coast.</h2>
+			</div>
+			<div class="suites-grid">
+				<div class="suite-stage" aria-hidden="true" data-reveal>
+					<img class="is-active" src="{{base}}/img/palms.webp" alt="" width="1400" height="933" loading="lazy" decoding="async">
+					<img src="{{base}}/img/deck.webp" alt="" width="1400" height="933" loading="lazy" decoding="async">
+					<img src="{{base}}/img/dock.webp" alt="" width="1600" height="1280" loading="lazy" decoding="async">
+				</div>
+				<ol class="suite-list" data-stagger>
+					<li class="suite is-active" data-suite="0" data-reveal>
+						<img class="suite-thumb" src="{{base}}/img/palms.webp" alt="A long reflecting pool between palm trees and white umbrellas" width="1400" height="933" loading="lazy" decoding="async">
+						<div class="suite-body">
+							<span class="suite-no">01</span>
+							<h3>Palm Court Room</h3>
+							<p>Garden rooms around the long pool, with a rain shower open to the sky.</p>
+							<ul class="suite-meta"><li>38 m&sup2;</li><li>2 guests</li><li>Garden view</li></ul>
+						</div>
+						<p class="suite-price">From <b>$340</b><span>a night</span></p>
+						<a class="suite-link" href="#book" aria-label="Check dates for the Palm Court Room"></a>
+					</li>
+					<li class="suite" data-suite="1" data-reveal>
+						<img class="suite-thumb" src="{{base}}/img/deck.webp" alt="Sun loungers on a timber deck beside an infinity pool facing the sea" width="1400" height="933" loading="lazy" decoding="async">
+						<div class="suite-body">
+							<span class="suite-no">02</span>
+							<h3>Treetop Pool Suite</h3>
+							<p>Upstairs among the almond trees, with a private deck over the infinity pool.</p>
+							<ul class="suite-meta"><li>64 m&sup2;</li><li>3 guests</li><li>Ocean view</li></ul>
+						</div>
+						<p class="suite-price">From <b>$520</b><span>a night</span></p>
+						<a class="suite-link" href="#book" aria-label="Check dates for the Treetop Pool Suite"></a>
+					</li>
+					<li class="suite" data-suite="2" data-reveal>
+						<img class="suite-thumb" src="{{base}}/img/dock.webp" alt="Loungers and parasols on a wooden deck above a pool that meets the sea" width="1600" height="1280" loading="lazy" decoding="async">
+						<div class="suite-body">
+							<span class="suite-no">03</span>
+							<h3>Lagoon Deck Villa</h3>
+							<p>Two bedrooms, a plunge pool and a deck that runs straight into the lagoon.</p>
+							<ul class="suite-meta"><li>120 m&sup2;</li><li>4 guests</li><li>Lagoon front</li></ul>
+						</div>
+						<p class="suite-price">From <b>$890</b><span>a night</span></p>
+						<a class="suite-link" href="#book" aria-label="Check dates for the Lagoon Deck Villa"></a>
+					</li>
+				</ol>
+			</div>
+		</div>
+	</section>
+
+	<section class="photo-quote" aria-label="A guest's words">
+		<div class="pq-media" aria-hidden="true">
+			<img src="{{base}}/img/pool.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async">
+		</div>
+		<figure class="wrap pq-inner" data-reveal>
+			<blockquote>&ldquo;We came for four nights and stayed for nine. Nobody at the front desk seemed the least bit surprised.&rdquo;</blockquote>
+			<figcaption>Marta and Joel Ferreira, Tamarind Bay, March 2026</figcaption>
+		</figure>
+	</section>
+
+	<section class="offers section" id="offers" aria-labelledby="offers-title">
+		<div class="wrap">
+			<div class="section-head split" data-stagger>
+				<div>
+					<p class="eyebrow" data-reveal>Offers &amp; packages</p>
+					<h2 id="offers-title" data-reveal>Reasons to go a little sooner.</h2>
+				</div>
+				<p data-reveal>Prices are per room, for two adults, with breakfast and taxes included. Free changes up to 21 days before you arrive.</p>
+			</div>
+			<div class="offer-grid" data-stagger>
+				<article class="offer" data-reveal>
+					<p class="offer-tag">Any hotel &middot; Nov to Mar</p>
+					<h3>Stay seven, pay for six</h3>
+					<p class="offer-price"><span>from</span><b>$1,860</b><span>7 nights</span></p>
+					<ul>
+						<li>Seventh night on us</li>
+						<li>Airport transfers both ways</li>
+						<li>One dinner for two at the hotel</li>
+					</ul>
+					<a class="btn btn-outline" href="#book">See dates</a>
+				</article>
+				<article class="offer featured" data-reveal>
+					<p class="offer-badge">Most booked</p>
+					<p class="offer-tag">Tamarind Bay &middot; All year</p>
+					<h3>The slow honeymoon</h3>
+					<p class="offer-price"><span>from</span><b>$3,150</b><span>5 nights</span></p>
+					<ul>
+						<li>Treetop Pool Suite with sea view</li>
+						<li>Private dinner on the beach</li>
+						<li>Two-hour couples spa ritual</li>
+						<li>Sunset boat on the lagoon</li>
+					</ul>
+					<a class="btn btn-coral" href="#book">Plan your honeymoon</a>
+				</article>
+				<article class="offer" data-reveal>
+					<p class="offer-tag">Reine + Vík &middot; Oct to Mar</p>
+					<h3>Northern lights, by road</h3>
+					<p class="offer-price"><span>from</span><b>$3,980</b><span>8 nights</span></p>
+					<ul>
+						<li>Four nights in each hotel</li>
+						<li>Flights between them and a 4x4</li>
+						<li>Aurora wake-up call, every clear night</li>
+					</ul>
+					<a class="btn btn-outline" href="#book">See dates</a>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="reviews section" id="reviews" aria-labelledby="reviews-title">
+		<div class="wrap">
+			<div class="reviews-head" data-stagger>
+				<p class="eyebrow" data-reveal>Guest reviews</p>
+				<h2 id="reviews-title" data-reveal>4.9 out of 5, from 2,380 stays.</h2>
+				<p class="stars-row" data-reveal><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>Verified reviews from guests who checked out in 2026.</p>
+			</div>
+			<div class="review-grid" data-stagger>
+				<figure class="review" data-reveal>
+					<p class="stars" role="img" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+					<blockquote>&ldquo;Our guide in Wadi Rum knew every rock by name. We slept with the tent flap open and woke up to camels walking past.&rdquo;</blockquote>
+					<figcaption><img src="{{base}}/../shared/img/person-4.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Priya Raman</b>Azuline Rum, 3 nights</span></figcaption>
+				</figure>
+				<figure class="review" data-reveal>
+					<p class="stars" role="img" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+					<blockquote>&ldquo;The aurora call came at 1 am. Ten minutes later we were in the hot tub watching the sky turn green. Unreal.&rdquo;</blockquote>
+					<figcaption><img src="{{base}}/../shared/img/person-1.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Tom Becker</b>Azuline Vík, 4 nights</span></figcaption>
+				</figure>
+				<figure class="review" data-reveal>
+					<p class="stars" role="img" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+					<blockquote>&ldquo;Small enough that the chef asked about our day, big enough that we never had to queue for anything.&rdquo;</blockquote>
+					<figcaption><img src="{{base}}/../shared/img/person-5.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Samuel Adeyemi</b>Tamarind Bay, 7 nights</span></figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="newsletter" id="newsletter" aria-labelledby="news-title">
+		<div class="wrap news-inner" data-reveal>
+			<div>
+				<h2 id="news-title">Postcards from quiet places.</h2>
+				<p>Four emails a year: new hotels before anyone else hears, and the odd room nobody booked.</p>
+			</div>
+			<form class="news-form" data-news-form>
+				<label class="sr-only" for="n-email">Email address</label>
+				<input id="n-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+				<button class="btn btn-coral" type="submit">Subscribe</button>
+				<p class="news-msg" data-news-msg role="status"></p>
+			</form>
+		</div>
+	</section>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap foot-grid">
+		<div class="foot-brand">
+			<p>Small hotels in wild, quiet places. Run by locals, booked by people who would rather not be found.</p>
+		</div>
+		<nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="#destinations">Destinations</a></li><li><a href="#suites">Rooms &amp; suites</a></li><li><a href="#offers">Offers</a></li></ul></nav>
+		<nav aria-label="Help"><h2>Help</h2><ul><li><a href="#book">Book a stay</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#top">Back to top</a></li></ul></nav>
+	</div>
+	<p class="wordmark wrap" aria-hidden="true">Azuline</p>
+	<div class="wrap foot-note">
+		<p><strong>Concept design</strong> by <a href="/">Dawood Mehmood</a>. Azuline, its hotels, prices and guests are made up.</p>
+		<a href="/designs/">See all designs</a>
+	</div>
+</footer>
+</body>
+</html>

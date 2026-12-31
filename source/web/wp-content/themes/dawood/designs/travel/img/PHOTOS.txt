@@ -1,0 +1,12 @@
+Free placeholder photos from Unsplash (Unsplash licence). Replace with your own.
+hero.webp  1920x1280  https://unsplash.com/photos/1561501900-3701fa6a0864
+pool.webp  1600x1067  https://unsplash.com/photos/1520250497591-112f2f40a3f4
+dock.webp  1600x1280  https://unsplash.com/photos/1582719508461-905c673771fd
+palms.webp  1400x933  https://unsplash.com/photos/1610641818989-c2051b5e2cfd
+deck.webp  1400x933  https://unsplash.com/photos/1584132967334-10e028bd69f7
+balloons.webp  1600x1067  https://unsplash.com/photos/1787055923493-492659dec9ce
+fjord.webp  1600x900  https://unsplash.com/photos/1793223911233-25e1695ca08c
+lake.webp  1600x1067  https://unsplash.com/photos/1796137046341-f7d84a63a165
+desert.webp  1600x1067  https://unsplash.com/photos/1683009427590-dd987135e66c
+road.webp  1600x978  https://unsplash.com/photos/1516833514026-5aa3dc6eeef3
+bay.webp  1600x1065  https://unsplash.com/photos/1785754117676-6dea4757a2e5

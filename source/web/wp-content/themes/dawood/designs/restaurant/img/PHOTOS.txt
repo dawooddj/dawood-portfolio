@@ -1,0 +1,10 @@
+Free placeholder photos from Unsplash (Unsplash licence). Replace with your own.
+hero.webp  1920x1286  https://unsplash.com/photos/1709548145082-04d0cde481d4
+dish-1.webp  1200x800  https://unsplash.com/photos/1414235077428-338989a2e8c0
+dish-2.webp  1200x771  https://unsplash.com/photos/1533143708019-ea5cfa80213e
+dish-3.webp  1200x816  https://unsplash.com/photos/1616669944447-d65d41a222bd
+chef.webp  1400x2100  https://unsplash.com/photos/1775513153018-0c7ac7899751
+room.webp  1920x1281  https://unsplash.com/photos/1550966871-3ed3cdb5ed0c
+wine.webp  1920x1280  https://unsplash.com/photos/1484156818044-c040038b0719
+cocktail-2.webp  1000x1497  https://unsplash.com/photos/1500217052183-bc01eee1a74e
+view.webp  1400x1050  https://unsplash.com/photos/1559339352-11d035aa65de
